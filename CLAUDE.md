@@ -27,15 +27,21 @@ A reference/prototype.html egy korai demó: a hajó animációi és a pixeles te
 
 ## Játékmenet (v1)
 - **Napi feladvány:** ugyanazon a napon mindenki ugyanazt a 7 kört kapja. A seed a dátumból jön (Europe/Budapest), a kiválasztás determinisztikus PRNG-vel történik. Mindez lokálisan, szerver nélkül.
-- Két kör-típus váltakozik:
-  1. **„Legközelebb”** (Plain-stílus): egy célérték (például „item ára ≈ 2850 gold”, „champion attack range ≈ 550”). A játékos megnevez egy championt vagy itemet, és a pontszám a célértéktől való eltérésen múlik.
-  2. **„Pontosan”** (Dartle-stílus): célösszeg, például „3 item ára összesen pontosan 7000 gold”. A játékos 3 elemet választ, és az eltérés az összegtől számít.
+- Az alap a **„Legközelebb”** (Plain-stílus), két irányból, a napi körben váltakozva (4 + 3):
+  1. **„Nevezd meg”:** egy célérték (például „item ára ≈ 2850 gold”, „champion attack range ≈ 550”). A játékos megnevez egy championt vagy itemet, és a pontszám a célértéktől való eltérésen múlik.
+  2. **„Mennyi?”:** adott egy champion vagy item (például „Mennyi az Infinity Edge ára?”), a játékos számot ír, és az eltérés a valódi értéktől számít.
+- A **„Pontosan”** (Dartle-stílus, például „3 item ára összesen pontosan 7000 gold”, darts-táblával) más játék: később, külön módként jöhet, nem keveredik a napi körbe.
+- **Csak aktuális adat:** csak a jelenlegi patch championjai és Summoner's Rift-es itemei számítanak (régi itemek, rúnák nem), és ezt a kártyán ki is írjuk.
 - **Bevitel:** autocomplete-es szövegmező champion- és itemnevekre. Ékezet- és kisbetű-függetlenül működjön, és már választott elemet ne lehessen újra beadni ugyanabban a körben.
-- **Pontozás:** az eltérést normalizáld a kör skálájához, és 4 sávba sorold: `perfect`, `good`, `ok`, `bad`. Ezek határozzák meg az emelkedést (a prototípusban: +320 / +190 / +90 / −60 m). A sávhatárokat körtípusonként konfigurálhatóan, egy helyen tárold.
+- **Időkorlát:** körönként 15 mp a „Nevezd meg”, 10 mp a „Mennyi?” körre, réz nyomásmérő óraként jelenik meg. Lejárt idő = `miss`. Napi körben a kör közbeni újratöltés is lejárt időnek számít.
+- **Pontozás:** az eltérést normalizáld a kör skálájához, és 5 sávba sorold: `perfect`, `good`, `ok`, `bad`, `miss` (nagyon mellé). Ezek határozzák meg az emelkedést (kiinduló értékek: +320 / +190 / +90 / −60 / −150 m). A sávhatárokat körtípusonként konfigurálhatóan, egy helyen tárold.
 - Egy kör után mutasd meg a helyes/legjobb választ és a játékos értékét.
-- **Feladványok:** sablonok (`src/puzzles/templates.ts`) és adat kombinációjából generáld őket. Minden sablon ellenőrizze, hogy létezik-e értelmes megoldás (a „Pontosan” körnél legyen legalább egy pontos 3-as kombináció).
+- **Feladványok:** sablonok (`src/puzzles/templates.ts`) és adat kombinációjából generáld őket. Minden sablon ellenőrizze, hogy létezik-e értelmes megoldás.
+- **Módok:**
+  - **Daily:** a napi 7 kör, megosztással és streakkel.
+  - **Endless:** végtelen gyakorlás véletlen körökkel. A hajó Zaunból indul; ha visszazuhan a csatornába, vége. Csak rekordot tárol, nincs megosztás és streak.
 - **Vége-képernyő:** végső magasság és rang („Kijutottál a szmogból”, „Piltover felett”, „A csillagokig”), valamint **Copy** gombbal másolható, emoji/négyzetes eredménysor a megosztáshoz (Wordle/Plain-stílusban, spoiler nélkül).
-- **localStorage:** a napi állapot (hogy visszatöltésnél ne lehessen újrajátszani) és a sorozat (streak). Mindezt try/catch-be csomagolva, mert a localStorage hiányozhat.
+- **localStorage:** a napi állapot (hogy visszatöltésnél ne lehessen újrajátszani), a sorozat (streak) és az endless rekord. Mindezt try/catch-be csomagolva, mert a localStorage hiányozhat.
 
 ## Grafika és animáció
 - A hajó sprite-jai: `assets/ship_right_px.png`, `assets/ship_left_px.png` (pixeles, alapértelmezett), és a részletes `assets/ship_right.png`, `assets/ship_left.png`. Átlátszó PNG-k, a felhasználó saját Gemini-generált hajója. Ezek az eredeti forrásfájlok, maradnak az `assets/`-ban. A játékban a hajó a jelenet stílusához igazítva jelenik meg (kicsinyítve, a játék palettájára kvantálva), és a stílus kedvéért át is alakítható.
@@ -48,6 +54,7 @@ A reference/prototype.html egy korai demó: a hajó animációi és a pixeles te
   - `good`: arany szikrák.
   - `ok`: kis emelkedés.
   - `bad`: rázkódás, megbillenés, szürke füst, kis süllyedés.
+  - `miss`: a motor köhög, vastag fekete füst, nagy zuhanás, aztán a hajó elkapja magát.
 - `prefers-reduced-motion` esetén nincs rázkódás és villanás.
 - **A hajón nincs hextech** (sem kristályok, sem kék energia), mert az Arcane léghajóin sem volt. A városban legfeljebb visszafogottan, ha a koncepció kéri.
 - **Reference képek:** a `reference/` mappa képei csak inspirációk (hangulat, színvilág, formanyelv), 1:1 másolás nincs. Nem commitoljuk őket (`.gitignore`).
@@ -74,8 +81,8 @@ reference/prototype.html
   1. Váz, canvas-jelenet és a hajó.
   2. Adat-snapshot script.
   3. Egy körtípus végig.
-  4. Második körtípus.
-  5. Napi seed, localStorage, vége-képernyő.
+  4. Második irány („Mennyi?”), ötödik sáv, időkorlát.
+  5. Napi seed, localStorage, vége-képernyő, endless mód.
   6. GitHub Pages deploy.
 - Új függőség vagy nagyobb tervezési döntés előtt kérdezz.
 - Titkos kulcs, token vagy jelszó **soha** ne kerüljön a kódba (ehhez a projekthez nem is kell ilyen).
@@ -87,6 +94,6 @@ Ez a leírás kiindulópont, nem kőbe vésett. Ha valamire jobb ötlet van, sz�
 ## Nyitott kérdések (a felhasználó dönt)
 - Végleges név.
 - Pontos sávhatárok, és hogy a körök között lehessen-e „tippelni” (például segítség magasság-veszteségért).
-- Legyen-e később végtelen/gyakorló mód a napi kör mellett.
+- A „Pontosan” mód formája és időzítése (heti kihívás, második napi feladvány stb.).
 
 
