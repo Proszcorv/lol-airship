@@ -136,7 +136,7 @@ function startDaily(): void {
       saveStats(stats);
     }
     hudRound.textContent = 'end';
-    end.daily({ day: dayNumber(today), altitude: game.altitude, bands: game.bands, stats, onEndless: startEndless });
+    end.daily({ day: dayNumber(today), altitude: game.altitude, bands: game.bands, stats, onEndless: () => backToDock(() => depart(true, startEndless)) });
   };
   if (game.done) return finish(false);
 
@@ -169,8 +169,8 @@ function startEndless(): void {
         peak: game.peak,
         best: Math.max(stats.endlessBest, game.peak),
         newBest,
-        onAgain: startEndless,
-        onDaily: startDaily,
+        onAgain: () => backToDock(() => depart(true, startEndless)),
+        onDaily: () => backToDock(openMenu),
       });
     },
   });
@@ -195,6 +195,24 @@ function openMenu(): void {
     onDaily: () => depart(daily === 'new', startDaily),
     onEndless: () => depart(true, startEndless),
   });
+}
+
+/** Fade out, put the ship back at the sewer dock, fade in, then `then`. */
+function backToDock(then: () => void): void {
+  end.hide();
+  card.hide();
+  const veil = document.createElement('div');
+  veil.className = 'veil';
+  wrap.appendChild(veil);
+  const ms = reducedMotion ? 150 : 450;
+  requestAnimationFrame(() => veil.classList.add('on'));
+  setTimeout(() => {
+    scene.returnToDock();
+    hudRound.textContent = '';
+    veil.classList.remove('on');
+    setTimeout(() => veil.remove(), ms);
+    then();
+  }, ms);
 }
 
 /**

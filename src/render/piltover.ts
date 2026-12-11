@@ -1,5 +1,6 @@
 import { px, screenX, screenY, type Cam } from './draw';
 import { mulberry32, range } from './random';
+import { H, W } from './world';
 import { arcadeBridge, archWindow, disc, ellipse, gable, hrow, line, ring } from './shapes';
 
 export type PilKind = 'townhouse' | 'hall' | 'tower' | 'spire';
@@ -83,10 +84,10 @@ export function drawPiltover(ctx: CanvasRenderingContext2D, b: PilBuilding, cam:
   const sx = screenX(b.x, cam, f);
   const sw = b.w * f;
   const gap = b.gap * f;
-  if (sx > 330 || sx + sw + gap < -10) return;
+  if (sx > W + 10 || sx + sw + gap < -10) return;
   const top = screenY(b.a1, cam, f);
   const bottom = screenY(b.a0, cam, f);
-  if (bottom < -40 || top > 200) return;
+  if (bottom < -40 || top > H + 20) return;
   const r = mulberry32(b.seed);
 
   switch (b.kind) {

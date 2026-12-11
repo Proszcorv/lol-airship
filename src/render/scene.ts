@@ -96,6 +96,18 @@ export class Scene {
     this.cruise = FORWARD_SPEED;
   }
 
+  /** Put the ship back at a (new) dock in the sewer, at rest. Meant to happen behind a fade. */
+  returnToDock(): void {
+    this.dock.origin = this.cam.x;
+    this.dock.hidden = false;
+    this.dock.gangway = true;
+    this.dock.finishBoarding();
+    this.speed = this.cruise = 0;
+    this.liftV = this.fallV = this.chokeTime = 0;
+    this.jumpTo(0);
+    this.lastAlt = 0;
+  }
+
   /** Fly on without the dock (dev shortcuts). */
   cruiseNow(): void {
     this.launch();

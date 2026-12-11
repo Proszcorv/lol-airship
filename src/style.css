@@ -249,6 +249,19 @@ body {
 #hud-label { color: var(--brass); }
 .at-dock .hud { visibility: hidden; }
 
+/* black fade when the ship is brought back to the dock */
+.veil {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+.veil.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .veil { transition-duration: 0.15s; } }
+
 /* ---- dev panel (only mounted in `npm run dev`) ---- */
 .dev {
   width: min(560px, calc(100% - 16px));

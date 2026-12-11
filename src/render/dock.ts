@@ -83,6 +83,8 @@ export class Dock {
   gangway = true;
   /** Not drawn at all (dev shortcuts that skip the menu). */
   hidden = false;
+  /** World x the dock is built around (it moves when the ship returns to it). */
+  origin = 0;
 
   /** Send `count` people aboard; resolves once the last one is on the ship. */
   board(count: number, rand: () => number): Promise<void> {
@@ -121,8 +123,9 @@ export class Dock {
     if (!this.walkers.length) this.finishBoarding();
   }
 
-  draw(ctx: CanvasRenderingContext2D, cam: Cam, t: number): void {
+  draw(ctx: CanvasRenderingContext2D, worldCam: Cam, t: number): void {
     if (this.hidden) return;
+    const cam = { x: worldCam.x - this.origin, alt: worldCam.alt };
     const x0 = screenX(PIER_X0, cam);
     const x1 = screenX(PIER_X1, cam);
     if (x1 < -10) return;
