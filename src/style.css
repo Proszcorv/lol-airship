@@ -123,9 +123,9 @@ body {
 .band-good .card-verdict { color: #f3cf6a; }
 .band-ok .card-verdict { color: #d8c8a8; }
 .band-bad .card-verdict { color: #b0a8a0; }
+.band-miss .card-verdict { color: #e07060; }
 .card-line .k { opacity: 0.7; }
-.card-next {
-  justify-self: end;
+.btn {
   font: inherit;
   min-height: calc(var(--px) * 9);
   padding: 0 calc(var(--px) * 3);
@@ -135,7 +135,45 @@ body {
   box-shadow: inset 0 0 0 calc(var(--px) * 0.75) var(--brass-d);
   cursor: pointer;
 }
-.card-next:hover, .card-next:focus-visible { box-shadow: inset 0 0 0 calc(var(--px) * 0.75) var(--brass); outline: none; }
+.btn:hover, .btn:focus-visible { box-shadow: inset 0 0 0 calc(var(--px) * 0.75) var(--brass); outline: none; }
+.btn.primary { background: #5a4320; }
+.card-next { justify-self: end; }
+
+/* guess rounds: number input with its unit */
+.card-target.subject { font-size: 1.45em; color: var(--ink); }
+.card-input.number { display: flex; align-items: center; gap: calc(var(--px) * 2); }
+.card-unit { color: var(--brass); }
+
+/* pressure gauge timer */
+.card-head { align-items: center; gap: calc(var(--px) * 2); }
+.gauge { display: flex; align-items: center; gap: calc(var(--px) * 1); color: var(--ink); }
+.gauge svg { width: calc(var(--px) * 12); height: calc(var(--px) * 7); }
+.gauge-secs { min-width: 2ch; font-weight: bold; }
+.gauge.low .gauge-secs { color: #e07060; }
+@media (prefers-reduced-motion: no-preference) {
+  .gauge.low svg { animation: tremble 0.12s steps(2) infinite; }
+}
+@keyframes tremble { 50% { transform: translateX(1px); } }
+.card-kind { flex: 1; }
+
+/* end screens */
+.end-rank { font-size: 1.15em; font-weight: bold; }
+.end-squares { display: flex; gap: calc(var(--px) * 1.5); }
+.sq {
+  width: calc(var(--px) * 6);
+  height: calc(var(--px) * 6);
+  border: calc(var(--px) * 0.5) solid #000;
+}
+.sq.band-perfect { background: #4aa3e8; }
+.sq.band-good { background: #f0c43c; }
+.sq.band-ok { background: #5fbf5f; }
+.sq.band-bad { background: #8a5a34; }
+.sq.band-miss { background: #1a1716; box-shadow: inset 0 0 0 calc(var(--px) * 0.5) #555; }
+.end-stats { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-size: 0.8em; }
+.end-stats b { display: block; font-size: 1.5em; color: var(--brass); }
+.end-actions { display: flex; justify-content: space-between; gap: calc(var(--px) * 2); }
+.end-actions .btn { flex: 1; }
+#hud-label { color: var(--brass); }
 
 /* ---- dev panel (only mounted in `npm run dev`) ---- */
 .dev {
@@ -149,7 +187,7 @@ body {
 }
 .dev label { display: flex; align-items: center; gap: 8px; }
 .dev input[type="range"] { flex: 1; min-height: 32px; accent-color: var(--brass); }
-.dev .row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.dev .row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
 .dev button {
   font: inherit;
   min-height: 32px;

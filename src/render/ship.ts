@@ -39,6 +39,11 @@ export class Ship {
       this.tiltV += -this.tilt * 0.02;
       this.tiltV *= 0.92;
       this.tilt += this.tiltV;
+      // never more than ~20°: the ship lurches, it does not capsize
+      if (Math.abs(this.tilt) > 0.35) {
+        this.tilt = Math.sign(this.tilt) * 0.35;
+        this.tiltV *= -0.3;
+      }
     }
   }
 

@@ -1,57 +1,94 @@
-import { evaluateClosest, hasPerfect, makeClosestRound, type ClosestOutcome, type ClosestRound } from '../puzzles/closest';
+import { evaluate, hasPerfect, makeGuessRound, makeNameRound, type Answer, type Outcome, type Round } from '../puzzles/rounds';
 import { CLOSEST_TEMPLATES } from '../puzzles/templates';
 import { CLIMB } from './scoring';
 import type { Band } from './types';
 
-export const ROUNDS = 7;
+export const DAILY_ROUNDS = 7;
+/** Where an endless run starts: in Zaun, with some room above the sludge. */
+export const ENDLESS_START = 400;
 
-/** Build the round list: no template twice in a row, none more than twice. */
-export function makeRounds(rng: () => number, count = ROUNDS): ClosestRound[] {
-  const used = new Map<string, number>();
-  const rounds: ClosestRound[] = [];
-  let prev = '';
-  while (rounds.length < count) {
-    const options = CLOSEST_TEMPLATES.filter((t) => t.id !== prev && (used.get(t.id) ?? 0) < 2);
-    const t = options[Math.floor(rng() * options.length)];
-    const round = makeClosestRound(t, rng);
-    if (!hasPerfect(round)) continue;
-    rounds.push(round);
-    used.set(t.id, (used.get(t.id) ?? 0) + 1);
-    prev = t.id;
+/**
+ * Streams rounds from one seeded generator, so the same seed always gives the
+ * same sequence. Name and guess rounds alternate (name first); a template is
+ * never used twice in a row, and the same subject is never asked twice.
+ */
+export class RoundSource {
+  private readonly rounds: Round[] = [];
+  private readonly asked = new Set<string>();
+  private readonly recent: string[] = [];
+
+  constructor(private readonly rng: () => number) {}
+
+  get(i: number): Round {
+    while (this.rounds.length <= i) this.rounds.push(this.make(this.rounds.length));
+    return this.rounds[i];
   }
-  return rounds;
+
+  private make(i: number): Round {
+    for (;;) {
+      const options = CLOSEST_TEMPLATES.filter((t) => !this.recent.includes(t.id));
+      const t = options[Math.floor(this.rng() * options.length)];
+      const round = i % 2 === 0 ? makeNameRound(t, this.rng) : makeGuessRound(t, this.rng, this.asked);
+      if (!hasPerfect(round)) continue;
+      if (round.kind === 'guess') this.asked.add(round.subject.id);
+      this.recent.push(t.id);
+      if (this.recent.length > 2) this.recent.shift();
+      return round;
+    }
+  }
+}
+
+export interface GameOptions {
+  /** Number of rounds; Infinity for endless (ends when the ship hits the sludge). */
+  total: number;
+  startAltitude?: number;
 }
 
 /** One playthrough: the rounds, the answers so far and the altitude they earned. */
 export class Game {
-  readonly rounds: ClosestRound[];
+  readonly total: number;
   index = 0;
-  altitude = 0;
+  altitude: number;
+  /** Highest altitude reached so far. */
+  peak: number;
   readonly bands: Band[] = [];
+  readonly answers: Answer[] = [];
   private answered = false;
+  private readonly source: RoundSource;
 
-  constructor(rng: () => number) {
-    this.rounds = makeRounds(rng);
+  constructor(rng: () => number, opts: GameOptions) {
+    this.source = new RoundSource(rng);
+    this.total = opts.total;
+    this.altitude = opts.startAltitude ?? 0;
+    this.peak = this.altitude;
   }
 
-  get current(): ClosestRound {
-    return this.rounds[this.index];
+  get endless(): boolean {
+    return !Number.isFinite(this.total);
+  }
+
+  get current(): Round {
+    return this.source.get(this.index);
   }
 
   get isAnswered(): boolean {
     return this.answered;
   }
 
+  /** Daily: all rounds answered. Endless: the ship fell back into the sewer. */
   get done(): boolean {
-    return this.answered && this.index === this.rounds.length - 1;
+    if (!this.answered) return false;
+    return this.endless ? this.altitude <= 0 : this.index === this.total - 1;
   }
 
-  answer(id: string): ClosestOutcome {
+  answer(a: Answer): Outcome {
     if (this.answered) throw new Error('round already answered');
-    const out = evaluateClosest(this.current, id);
+    const out = evaluate(this.current, a);
     this.answered = true;
+    this.answers.push(a);
     this.bands.push(out.band);
     this.altitude = Math.max(0, this.altitude + CLIMB[out.band]);
+    this.peak = Math.max(this.peak, this.altitude);
     return out;
   }
 

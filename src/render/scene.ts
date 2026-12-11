@@ -40,6 +40,10 @@ export class Scene {
   private puffTimer = 0;
   private last = 0;
   private frameDt = 1 / 60;
+  /** Extra downward speed after a miss (m/s), decaying. */
+  private fallV = 0;
+  /** Seconds left of the choking engine after a miss. */
+  private chokeTime = 0;
 
   constructor(canvas: HTMLCanvasElement, private readonly opts: SceneOptions) {
     canvas.width = W;
@@ -110,6 +114,21 @@ export class Scene {
           });
         }
         break;
+      case 'miss':
+        // the engine chokes: black smoke pours out, the ship drops hard,
+        // then catches itself (the altitude ease pulls it back to target)
+        if (!rm) this.shake = 8;
+        this.ship.kick(rm ? 0.03 : 0.09);
+        this.fallV = rm ? 60 : 230;
+        this.chokeTime = 2.6;
+        for (let i = 0; i < 30; i++) {
+          this.fx.add({
+            x: cx - 20 + this.rand() * 40, alt: ca + (this.rand() - 0.5) * 20,
+            vx: (this.rand() - 0.5) * 40, va: 10 + this.rand() * 25, ga: 0,
+            life: 2, size: 4 + this.rand() * 4, grow: 3, rgb: '24,22,22', alpha: 0.9,
+          });
+        }
+        break;
     }
   }
 
@@ -130,6 +149,11 @@ export class Scene {
     const t = this.t;
     cam.x += FORWARD_SPEED * dt;
     cam.alt += (this.target - cam.alt) * (1 - Math.exp(-dt * 2.2));
+    if (this.fallV > 1) {
+      cam.alt = Math.max(-40, cam.alt - this.fallV * dt);
+      this.fallV *= Math.exp(-dt * 2.4);
+    }
+    this.chokeTime = Math.max(0, this.chokeTime - dt);
     this.shake *= Math.exp(-dt * 6.3);
     this.city.update(cam);
     this.ship.update(dt);
@@ -155,12 +179,15 @@ export class Scene {
     if (box) {
       this.puffTimer -= dt;
       if (this.puffTimer <= 0) {
-        this.puffTimer = 0.12;
-        // steam from the stern (left side, the ship faces right)
+        const choking = this.chokeTime > 0;
+        // a choking engine coughs in irregular bursts
+        this.puffTimer = choking ? 0.04 + (this.rand() < 0.25 ? 0.3 : 0) : 0.12;
+        // steam from the stern (left side, the ship faces right); black smoke while choking
         this.fx.add({
           x: worldX(box.x + 10, cam), alt: altAt(box.y + box.h * 0.6, cam),
           vx: -8 - this.rand() * 10, va: 9 + this.rand() * 12, ga: 0,
-          life: 1.2, size: 2 + this.rand() * 2, grow: 2.4, rgb: '240,240,235', alpha: 0.7,
+          life: choking ? 2.2 : 1.2, size: choking ? 3 + this.rand() * 3 : 2 + this.rand() * 2, grow: choking ? 3.4 : 2.4,
+          rgb: choking ? '22,20,20' : '240,240,235', alpha: choking ? 0.85 : 0.7,
         });
       }
     }
