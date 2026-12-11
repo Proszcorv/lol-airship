@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# Reference art is third-party (Riot) material: inspiration only, never committed.
+reference/*
+!reference/prototype.html
+
+# Local backup of the old spec
+CLAUDE.old.md

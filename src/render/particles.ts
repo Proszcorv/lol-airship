@@ -1,0 +1,50 @@
+import { px, screenY } from './draw';
+import { H } from './world';
+
+/**
+ * Particles live in world space (x in pixels, alt in meters) so they stay
+ * behind as the ship climbs past them.
+ */
+export interface Particle {
+  x: number;
+  alt: number;
+  vx: number;   // px / s
+  va: number;   // m / s (positive = up)
+  ga: number;   // m / s^2 added to va (negative = falls)
+  life: number; // seconds left
+  maxLife: number;
+  size: number;
+  grow: number; // px / s
+  rgb: string;  // "r,g,b"
+  alpha: number;
+}
+
+export class Particles {
+  private readonly list: Particle[] = [];
+
+  add(p: Omit<Particle, 'maxLife'>): void {
+    if (this.list.length > 600) return;
+    this.list.push({ ...p, maxLife: p.life });
+  }
+
+  update(dt: number): void {
+    for (let i = this.list.length - 1; i >= 0; i--) {
+      const p = this.list[i];
+      p.va += p.ga * dt;
+      p.x += p.vx * dt;
+      p.alt += p.va * dt;
+      p.size += p.grow * dt;
+      p.life -= dt;
+      if (p.life <= 0) this.list.splice(i, 1);
+    }
+  }
+
+  draw(ctx: CanvasRenderingContext2D, cam: number): void {
+    for (const p of this.list) {
+      const y = screenY(p.alt, cam);
+      if (y < -10 || y > H + 10) continue;
+      const a = Math.max(0, p.life / p.maxLife) * p.alpha;
+      px(ctx, p.x - p.size / 2, y - p.size / 2, p.size, p.size, `rgba(${p.rgb},${a.toFixed(3)})`);
+    }
+  }
+}
