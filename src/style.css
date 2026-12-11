@@ -174,8 +174,9 @@ body {
 }
 .menu[hidden] { display: none; }
 .menu-title {
-  font-size: calc(var(--px) * 15);
-  letter-spacing: calc(var(--px) * 1.5);
+  font-size: calc(var(--px) * 12);
+  letter-spacing: calc(var(--px) * 1);
+  white-space: nowrap;
   color: var(--brass);
   text-shadow: calc(var(--px) * 1) calc(var(--px) * 1) 0 #000;
   line-height: 1;

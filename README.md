@@ -1,4 +1,4 @@
-# Léghajó (working title)
+# Smog to Stars (working title)
 
 A daily League of Legends number game in the browser. Your airship climbs out of the sewers of Zaun, past Piltover, up to the stars, and the closer your answers are, the higher it gets.
 
@@ -36,6 +36,6 @@ Built with Vite and TypeScript, using no framework and a 180 px tall pixel canva
 
 Per-field sources are listed in `src/data/meta.json`.
 
-Léghajó isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+Smog to Stars isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
 
 This is a non-commercial hobby project.

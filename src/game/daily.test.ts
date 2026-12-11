@@ -51,6 +51,6 @@ describe('rank and share', () => {
 
   it('shares without spoilers', () => {
     const t = shareText(3, 1520, ['perfect', 'good', 'ok', 'bad', 'miss'], 'https://example.test/');
-    expect(t.split('\n')).toEqual(['Léghajó #3 – 1,520 m', '🟦🟨🟩🟫⬛', 'Out of the smog', 'https://example.test/']);
+    expect(t.split('\n')).toEqual(['Smog to Stars #3 – 1,520 m', '🟦🟨🟩🟫⬛', 'Out of the smog', 'https://example.test/']);
   });
 });

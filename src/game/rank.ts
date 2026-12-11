@@ -1,3 +1,4 @@
+import { GAME_NAME } from './name';
 import type { Band } from './types';
 
 /** Rank by final altitude (meters), lowest first. Tied to the city's zones. */
@@ -28,7 +29,7 @@ const num = new Intl.NumberFormat('en-US');
 /** Spoiler-free result to paste anywhere. */
 export function shareText(day: number, altitude: number, bands: readonly Band[], url: string): string {
   return [
-    `Léghajó #${day} – ${num.format(altitude)} m`,
+    `${GAME_NAME} #${day} – ${num.format(altitude)} m`,
     bands.map((b) => SQUARE[b]).join(''),
     rankFor(altitude),
     url,

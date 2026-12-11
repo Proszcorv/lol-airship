@@ -1,3 +1,4 @@
+import { GAME_NAME } from '../game/name';
 import { msUntilNextDay } from '../game/daily';
 import { rankFor, shareText, SQUARE } from '../game/rank';
 import type { Stats } from '../game/storage';
@@ -65,7 +66,7 @@ export class EndScreen {
     const text = shareText(opts.day, opts.altitude, opts.bands, location.origin + location.pathname);
 
     const head = el('div', 'card-head');
-    head.append(el('span', '', `Léghajó #${opts.day}`), el('span', 'card-title', 'Daily complete'));
+    head.append(el('span', '', `${GAME_NAME} #${opts.day}`), el('span', 'card-title', 'Daily complete'));
     const stats = el('div', 'end-stats');
     for (const [v, k] of [
       [opts.stats.played, 'played'],

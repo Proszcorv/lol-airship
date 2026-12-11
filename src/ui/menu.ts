@@ -1,3 +1,4 @@
+import { GAME_NAME } from '../game/name';
 import { el } from './dom';
 
 export interface MenuOptions {
@@ -36,7 +37,7 @@ export class Menu {
     if (o.endlessBest > 0) facts.push(`Endless best ${fmt.format(o.endlessBest)} m`);
 
     this.root.replaceChildren(
-      el('h1', 'menu-title', 'LÉGHAJÓ'),
+      el('h1', 'menu-title', GAME_NAME.toUpperCase()),
       el('p', 'menu-sub', 'From the sewers of Zaun to the stars above Piltover.'),
       el('p', 'menu-how', 'Seven League questions a day. The closer your answer, the higher your airship climbs.'),
       buttons,
