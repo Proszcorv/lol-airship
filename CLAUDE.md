@@ -41,7 +41,7 @@ A reference/prototype.html egy korai demó: a hajó animációi és a pixeles te
 - **Feladványok:** sablonok (`src/puzzles/templates.ts`) és adat kombinációjából generáld őket. Minden sablon ellenőrizze, hogy létezik-e értelmes megoldás.
 - **Módok:**
   - **Daily:** a napi 7 kör, megosztással és streakkel.
-  - **Endless:** végtelen gyakorlás véletlen körökkel. A hajó Zaunból indul; ha visszazuhan a csatornába, vége. Csak rekordot tárol, nincs megosztás és streak.
+  - **Endless:** végtelen, gyors tempójú játék véletlen körökkel. A hajó a kikötőből lassan felszáll Zaunba (400 m). Az első válasz után **folyamatosan süllyed**, és minden válasszal egyre gyorsabban (`SINK` a `state.ts`-ben). Nincs időkorlát és nincs Next gomb: a kérdések azonnal jönnek egymás után, a kártya tetején egy sor mutatja az előző válasz eredményét. Ha a hajó leér az aljára, a motor leáll, és a hajó elsüllyed a csatornában. A pontszám az, hogy **meddig bírtad** (idő), mellette a válaszok száma és a legmagasabb pont. Csak rekordot tárol, nincs megosztás és streak.
 - **Vége-képernyő:** végső magasság és rang („Out of the smog”, „Above Piltover”, „To the stars”), valamint **Copy** gombbal másolható, emoji/négyzetes eredménysor a megosztáshoz (Wordle/Plain-stílusban, spoiler nélkül).
 - **localStorage:** a napi állapot (hogy visszatöltésnél ne lehessen újrajátszani), a sorozat (streak) és az endless rekord. Mindezt try/catch-be csomagolva, mert a localStorage hiányozhat.
 

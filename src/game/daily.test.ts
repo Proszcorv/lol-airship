@@ -1,3 +1,4 @@
+import { clock } from '../ui/end';
 import { describe, expect, it } from 'vitest';
 import { addDays, dayNumber, LAUNCH_DAY, msUntilNextDay, seedFor, todayKey } from './daily';
 import { rankFor, shareText } from './rank';
@@ -29,7 +30,7 @@ describe('daily seed', () => {
 });
 
 describe('stats', () => {
-  const empty: Stats = { lastDay: null, streak: 0, bestStreak: 0, played: 0, bestAltitude: 0, endlessBest: 0 };
+  const empty: Stats = { lastDay: null, streak: 0, bestStreak: 0, played: 0, bestAltitude: 0, endlessBest: 0, endlessBestTime: 0 };
 
   it('extends the streak on consecutive days and resets after a gap', () => {
     let s = recordDaily(empty, '2026-12-11', 900);
@@ -52,5 +53,13 @@ describe('rank and share', () => {
   it('shares without spoilers', () => {
     const t = shareText(3, 1520, ['perfect', 'great', 'good', 'ok', 'bad', 'miss'], 'https://example.test/');
     expect(t.split('\n')).toEqual(['Smog to Stars #3 – 1,520 m', '🌟🟦🟨🟩🟫⬛', 'Out of the smog', 'https://example.test/']);
+  });
+});
+
+describe('clock', () => {
+  it('formats run times', () => {
+    expect(clock(41)).toBe('0:41');
+    expect(clock(125.7)).toBe('2:05');
+    expect(clock(3725)).toBe('1:02:05');
   });
 });

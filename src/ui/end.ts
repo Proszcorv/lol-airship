@@ -106,10 +106,10 @@ export class EndScreen {
     copyBtn.focus();
   }
 
-  endless(opts: { rounds: number; peak: number; best: number; newBest: boolean; onAgain: () => void; onDaily: () => void }): void {
+  endless(opts: { seconds: number; answers: number; peak: number; bestSeconds: number; newBest: boolean; onAgain: () => void; onDaily: () => void }): void {
     const r = this.open();
     const head = el('div', 'card-head');
-    head.append(el('span', '', 'Endless mode'), el('span', 'card-title', `${opts.rounds} rounds`));
+    head.append(el('span', '', 'Endless mode'), el('span', 'card-title', plural(opts.answers, 'answer')));
     const again = el('button', 'btn primary', 'Again');
     again.addEventListener('click', opts.onAgain, { once: true });
     const daily = el('button', 'btn', 'Daily result');
@@ -118,10 +118,11 @@ export class EndScreen {
     row.append(daily, again);
     r.append(
       head,
-      el('div', 'end-rank', 'You fell back into the sewer!'),
-      el('p', 'card-q', 'Highest point:'),
-      el('div', 'card-target', `${num.format(opts.peak)} m`),
-      el('p', 'card-note', opts.newBest ? 'New record!' : `Record: ${num.format(opts.best)} m`),
+      el('div', 'end-rank', 'Your airship sank into the sewer!'),
+      el('p', 'card-q', 'You lasted'),
+      el('div', 'card-target', clock(opts.seconds)),
+      el('p', 'card-line', `${plural(opts.answers, 'answer')} · highest point ${num.format(opts.peak)} m`),
+      el('p', 'card-note', opts.newBest ? 'New record!' : `Record: ${clock(opts.bestSeconds)}`),
       row,
     );
     again.focus();
@@ -134,3 +135,14 @@ export class EndScreen {
     return this.root;
   }
 }
+
+/** Seconds as m:ss (or h:mm:ss for very long runs). */
+export function clock(seconds: number): string {
+  const s = Math.floor(seconds);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const ss = String(s % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`;
+}
+
+const plural = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`;

@@ -187,6 +187,20 @@ body {
 .menu-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--px) * 3); }
 .menu-facts { color: #8a8070; font-size: calc(var(--px) * 3.6); min-height: 1em; }
 
+.card-recap {
+  font-size: 0.82em;
+  padding-bottom: calc(var(--px) * 1.5);
+  margin-bottom: calc(var(--px) * 1);
+  border-bottom: calc(var(--px) * 0.5) solid #3a3020;
+  color: #cbbf9f;
+}
+.card-recap.band-perfect b { color: #ffd76a; }
+.card-recap.band-great b { color: #8fd3ff; }
+.card-recap.band-good b { color: #f3cf6a; }
+.card-recap.band-ok b { color: #d8c8a8; }
+.card-recap.band-bad b { color: #b0a8a0; }
+.card-recap.band-miss b { color: #e07060; }
+
 .card-combo { color: #8fd3ff; font-weight: bold; letter-spacing: 1px; }
 
 /* the burst of text next to the ship after an answer */

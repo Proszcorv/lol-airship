@@ -5,7 +5,7 @@ import { CLOSEST_TEMPLATES } from '../puzzles/templates';
 import { mulberry32 } from '../render/random';
 import { bandFor, climbFor, CLIMB, nextCombo } from './scoring';
 import { NameIndex, normalize } from './search';
-import { DAILY_ROUNDS, ENDLESS_START, Game, RoundSource } from './state';
+import { DAILY_ROUNDS, ENDLESS_START, Game, RoundSource, SINK, sinkRate } from './state';
 
 const tpl = (id: string) => CLOSEST_TEMPLATES.find((t) => t.id === id)!;
 const item = (name: string) => items.find((i) => i.name === name)!;
@@ -60,6 +60,22 @@ describe('bandFor', () => {
     expect(bandFor('guess', 0, 2)).toBe('perfect');
     expect(bandFor('guess', 1, 4)).toBe('great');
     expect(bandFor('guess', -2, 200)).toBe('great');
+  });
+});
+
+describe('endless sinking', () => {
+  it('speeds up with every answer, up to a cap', () => {
+    expect(sinkRate(0)).toBe(SINK.start);
+    expect(sinkRate(10)).toBeGreaterThan(sinkRate(5));
+    expect(sinkRate(1000)).toBe(SINK.max);
+  });
+
+  it('drains altitude down to the bottom', () => {
+    const g = new Game(mulberry32(1), { total: Infinity, startAltitude: 100 });
+    expect(g.drain(60)).toBe(false);
+    expect(g.altitude).toBe(40);
+    expect(g.drain(60)).toBe(true);
+    expect(g.altitude).toBe(0);
   });
 });
 

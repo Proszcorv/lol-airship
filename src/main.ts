@@ -1,7 +1,7 @@
 import './style.css';
 import { addDays, dayNumber, seedFor, todayKey } from './game/daily';
 import { BANDS, climbFor, nextCombo } from './game/scoring';
-import { DAILY_ROUNDS, ENDLESS_START, Game } from './game/state';
+import { DAILY_ROUNDS, ENDLESS_START, Game, sinkRate } from './game/state';
 import { clearDaily, loadDaily, loadStats, recordDaily, saveDaily, saveStats } from './game/storage';
 import type { Band } from './game/types';
 import { TIME_LIMIT, type Answer } from './puzzles/rounds';
@@ -153,27 +153,74 @@ function startDaily(): void {
   });
 }
 
+/**
+ * Endless: the ship takes off gently to its start height. From the first
+ * answer on it keeps sinking (faster with every answer), questions follow
+ * each other with no Next button, and it ends when the ship hits the bottom
+ * and sinks into the sludge. The score is how long you lasted.
+ */
 function startEndless(): void {
   end.hide();
   hudLabel.textContent = 'endless';
   const game = new Game(mulberry32(Math.floor(Math.random() * 2 ** 31)), { total: Infinity, startAltitude: ENDLESS_START });
-  scene.setTarget(ENDLESS_START);
-  playRounds(game, {
-    onDone: () => {
-      const stats = loadStats();
-      const newBest = game.peak > stats.endlessBest;
-      if (newBest) saveStats({ ...stats, endlessBest: game.peak });
-      hudRound.textContent = 'end';
+  scene.setTarget(ENDLESS_START, 0.7);
+  let t0 = 0;
+  let last = 0;
+  let raf = 0;
+  let over = false;
+
+  const tick = (now: number) => {
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    if (game.drain(sinkRate(game.bands.length) * dt)) return lose(now);
+    scene.setTarget(game.altitude, 3);
+    raf = requestAnimationFrame(tick);
+  };
+
+  const lose = (now: number) => {
+    if (over) return;
+    over = true;
+    cancelAnimationFrame(raf);
+    card.hide();
+    hudRound.textContent = 'end';
+    scene.sinkAway();
+    const seconds = t0 ? (now - t0) / 1000 : 0;
+    const stats = loadStats();
+    const newBest = seconds > stats.endlessBestTime;
+    saveStats({ ...stats, endlessBest: Math.max(stats.endlessBest, game.peak), endlessBestTime: Math.max(stats.endlessBestTime, seconds) });
+    setTimeout(() => {
       end.endless({
-        rounds: game.bands.length,
+        seconds,
+        answers: game.bands.length,
         peak: game.peak,
-        best: Math.max(stats.endlessBest, game.peak),
+        bestSeconds: Math.max(stats.endlessBestTime, seconds),
         newBest,
         onAgain: () => backToDock(() => depart(true, startEndless)),
         onDaily: () => backToDock(openMenu),
       });
-    },
-  });
+    }, reducedMotion ? 800 : 3200);
+  };
+
+  const ask = () => {
+    const round = game.current;
+    const label = `Round ${game.index + 1}`;
+    hudRound.textContent = label;
+    card.ask(round, label, null, (a) => {
+      const out = game.answer(a);
+      scene.setTarget(game.altitude, 3);
+      scene.feedback(out.band, out.combo);
+      popup(wrap, out.band, out.climb, out.combo, a === null);
+      if (!t0) {
+        t0 = last = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+      if (game.done) return lose(performance.now());
+      card.setRecap(round, out);
+      game.next();
+      ask();
+    });
+  };
+  ask();
 }
 
 // ---------------------------------------------------------------- the dock

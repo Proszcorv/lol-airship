@@ -55,6 +55,14 @@ export class Scene {
   private cruise = 0;
   /** Seconds left of the golden wake after an exact hit. */
   private glitter = 0;
+  /** How fast the camera eases to the target altitude (higher: snappier). */
+  private ease = 2.2;
+  /** Vertical speed of the takeoff spring (m/s). */
+  private climbV = 0;
+  /** Endless loss: the ship slides down into the sludge (screen px). */
+  private sinking = false;
+  private sinkDepth = 0;
+  private sinkV = 0;
   /** Fireworks still to go off after an exact hit: seconds from now, offset from the ship. */
   private fireworks: { at: number; dx: number; dalt: number; rgb: string }[] = [];
 
@@ -75,8 +83,9 @@ export class Scene {
   }
 
   /** Smoothly climb (or sink) to `meters`. */
-  setTarget(meters: number): void {
+  setTarget(meters: number, ease = 2.2): void {
     this.target = Math.max(0, meters);
+    this.ease = ease;
   }
 
   /** Jump without animation (e.g. restoring a finished day). */
@@ -109,6 +118,9 @@ export class Scene {
     this.speed = this.cruise = 0;
     this.liftV = this.fallV = this.chokeTime = 0;
     this.jumpTo(0);
+    this.sinking = false;
+    this.sinkDepth = this.sinkV = 0;
+    this.ease = 2.2;
     this.lastAlt = 0;
   }
 
@@ -234,7 +246,20 @@ export class Scene {
     const t = this.t;
     this.speed += (this.cruise - this.speed) * (1 - Math.exp(-dt * 0.9));
     cam.x += this.speed * dt;
-    cam.alt += (this.target - cam.alt) * (1 - Math.exp(-dt * 2.2));
+    if (this.ease < 1) {
+      // takeoff: a critically damped spring, so the ship eases into the
+      // climb instead of leaping off the dock
+      const w = this.ease * 1.6;
+      this.climbV += (w * w * (this.target - cam.alt) - 2 * w * this.climbV) * dt;
+      cam.alt += this.climbV * dt;
+    } else {
+      this.climbV = 0;
+      cam.alt += (this.target - cam.alt) * (1 - Math.exp(-dt * this.ease));
+    }
+    if (this.sinking) {
+      this.sinkV = Math.min(40, this.sinkV + dt * 18);
+      this.sinkDepth = Math.min(110, this.sinkDepth + this.sinkV * dt);
+    }
     if (this.liftV > 1) {
       cam.alt += this.liftV * dt;
       this.liftV *= Math.exp(-dt * 2.2);
@@ -268,8 +293,9 @@ export class Scene {
     this.sky.drawSmog(ctx, cam);
     this.sky.drawClouds(ctx, cam, t);
 
-    const box = this.ship.draw(ctx, t, sx, sy);
-    if (box) {
+    const box = this.ship.draw(ctx, t, sx, sy + this.sinkDepth);
+    if (this.sinking) this.drawSinking(t, box);
+    if (box && this.sinkDepth < 50) {
       this.puffTimer -= dt;
       if (this.puffTimer <= 0) {
         const choking = this.chokeTime > 0;
@@ -307,6 +333,29 @@ export class Scene {
       this.ctx.fillStyle = `rgba(120,220,140,${a})`;
       this.ctx.fillRect(Math.round(x), Math.round(y), m.size * 2, m.size);
     }
+  }
+
+  /** Endless is lost: the engine dies and the ship sinks into the sludge. */
+  sinkAway(): void {
+    this.setTarget(0);
+    this.sinking = true;
+    this.sinkV = 4;
+    this.chokeTime = 6;
+    this.cruise = FORWARD_SPEED * 0.3;
+    if (!this.opts.reducedMotion) this.shake = 6;
+  }
+
+  /** The sludge closes over the sinking ship; bubbles rise where it went down. */
+  private drawSinking(t: number, box: { x: number; y: number; w: number; h: number } | null): void {
+    this.city.drawSludge(this.ctx, this.cam, t);
+    if (!box || this.rand() > this.frameDt * 30) return;
+    const surface = screenY(ZONE.sludge, this.cam);
+    if (box.y + box.h < surface) return;
+    this.fx.add({
+      x: worldX(box.x + this.rand() * box.w, this.cam), alt: ZONE.sludge + 1,
+      vx: this.speed, va: 6 + this.rand() * 10, ga: 0,
+      life: 0.5 + this.rand() * 0.5, size: 1 + Math.round(this.rand() * 2), grow: 1.5, rgb: '170,255,140', alpha: 0.9,
+    });
   }
 
   /** Fireworks and the golden wake after an exact hit. */

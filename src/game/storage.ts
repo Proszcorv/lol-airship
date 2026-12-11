@@ -18,9 +18,11 @@ export interface Stats {
   played: number;
   bestAltitude: number;
   endlessBest: number;
+  /** Longest endless run, in seconds. */
+  endlessBestTime: number;
 }
 
-const EMPTY_STATS: Stats = { lastDay: null, streak: 0, bestStreak: 0, played: 0, bestAltitude: 0, endlessBest: 0 };
+const EMPTY_STATS: Stats = { lastDay: null, streak: 0, bestStreak: 0, played: 0, bestAltitude: 0, endlessBest: 0, endlessBestTime: 0 };
 
 /** localStorage may be missing or blocked (private mode, file://); then nothing is kept. */
 function read<T>(key: string): T | null {

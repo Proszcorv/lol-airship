@@ -88,6 +88,8 @@ class Gauge {
 export class RoundCard {
   readonly root = el('div', 'card');
   private gauge: Gauge | null = null;
+  /** Endless: one line about the previous answer, kept above the next question. */
+  private recap: HTMLElement | null = null;
 
   constructor(parent: HTMLElement) {
     this.root.hidden = true;
@@ -97,6 +99,19 @@ export class RoundCard {
   hide(): void {
     this.gauge?.stop();
     this.root.hidden = true;
+    this.recap = null;
+  }
+
+  /** Endless: remember how the last answer did, to show above the next question. */
+  setRecap(round: Round, out: Scored): void {
+    const t = round.template;
+    const right = round.kind === 'guess'
+      ? `: ${t.format(out.best.value)}`
+      : `Best: ${out.best.names.slice(0, 2).join(', ')} – ${t.format(out.best.value)}`;
+    const mine = out.mine ? `You: ${out.mine.name ? ` – ` : ''}${t.format(out.mine.value)}` : 'No answer';
+    const p = el('p', `card-recap band-${out.band}`);
+    p.append(el('b', '', ` ${signed(out.climb)}`), el('span', '', `  ${right} · ${mine}`));
+    this.recap = p;
   }
 
   /**
@@ -147,6 +162,7 @@ export class RoundCard {
       });
     }
 
+    if (this.recap) r.prepend(this.recap);
     r.append(el('p', 'card-note',
       t.pool === 'item'
         ? `Only current-patch (${patch}) Summoner's Rift items count.`

@@ -44,6 +44,16 @@ export interface GameOptions {
   startAltitude?: number;
 }
 
+/**
+ * Endless sinking speed (m/s): it starts once the first answer is in and
+ * grows with every answer, so the pace keeps rising.
+ */
+export const SINK = { start: 14, perAnswer: 0.8, max: 45 };
+
+export function sinkRate(answers: number): number {
+  return Math.min(SINK.max, SINK.start + SINK.perAnswer * answers);
+}
+
 /** An outcome with what it earned: meters (combo included) and the combo after it. */
 export interface Scored extends Outcome {
   climb: number;
@@ -100,6 +110,12 @@ export class Game {
     this.altitude = Math.max(0, this.altitude + climb);
     this.peak = Math.max(this.peak, this.altitude);
     return { ...out, climb, combo: this.combo };
+  }
+
+  /** Endless: the ship loses height over time. Returns true once it hits the bottom. */
+  drain(meters: number): boolean {
+    this.altitude = Math.max(0, this.altitude - meters);
+    return this.altitude <= 0;
   }
 
   next(): void {

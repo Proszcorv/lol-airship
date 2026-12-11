@@ -242,7 +242,7 @@ export class City {
     if (top >= 0) px(ctx, 0, top, W, 2, css(PAL.sewerBrickHi));
   }
 
-  private drawSludge(ctx: CanvasRenderingContext2D, cam: Cam, t: number): void {
+  drawSludge(ctx: CanvasRenderingContext2D, cam: Cam, t: number): void {
     const y = screenY(ZONE.sludge, cam);
     if (y - 50 > H) return;
     for (let k = 0; k < 10; k++) px(ctx, 0, y - (k + 1) * 4, W, 4, css(PAL.sludge, 0.1 * (1 - k / 10)));
