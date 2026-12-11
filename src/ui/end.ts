@@ -4,7 +4,7 @@ import type { Stats } from '../game/storage';
 import type { Band } from '../game/types';
 import { el } from './dom';
 
-const num = new Intl.NumberFormat('hu-HU');
+const num = new Intl.NumberFormat('en-US');
 
 async function copy(text: string): Promise<boolean> {
   try {
@@ -65,13 +65,13 @@ export class EndScreen {
     const text = shareText(opts.day, opts.altitude, opts.bands, location.origin + location.pathname);
 
     const head = el('div', 'card-head');
-    head.append(el('span', '', `Léghajó #${opts.day}`), el('span', 'card-title', 'Napi kör vége'));
+    head.append(el('span', '', `Léghajó #${opts.day}`), el('span', 'card-title', 'Daily complete'));
     const stats = el('div', 'end-stats');
     for (const [v, k] of [
-      [opts.stats.played, 'játék'],
-      [opts.stats.streak, 'sorozat'],
-      [opts.stats.bestStreak, 'leghosszabb'],
-      [num.format(opts.stats.bestAltitude), 'rekord m'],
+      [opts.stats.played, 'played'],
+      [opts.stats.streak, 'streak'],
+      [opts.stats.bestStreak, 'best streak'],
+      [num.format(opts.stats.bestAltitude), 'best (m)'],
     ] as const) {
       const d = el('div');
       d.append(el('b', '', String(v)), el('span', '', k));
@@ -80,16 +80,16 @@ export class EndScreen {
 
     const copyBtn = el('button', 'btn primary', 'Copy');
     copyBtn.addEventListener('click', async () => {
-      copyBtn.textContent = (await copy(text)) ? 'Másolva!' : 'Nem sikerült';
+      copyBtn.textContent = (await copy(text)) ? 'Copied!' : 'Copy failed';
       setTimeout(() => (copyBtn.textContent = 'Copy'), 1600);
     });
-    const endless = el('button', 'btn', 'Végtelen mód');
+    const endless = el('button', 'btn', 'Endless mode');
     endless.addEventListener('click', opts.onEndless, { once: true });
     const row = el('div', 'end-actions');
     row.append(endless, copyBtn);
 
     const next = el('p', 'card-note');
-    const tick = () => (next.textContent = `Következő feladvány: ${hms(msUntilNextDay())}`);
+    const tick = () => (next.textContent = `Next puzzle in ${hms(msUntilNextDay())}`);
     tick();
     this.timer = window.setInterval(tick, 1000);
 
@@ -108,19 +108,19 @@ export class EndScreen {
   endless(opts: { rounds: number; peak: number; best: number; newBest: boolean; onAgain: () => void; onDaily: () => void }): void {
     const r = this.open();
     const head = el('div', 'card-head');
-    head.append(el('span', '', 'Végtelen mód'), el('span', 'card-title', `${opts.rounds} kör`));
-    const again = el('button', 'btn primary', 'Újra');
+    head.append(el('span', '', 'Endless mode'), el('span', 'card-title', `${opts.rounds} rounds`));
+    const again = el('button', 'btn primary', 'Again');
     again.addEventListener('click', opts.onAgain, { once: true });
-    const daily = el('button', 'btn', 'Napi eredmény');
+    const daily = el('button', 'btn', 'Daily result');
     daily.addEventListener('click', opts.onDaily, { once: true });
     const row = el('div', 'end-actions');
     row.append(daily, again);
     r.append(
       head,
-      el('div', 'end-rank', 'Visszazuhantál a csatornába!'),
-      el('p', 'card-q', 'Legmagasabb pont:'),
+      el('div', 'end-rank', 'You fell back into the sewer!'),
+      el('p', 'card-q', 'Highest point:'),
       el('div', 'card-target', `${num.format(opts.peak)} m`),
-      el('p', 'card-note', opts.newBest ? 'Új rekord!' : `Rekord: ${num.format(opts.best)} m`),
+      el('p', 'card-note', opts.newBest ? 'New record!' : `Record: ${num.format(opts.best)} m`),
       row,
     );
     again.focus();

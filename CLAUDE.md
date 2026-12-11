@@ -9,8 +9,9 @@ Hobbiprojekt, saját szórakozásra. Nem kereskedelmi.
 A reference/prototype.html egy korai demó: a hajó animációi és a pixeles technika jó kiindulópont, de a jelenet felépítése (rétegek, színek) a reference/Zaun és reference/Piltover képek alapján újragondolható.
 
 ## Nyelv és szövegek
-- A UI szövegei **magyarul** legyenek.
-- A LoL-os nevek és fogalmak **angolul** maradnak (champion, item, Zaun, Piltover, Ionia, attack range, gold stb.).
+- A **játék** minden szövege (UI, kérdések, rangok, megosztás) **angolul** legyen.
+- A **saját adatbázis-oldal** (`db.html`, csak fejlesztéshez) és a kommunikáció a felhasználóval **magyarul**.
+- A LoL-os nevek és fogalmak mindenhol **angolul** maradnak (champion, item, Zaun, Piltover, Ionia, attack range, gold stb.).
 - A kódban minden azonosító és komment angolul legyen.
 
 ## Tech stack
@@ -40,7 +41,7 @@ A reference/prototype.html egy korai demó: a hajó animációi és a pixeles te
 - **Módok:**
   - **Daily:** a napi 7 kör, megosztással és streakkel.
   - **Endless:** végtelen gyakorlás véletlen körökkel. A hajó Zaunból indul; ha visszazuhan a csatornába, vége. Csak rekordot tárol, nincs megosztás és streak.
-- **Vége-képernyő:** végső magasság és rang („Kijutottál a szmogból”, „Piltover felett”, „A csillagokig”), valamint **Copy** gombbal másolható, emoji/négyzetes eredménysor a megosztáshoz (Wordle/Plain-stílusban, spoiler nélkül).
+- **Vége-képernyő:** végső magasság és rang („Out of the smog”, „Above Piltover”, „To the stars”), valamint **Copy** gombbal másolható, emoji/négyzetes eredménysor a megosztáshoz (Wordle/Plain-stílusban, spoiler nélkül).
 - **localStorage:** a napi állapot (hogy visszatöltésnél ne lehessen újrajátszani), a sorozat (streak) és az endless rekord. Mindezt try/catch-be csomagolva, mert a localStorage hiányozhat.
 
 ## Grafika és animáció
@@ -48,12 +49,12 @@ A reference/prototype.html egy korai demó: a hajó animációi és a pixeles te
 - **Előrehaladás:** a Plain-hez hasonlóan a hajó felszállás után folyamatosan halad előre. A város jobbról balra úszik el mögötte (vízszintes parallax), közben a magasság szerint változik.
 - **Koncepció:** egyetlen függőleges, társadalmilag rétegzett város. A hajó a csatornából indul, és ahogy emelkedik, a környezet Zaun-szerűből Piltover-szerűvé alakul. Irányadó zónák (alulról): csatorna → Zaun → határ (híd/sziklafal, a szmog itt megreked) → Piltover → felhők, ég, csillagok. A zónák pontos kinézete, száma és színei szabadon alakíthatók.
 - A háttér és a fények színe zónánként, a magasság szerint változik (simított átmenettel).
-- A hajó folyamatosan lebeg és ringatózik, a tatjából gőzpamacsok szállnak. A magasság-változás simított (lerp), nem ugrásszerű.
+- A hajó folyamatosan lebeg (fel-le), a tatjából gőzpamacsok szállnak. **Nem dől meg és nem forog** semmilyen visszajelzésnél: csak a magassága változik. A magasság-változás simított (lerp), nem ugrásszerű.
 - Visszajelző effektek:
   - `perfect`: kék villanás, szikrák, nagy emelkedés.
   - `good`: arany szikrák.
   - `ok`: kis emelkedés.
-  - `bad`: rázkódás, megbillenés, szürke füst, kis süllyedés.
+  - `bad`: rázkódás, szürke füst, kis süllyedés.
   - `miss`: a motor köhög, vastag fekete füst, nagy zuhanás, aztán a hajó elkapja magát.
 - `prefers-reduced-motion` esetén nincs rázkódás és villanás.
 - **A hajón nincs hextech** (sem kristályok, sem kék energia), mert az Arcane léghajóin sem volt. A városban legfeljebb visszafogottan, ha a koncepció kéri.
@@ -69,6 +70,7 @@ src/
   puzzles/templates.ts
   render/scene.ts    # canvas: ég, városok, felhők, hajó, részecskék
   ui/                # kártya, input+autocomplete, vége-képernyő
+  db/                # saját, böngészhető adatbázis-oldal (db.html, csak dev)
   data/              # build-time JSON snapshotok
 scripts/fetch-data.ts
 assets/              # hajó PNG-k

@@ -10,11 +10,11 @@ const itemIndex = new NameIndex(items);
 const patch = meta.patch.split('.').slice(0, 2).join('.');
 
 const BAND_TEXT: Record<Band, string> = {
-  perfect: 'Telitalálat!',
-  good: 'Nagyon közel!',
-  ok: 'Elmegy.',
-  bad: 'Mellé…',
-  miss: 'Nagyon mellé!',
+  perfect: 'Bullseye!',
+  good: 'So close!',
+  ok: 'Not bad.',
+  bad: 'Off…',
+  miss: 'Way off!',
 };
 
 const signed = (m: number) => (m >= 0 ? `+${m} m` : `−${-m} m`);
@@ -64,7 +64,7 @@ class Gauge {
         lastShown = s;
         this.secs.textContent = String(s);
         this.root.classList.toggle('low', left <= 3);
-        this.root.setAttribute('aria-label', `${s} másodperc van hátra`);
+        this.root.setAttribute('aria-label', `${s} seconds left`);
       }
       if (left <= 0) {
         this.raf = 0;
@@ -118,7 +118,7 @@ export class RoundCard {
     };
 
     const head = el('div', 'card-head');
-    head.append(el('span', 'card-kind', `${label} · ${round.kind === 'name' ? 'Nevezd meg' : 'Mennyi?'}`), el('span', 'card-title', t.title));
+    head.append(el('span', 'card-kind', `${label} · ${round.kind === 'name' ? 'Name it' : 'How much?'}`), el('span', 'card-title', t.title));
 
     const box = el('div', 'card-input');
     const input = el('input');
@@ -129,11 +129,11 @@ export class RoundCard {
     if (round.kind === 'name') {
       r.append(head, el('p', 'card-q', t.question), el('div', 'card-target', t.format(round.target)), box);
       this.nameInput(round.template.pool === 'champion' ? champIndex : itemIndex, input, box, t.question, (id) => finish({ id }));
-      input.placeholder = t.pool === 'champion' ? 'Champion neve…' : 'Item neve…';
+      input.placeholder = t.pool === 'champion' ? 'Champion name…' : 'Item name…';
     } else {
       r.append(head, el('div', 'card-target subject', round.subject.name), el('p', 'card-q', t.ask(round.subject.name)), box);
       input.inputMode = 'numeric';
-      input.placeholder = 'Írj egy számot…';
+      input.placeholder = 'Type a number…';
       input.setAttribute('aria-label', t.ask(round.subject.name));
       if (t.unit) box.append(el('span', 'card-unit', t.unit));
       box.classList.add('number');
@@ -147,8 +147,8 @@ export class RoundCard {
 
     r.append(el('p', 'card-note',
       t.pool === 'item'
-        ? `Csak a jelenlegi patch (${patch}) Summoner's Rift-es itemei számítanak.`
-        : `A jelenlegi patch (${patch}) championjai és adatai számítanak.`));
+        ? `Only current-patch (${patch}) Summoner's Rift items count.`
+        : `Champions and stats as of patch ${patch}.`));
 
     if (seconds !== null) {
       this.gauge = new Gauge();
@@ -229,7 +229,7 @@ export class RoundCard {
     this.root.querySelector('.suggest')?.replaceChildren();
     const res = el('div', `card-result band-${out.band}`);
     const verdict = el('div', 'card-verdict');
-    verdict.append(el('b', '', out.mine ? BAND_TEXT[out.band] : 'Lejárt az idő!'), el('span', 'card-climb', signed(CLIMB[out.band])));
+    verdict.append(el('b', '', out.mine ? BAND_TEXT[out.band] : "Time's up!"), el('span', 'card-climb', signed(CLIMB[out.band])));
     res.append(verdict);
 
     const line = (k: string, v: string) => {
@@ -237,13 +237,13 @@ export class RoundCard {
       p.append(el('span', 'k', k), v);
       res.append(p);
     };
-    if (out.mine) line('Te: ', `${out.mine.name ? `${out.mine.name} – ` : ''}${t.format(out.mine.value)}`);
+    if (out.mine) line('You: ', `${out.mine.name ? `${out.mine.name} – ` : ''}${t.format(out.mine.value)}`);
 
     if (round.kind === 'guess') {
-      line('Helyes: ', t.format(out.best.value));
+      line('Answer: ', t.format(out.best.value));
     } else if (out.band !== 'perfect' || out.best.count > 1) {
       const more = out.best.count > out.best.names.length ? ` (+${out.best.count - out.best.names.length})` : '';
-      line('Legjobb: ', `${out.best.names.join(', ')}${more} – ${t.format(out.best.value)}`);
+      line('Best: ', `${out.best.names.join(', ')}${more} – ${t.format(out.best.value)}`);
     }
 
     const next = el('button', 'btn card-next', nextLabel);

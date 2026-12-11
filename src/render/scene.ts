@@ -95,7 +95,6 @@ export class Scene {
       case 'perfect':
         if (!rm) this.flash = 1;
         burst(40, '140,220,255', 10, 150, 0.85);
-        this.ship.kick(-0.01);
         break;
       case 'good':
         burst(16, '255,215,110', 40, 90, 0.7);
@@ -105,7 +104,6 @@ export class Scene {
         break;
       case 'bad':
         if (!rm) this.shake = 5;
-        this.ship.kick(rm ? 0.02 : 0.06);
         for (let i = 0; i < 18; i++) {
           this.fx.add({
             x: cx - 30 + this.rand() * 60, alt: ca + (this.rand() - 0.5) * 16,
@@ -118,7 +116,6 @@ export class Scene {
         // the engine chokes: black smoke pours out, the ship drops hard,
         // then catches itself (the altitude ease pulls it back to target)
         if (!rm) this.shake = 8;
-        this.ship.kick(rm ? 0.03 : 0.09);
         this.fallV = rm ? 60 : 230;
         this.chokeTime = 2.6;
         for (let i = 0; i < 30; i++) {
@@ -156,7 +153,6 @@ export class Scene {
     this.chokeTime = Math.max(0, this.chokeTime - dt);
     this.shake *= Math.exp(-dt * 6.3);
     this.city.update(cam);
-    this.ship.update(dt);
     this.spawnAmbient(dt);
     this.fx.update(dt);
 

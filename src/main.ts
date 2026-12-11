@@ -30,7 +30,7 @@ fit();
 window.addEventListener('resize', fit);
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fmt = new Intl.NumberFormat('hu-HU');
+const fmt = new Intl.NumberFormat('en-US');
 let shownAlt = -1;
 
 const scene = new Scene(canvas, {
@@ -63,7 +63,7 @@ const today = devDay ?? todayKey();
 function playRounds(game: Game, hooks: { onShow?: () => void; onAnswered?: (a: Answer) => void; onDone: () => void }): void {
   const play = () => {
     const round = game.current;
-    const label = game.endless ? `${game.index + 1}. kör` : `${game.index + 1}/${game.total}`;
+    const label = game.endless ? `Round ${game.index + 1}` : `${game.index + 1}/${game.total}`;
     hudRound.textContent = label;
     hooks.onShow?.();
     card.ask(round, label, TIME_LIMIT[round.kind], (a) => {
@@ -71,7 +71,7 @@ function playRounds(game: Game, hooks: { onShow?: () => void; onAnswered?: (a: A
       hooks.onAnswered?.(a);
       scene.setTarget(game.altitude);
       scene.feedback(out.band);
-      card.result(round, out, game.done ? 'Eredmény →' : 'Következő kör →', () => {
+      card.result(round, out, game.done ? 'Results →' : 'Next round →', () => {
         if (game.done) {
           card.hide();
           hooks.onDone();
@@ -98,7 +98,9 @@ function startDaily(): void {
       game.answer(a);
       if (!game.done) game.next();
     }
-    if (!game.done && save.started === save.answers.length) {
+    // In dev, every code save reloads the page, so only punish with ?strict.
+    const punishReload = !import.meta.env.DEV || params.has('strict');
+    if (punishReload && !game.done && save.started === save.answers.length) {
       game.answer(null);
       save.answers.push(null);
       saveDaily(save);
@@ -118,7 +120,7 @@ function startDaily(): void {
       stats = recordDaily(stats, today, game.altitude);
       saveStats(stats);
     }
-    hudRound.textContent = 'vége';
+    hudRound.textContent = 'end';
     end.daily({ day: dayNumber(today), altitude: game.altitude, bands: game.bands, stats, onEndless: startEndless });
   };
   if (game.done) return finish(false);
@@ -138,7 +140,7 @@ function startDaily(): void {
 
 function startEndless(): void {
   end.hide();
-  hudLabel.textContent = 'végtelen';
+  hudLabel.textContent = 'endless';
   const game = new Game(mulberry32(Math.floor(Math.random() * 2 ** 31)), { total: Infinity, startAltitude: ENDLESS_START });
   scene.setTarget(ENDLESS_START);
   playRounds(game, {
@@ -146,7 +148,7 @@ function startEndless(): void {
       const stats = loadStats();
       const newBest = game.peak > stats.endlessBest;
       if (newBest) saveStats({ ...stats, endlessBest: game.peak });
-      hudRound.textContent = 'vége';
+      hudRound.textContent = 'end';
       end.endless({
         rounds: game.bands.length,
         peak: game.peak,
@@ -178,22 +180,22 @@ if (import.meta.env.DEV) {
 /** Dev-only controls to fly through the city and try the feedback effects. */
 function mountDevPanel(startAlt: number): void {
   const zoneName = (m: number): string =>
-    m < ZONE.sewerTop ? 'csatorna'
+    m < ZONE.sewerTop ? 'sewer'
       : m < ZONE.bridge - 20 ? 'Zaun'
-        : m < ZONE.bridge + 40 ? 'a híd'
+        : m < ZONE.bridge + 40 ? 'the dam'
           : m < ZONE.piltoverTop ? 'Piltover'
-            : m < ZONE.starsFrom ? 'felhők'
-              : 'csillagok';
+            : m < ZONE.starsFrom ? 'clouds'
+              : 'stars';
 
   const panel = document.createElement('div');
   panel.className = 'dev';
   panel.innerHTML = `
-    <label><span class="tag">DEV</span><input id="dev-alt" type="range" min="0" max="2500" step="10" value="0"><span id="dev-zone">csatorna</span></label>
+    <label><span class="tag">DEV</span><input id="dev-alt" type="range" min="0" max="2500" step="10" value="0"><span id="dev-zone">sewer</span></label>
     <div class="row">
       ${BANDS.map((b) => `<button data-band="${b}">${b}</button>`).join('')}
-      <button id="dev-ship">Hajó: pixeles</button>
-      <button id="dev-reset">Vissza le</button>
-      <button id="dev-clear">Napi törlése</button>
+      <button id="dev-ship">Ship: pixel</button>
+      <button id="dev-reset">Back down</button>
+      <button id="dev-clear">Clear daily</button>
     </div>`;
   document.body.appendChild(panel);
 
@@ -221,7 +223,7 @@ function mountDevPanel(startAlt: number): void {
   shipBtn.addEventListener('click', () => {
     original = !original;
     scene.setShipStyle(original ? 'original' : 'pixel');
-    shipBtn.textContent = `Hajó: ${original ? 'eredeti' : 'pixeles'}`;
+    shipBtn.textContent = `Ship: ${original ? 'original' : 'pixel'}`;
   });
   panel.querySelector('#dev-reset')!.addEventListener('click', () => setAlt(0));
   panel.querySelector('#dev-clear')!.addEventListener('click', () => {

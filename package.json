@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "fetch-data": "node scripts/fetch-data.ts"
+    "fetch-data": "node scripts/fetch-data.ts",
+    "db": "vite --open /db.html"
   },
   "devDependencies": {
     "typescript": "^7.0.2",

@@ -1,14 +1,14 @@
 import { champions, items, type Champion, type Item } from '../data';
 
-const num = new Intl.NumberFormat('hu-HU');
+const num = new Intl.NumberFormat('en-US');
 
 interface TemplateBase {
   id: string;
   /** Short title shown above the question. */
   title: string;
-  /** The 'name' question, Hungarian. */
+  /** The 'name' question (game text is English). */
   question: string;
-  /** The 'guess' question about one champion/item, Hungarian. */
+  /** The 'guess' question about one champion/item. */
   ask: (name: string) => string;
   /** Unit shown next to the number input ('' for none). */
   unit: string;
@@ -36,9 +36,9 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
   {
     id: 'item-gold',
     pool: 'item',
-    title: 'Item ára',
-    question: 'Melyik item ára van a legközelebb ehhez?',
-    ask: (n) => `Mennyibe kerül a(z) ${n}?`,
+    title: 'Item cost',
+    question: 'Which item costs closest to this?',
+    ask: (n) => `How much does ${n} cost?`,
     unit: 'gold',
     scale: 200,
     value: (i) => i.gold,
@@ -49,8 +49,8 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
     id: 'champ-range',
     pool: 'champion',
     title: 'Attack range',
-    question: 'Melyik champion attack range-e van a legközelebb ehhez?',
-    ask: (n) => `Mennyi ${n} attack range-e?`,
+    question: 'Which champion\'s attack range is closest to this?',
+    ask: (n) => `What is ${n}'s attack range?`,
     unit: '',
     scale: 50,
     value: (c) => c.stats.attackRange,
@@ -60,8 +60,8 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
     id: 'champ-ms',
     pool: 'champion',
     title: 'Move speed',
-    question: 'Melyik champion alap move speedje van a legközelebb ehhez?',
-    ask: (n) => `Mennyi ${n} alap move speedje?`,
+    question: 'Which champion\'s base move speed is closest to this?',
+    ask: (n) => `What is ${n}'s base move speed?`,
     unit: '',
     scale: 10,
     value: (c) => c.stats.moveSpeed,
@@ -70,9 +70,9 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
   {
     id: 'champ-hp',
     pool: 'champion',
-    title: 'Alap HP',
-    question: 'Melyik champion 1. szintű HP-ja van a legközelebb ehhez?',
-    ask: (n) => `Mennyi ${n} HP-ja 1. szinten?`,
+    title: 'Base HP',
+    question: 'Which champion\'s level 1 HP is closest to this?',
+    ask: (n) => `How much HP does ${n} have at level 1?`,
     unit: 'HP',
     scale: 40,
     value: (c) => c.stats.hp,
@@ -81,9 +81,9 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
   {
     id: 'champ-year',
     pool: 'champion',
-    title: 'Megjelenés',
-    question: 'Melyik champion jelent meg ebben az évben (vagy legközelebb hozzá)?',
-    ask: (n) => `Melyik évben jelent meg ${n}?`,
+    title: 'Release year',
+    question: 'Which champion was released in this year (or closest to it)?',
+    ask: (n) => `In which year was ${n} released?`,
     unit: '',
     scale: 2,
     value: (c) => (c.releaseDate ? Number(c.releaseDate.slice(0, 4)) : null),
@@ -92,13 +92,13 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
   {
     id: 'champ-skins',
     pool: 'champion',
-    title: 'Skinek',
-    question: 'Melyik championnak van legközelebb ennyi skinje (chromák nélkül)?',
-    ask: (n) => `${n}: hány skinje van (chromák nélkül)?`,
-    unit: 'skin',
+    title: 'Skins',
+    question: 'Which champion has closest to this many skins (chromas not counted)?',
+    ask: (n) => `How many skins does ${n} have (chromas not counted)?`,
+    unit: 'skins',
     scale: 4,
     value: (c) => c.skins,
-    format: (v) => `${v} skin`,
+    format: (v) => `${v} skin${v === 1 ? '' : 's'}`,
   },
 ];
 

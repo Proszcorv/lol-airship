@@ -2,11 +2,11 @@ import type { Band } from './types';
 
 /** Rank by final altitude (meters), lowest first. Tied to the city's zones. */
 export const RANKS: readonly (readonly [number, string])[] = [
-  [0, 'A csatorna foglya'],
-  [300, 'Zaun ködében'],
-  [1000, 'Kijutottál a szmogból'],
-  [1600, 'Piltover felett'],
-  [1900, 'A csillagokig'],
+  [0, 'Stuck in the sewer'],
+  [300, 'Lost in the Zaun fog'],
+  [1000, 'Out of the smog'],
+  [1600, 'Above Piltover'],
+  [1900, 'To the stars'],
 ];
 
 export function rankFor(altitude: number): string {
@@ -23,7 +23,7 @@ export const SQUARE: Record<Band, string> = {
   miss: '⬛',
 };
 
-const num = new Intl.NumberFormat('hu-HU');
+const num = new Intl.NumberFormat('en-US');
 
 /** Spoiler-free result to paste anywhere. */
 export function shareText(day: number, altitude: number, bands: readonly Band[], url: string): string {

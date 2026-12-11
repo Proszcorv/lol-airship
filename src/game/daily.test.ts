@@ -43,13 +43,13 @@ describe('stats', () => {
 
 describe('rank and share', () => {
   it('ranks by altitude', () => {
-    expect(rankFor(0)).toBe('A csatorna foglya');
-    expect(rankFor(1000)).toBe('Kijutottál a szmogból');
-    expect(rankFor(2240)).toBe('A csillagokig');
+    expect(rankFor(0)).toBe('Stuck in the sewer');
+    expect(rankFor(1000)).toBe('Out of the smog');
+    expect(rankFor(2240)).toBe('To the stars');
   });
 
   it('shares without spoilers', () => {
     const t = shareText(3, 1520, ['perfect', 'good', 'ok', 'bad', 'miss'], 'https://example.test/');
-    expect(t.split('\n')).toEqual(['Léghajó #3 – 1520 m', '🟦🟨🟩🟫⬛', 'Kijutottál a szmogból', 'https://example.test/']);
+    expect(t.split('\n')).toEqual(['Léghajó #3 – 1,520 m', '🟦🟨🟩🟫⬛', 'Out of the smog', 'https://example.test/']);
   });
 });
