@@ -25,7 +25,7 @@ A reference/prototype.html egy korai demó: a hajó animációi és a pixeles te
 - Riot **Data Dragon** (champion és item adatok: ár, stat, régió/faction, megjelenés). Ahol a Data Dragonból hiányzik valami (például a megjelenési dátum vagy a skinek száma), ott kézzel karbantartott JSON kell, forrásmegjelöléssel.
 - A Data Dragon mellett más forrás is használható (hivatalos patch note-ok, League of Legends Wiki, CommunityDragon), mezőnkénti forrásmegjelöléssel és a licenc betartásával (a wiki CC BY-SA).
 - A skin-adatok (év, RP ár, skinvonal) a wiki `Module:SkinData` moduljából jönnek (`src/data/skins.json`).
-- A lore-számok (magasság, kor) rajongói összesítésekből és videókból is jöhetnek. A forráslistákat szó szerint a `scripts/lore-sources/` tárolja, a `scripts/build-lore.ts` csak azt veszi át, amiben a források egyeznek (`src/data/lore.json`). A kártyán jelezzük, hogy ez rajongói becslés.
+- A lore-számok (magasság, kor) rajongói összesítésekből és videókból is jöhetnek. A forráslistákat szó szerint a `scripts/lore-sources/` tárolja, a `scripts/build-lore.ts` a források átlagát veszi (`src/data/lore.json`). Az óriások és az ősi lények is benne vannak, náluk a pontozási skála az értékkel arányosan nő (`scaleFor`). Az `EXCLUDED` lista kihagyja, ahol nem egyértelmű, kit számolunk (például az Aspect-hordozók korát). A kártyán jelezzük, hogy ez rajongói becslés.
 - Lore-ból csak számos kérdés lehet. Kapcsolatok („ki kinek a húga”), a kapcsolódó championok száma és a novellák száma nem kell.
 - **Build-time snapshot:** egy `scripts/fetch-data.ts` script lekéri az aktuális patch adatait, és `src/data/*.json`-ba menti. Ezeket commitold. Futás közben a játék ne hívjon külső API-t.
 
