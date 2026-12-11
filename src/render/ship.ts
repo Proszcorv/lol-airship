@@ -1,11 +1,12 @@
-import shipUrl from '../../assets/ship_right_px.png';
+// Despite its name, ship_left_px.png is the one facing right (bowsprit on the right).
+import shipUrl from '../../assets/ship_left_px.png';
 import { pixelateImage } from './pixelate';
 import { SHIP_X, SHIP_Y } from './world';
 
 /** 'pixel': quantized to the game palette (default). 'original': the source PNG, smoothly scaled. */
 export type ShipStyle = 'pixel' | 'original';
 
-/** Drawn body width in logical pixels (a third of the 240 px source). */
+/** Drawn body width in logical pixels (a third of the 240 px wide source). */
 export const SHIP_W = 80;
 
 /** The player's airship: bobbing, rocking, and a spring-damped tilt. */
