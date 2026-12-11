@@ -16,9 +16,16 @@ export interface Cam {
   alt: number;
 }
 
+/**
+ * The camera's vertical offset for layer `f`, snapped to whole pixels once
+ * per layer. Every piece of a layer then steps on the same frame; rounding
+ * each piece on its own made slow climbs and sinks shimmer.
+ */
+const camRow = (cam: Cam, f: number): number => Math.round(cam.alt * PX_PER_M * f);
+
 /** World altitude (m) to screen row for layer `f`. */
 export function screenY(alt: number, cam: Cam, f = 1): number {
-  return SHIP_Y - (alt - cam.alt) * PX_PER_M * f;
+  return SHIP_Y - alt * PX_PER_M * f + camRow(cam, f);
 }
 
 /** World x (layer pixels) to screen column for layer `f`. */
@@ -28,7 +35,7 @@ export function screenX(x: number, cam: Cam, f = 1): number {
 
 /** Screen row back to world altitude for layer `f`. */
 export function altAt(y: number, cam: Cam, f = 1): number {
-  return cam.alt + (SHIP_Y - y) / (PX_PER_M * f);
+  return (SHIP_Y - y + camRow(cam, f)) / (PX_PER_M * f);
 }
 
 /** Screen column back to world x for layer `f`. */

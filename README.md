@@ -32,7 +32,7 @@ Built with Vite and TypeScript, using no framework and a 180 px tall pixel canva
 
 - Champion and item data comes from Riot's **Data Dragon**.
 - Release dates, Blue Essence costs and skin data (release year, RP price, skin lines) come from the **League of Legends Wiki** (CC BY-SA 3.0).
-- Champion heights and ages are fan estimates (Riot publishes no official list), taken only where two community charts agree: [esports.net (heights)](https://www.esports.net/news/lol/league-of-legends-champions-height), [esports.net (ages)](https://www.esports.net/news/lol/league-of-legends-champions-ages/) and [esportstales](https://www.esportstales.com/league-of-legends/champions-heights-and-weights). See `scripts/build-lore.ts`.
+- Champion heights and ages are fan estimates (Riot publishes no official list), combining two community charts (averaged where they disagree): [esports.net (heights)](https://www.esports.net/news/lol/league-of-legends-champions-height), [esports.net (ages)](https://www.esports.net/news/lol/league-of-legends-champions-ages/) and [esportstales](https://www.esportstales.com/league-of-legends/champions-heights-and-weights). See `scripts/build-lore.ts`.
 - Regions come from **Universe of League of Legends**.
 
 Per-field sources are listed in `src/data/meta.json`.

@@ -4,7 +4,7 @@ import { BANDS, climbFor, nextCombo } from './game/scoring';
 import { DAILY_ROUNDS, ENDLESS_START, Game, sinkRate } from './game/state';
 import { clearDaily, loadDaily, loadStats, recordDaily, saveDaily, saveStats } from './game/storage';
 import type { Band } from './game/types';
-import { TIME_LIMIT, type Answer } from './puzzles/rounds';
+import { ENDLESS_TIME_LIMIT, TIME_LIMIT, type Answer } from './puzzles/rounds';
 import { mulberry32 } from './render/random';
 import { Scene } from './render/scene';
 import { RoundCard } from './ui/card';
@@ -205,7 +205,8 @@ function startEndless(): void {
     const round = game.current;
     const label = `Round ${game.index + 1}`;
     hudRound.textContent = label;
-    card.ask(round, label, null, (a) => {
+    card.ask(round, label, ENDLESS_TIME_LIMIT[round.kind], (a) => {
+      if (over) return;
       const out = game.answer(a);
       scene.setTarget(game.altitude, 3);
       scene.feedback(out.band, out.combo);

@@ -1,6 +1,6 @@
 import { bandFor } from '../game/scoring';
 import type { Band } from '../game/types';
-import { valuesOf, type ClosestTemplate, type NameableTemplate, type Valued } from './templates';
+import { scaleOf, valuesOf, type ClosestTemplate, type NameableTemplate, type Valued } from './templates';
 
 /** Name a champion/item whose value is nearest `target`. */
 export interface NameRound {
@@ -31,6 +31,8 @@ export interface Outcome {
 
 /** Time allowed per round kind, in seconds. */
 export const TIME_LIMIT: Record<Round['kind'], number> = { name: 15, guess: 10 };
+/** Endless is faster: less time to think, and running out sinks you like a miss. */
+export const ENDLESS_TIME_LIMIT: Record<Round['kind'], number> = { name: 10, guess: 7 };
 
 /**
  * Pick a target from the values that really occur, so a perfect answer
@@ -53,7 +55,7 @@ export function makeGuessRound(template: ClosestTemplate, rng: () => number, avo
 export function hasPerfect(round: Round): boolean {
   if (round.kind === 'guess') return true;
   return valuesOf(round.template).some(
-    (v) => bandFor('name', v.value - round.target, round.template.scale) === 'perfect',
+    (v) => bandFor('name', v.value - round.target, scaleOf(round.template, round.target)) === 'perfect',
   );
 }
 
@@ -75,7 +77,7 @@ function evaluateName(round: NameRound, answer: Answer): Outcome {
 
   if (!pick) return { band: 'miss', mine: null, best };
   return {
-    band: bandFor('name', pick.value - round.target, round.template.scale),
+    band: bandFor('name', pick.value - round.target, scaleOf(round.template, round.target)),
     mine: { name: pick.name, value: pick.value },
     best,
   };
@@ -86,7 +88,7 @@ function evaluateGuess(round: GuessRound, answer: Answer): Outcome {
   const value = answer && 'value' in answer ? answer.value : null;
   if (value === null || !Number.isFinite(value)) return { band: 'miss', mine: null, best };
   return {
-    band: bandFor('guess', value - round.subject.value, round.template.scale),
+    band: bandFor('guess', value - round.subject.value, scaleOf(round.template, round.subject.value)),
     mine: { value },
     best,
   };

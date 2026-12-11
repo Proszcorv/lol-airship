@@ -14,6 +14,8 @@ interface TemplateBase {
   unit: string;
   /** Deviation that counts as one "scale unit" for banding (see scoring.ts). */
   scale: number;
+  /** Optional scale that grows with the true value (for answers spanning orders of magnitude). */
+  scaleFor?: (truth: number) => number;
   format: (v: number) => string;
   /** Small print on the card (data scope / source); a default is used when missing. */
   note?: string;
@@ -151,10 +153,18 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
     ask: (n) => `How much RP does ${n} cost?`,
     unit: 'RP',
     scale: 150,
-    subjects: lazy(() =>
-      skins
-        .filter((s) => s.cost !== null && s.cost >= 390 && s.cost <= 3250)
-        .map((s) => ({ id: s.id, name: s.name, value: s.cost as number }))),
+    // Half of all skins cost 1350 RP, so "1350" would nearly always win:
+    // every price tier gets the same share of questions instead.
+    subjects: lazy(() => {
+      const tiers = new Map<number, Valued[]>();
+      for (const s of skins) {
+        if (s.cost === null || s.cost < 390 || s.cost > 3250) continue;
+        tiers.set(s.cost, [...(tiers.get(s.cost) ?? []), { id: s.id, name: s.name, value: s.cost }]);
+      }
+      const PER_TIER = 60;
+      return [...tiers.values()].flatMap((list) =>
+        list.length <= PER_TIER ? list : Array.from({ length: PER_TIER }, (_, i) => list[Math.floor((i * list.length) / PER_TIER)]));
+    }),
     format: (v) => `${num.format(v)} RP`,
     note: `Original store price. ${SKIN_NOTE}`,
   },
@@ -202,9 +212,22 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
     ask: (n) => `How tall is ${n} (in cm)?`,
     unit: 'cm',
     scale: 6,
-    // giants (Galio, Malphite…) would break the cm scale
     subjects: lazy(() => loreSubjects('height', (m) => m <= 3, (m) => Math.round(m * 100))),
     format: (v) => `${num.format(v)} cm`,
+    note: LORE_NOTE,
+  },
+  {
+    id: 'lore-giant',
+    pool: 'fixed',
+    title: 'Giant height',
+    question: '',
+    ask: (n) => `How tall is ${n} (in meters)?`,
+    unit: 'm',
+    scale: 1,
+    // a 100 m colossus is judged in tens of meters, a 4 m one in meters
+    scaleFor: (v) => Math.max(0.6, v * 0.12),
+    subjects: lazy(() => loreSubjects('height', (m) => m > 3, (m) => Math.round(m))),
+    format: (v) => `${num.format(v)} m`,
     note: LORE_NOTE,
   },
   {
@@ -215,12 +238,16 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
     ask: (n) => `How old is ${n}?`,
     unit: 'years',
     scale: 3,
-    // ancient beings are too vague and too far off this scale
-    subjects: lazy(() => loreSubjects('age', (y) => y <= 150)),
+    // a 9-year-old is judged in years, a 10,000-year-old in centuries
+    scaleFor: (v) => Math.max(3, v * 0.1),
+    subjects: lazy(() => loreSubjects('age', () => true)),
     format: (v) => count(v, 'year'),
     note: LORE_NOTE,
   },
 ];
+
+/** The banding scale of a template for a given true value. */
+export const scaleOf = (t: ClosestTemplate, truth: number): number => t.scaleFor?.(truth) ?? t.scale;
 
 export interface Valued {
   id: string;

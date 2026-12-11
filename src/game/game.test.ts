@@ -23,14 +23,19 @@ describe('skin, skin line and region templates', () => {
   it('use real data', () => {
     const v = (id: string, name: string) => valuesOf(tpl(id)).find((s) => s.name === name)?.value;
     expect(v('skin-year', 'Dynasty Ahri')).toBe(2011);
-    expect(v('skin-cost', 'Dynasty Ahri')).toBe(975);
+    // price tiers are evened out: 1350 RP is no longer the answer to most questions
+    const tiers = new Map<number, number>();
+    for (const s of valuesOf(tpl('skin-cost'))) tiers.set(s.value, (tiers.get(s.value) ?? 0) + 1);
+    expect(tiers.get(1350)).toBe(tiers.get(975));
+    expect(tiers.size).toBeGreaterThanOrEqual(5);
     expect(v('skin-line', 'Star Guardian')).toBeGreaterThan(10);
     expect(v('skin-line', 'Legacy')).toBeUndefined();
     expect(v('region-size', 'Ionia')).toBeGreaterThan(15);
     expect(v('lore-height', 'Jinx')).toBe(160);
     expect(v('lore-height', 'Galio')).toBeUndefined();
+    expect(v('lore-giant', 'Galio')).toBe(49);
     expect(v('lore-age', 'Annie')).toBe(9);
-    expect(v('lore-age', 'Kalista')).toBeUndefined();
+    expect(v('lore-age', 'Nasus')).toBeGreaterThan(3000);
   });
 
   it('are never picked for name rounds', () => {
