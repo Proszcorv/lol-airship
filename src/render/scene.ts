@@ -1,5 +1,5 @@
 import type { Band } from '../game/types';
-import { City } from './city';
+import { City, FAR_F, MID_F } from './city';
 import { altAt, screenY, worldX, wrap, type Cam } from './draw';
 import { Particles } from './particles';
 import { mulberry32, range } from './random';
@@ -39,6 +39,7 @@ export class Scene {
   private shake = 0;
   private puffTimer = 0;
   private last = 0;
+  private frameDt = 1 / 60;
 
   constructor(canvas: HTMLCanvasElement, private readonly opts: SceneOptions) {
     canvas.width = W;
@@ -125,6 +126,7 @@ export class Scene {
   private frame(dt: number): void {
     const { ctx, cam } = this;
     this.t += dt;
+    this.frameDt = dt;
     const t = this.t;
     cam.x += FORWARD_SPEED * dt;
     cam.alt += (this.target - cam.alt) * (1 - Math.exp(-dt * 2.2));
@@ -139,9 +141,12 @@ export class Scene {
 
     this.sky.drawBackdrop(ctx, cam, t);
     this.city.drawFar(ctx, cam, t);
-    this.sky.drawHaze(ctx, cam);
+    this.sky.drawHaze(ctx, cam, FAR_F, 1.6);
+    this.city.drawMid(ctx, cam, t);
+    this.sky.drawHaze(ctx, cam, MID_F, 0.8);
+    this.sky.drawRays(ctx, cam, t);
     this.city.drawSewerBack(ctx, cam);
-    this.city.drawNear(ctx, cam, t);
+    this.city.drawNear(ctx, cam, t, this.vent);
     this.drawMotes(cam, t);
     this.sky.drawSmog(ctx, cam);
     this.sky.drawClouds(ctx, cam, t);
@@ -193,14 +198,16 @@ export class Scene {
         life: 1.6, size: 1, grow: 0, rgb: '150,230,170', alpha: 0.85,
       });
     }
-    // chimney smoke in Zaun
-    for (const c of this.city.chimneys(cam)) {
-      if (this.rand() < dt * 2.5) {
-        this.fx.add({
-          x: c.x, alt: c.alt, vx: -4 + (this.rand() - 0.5) * 8, va: 10 + this.rand() * 6, ga: 0,
-          life: 2.6, size: 2, grow: 2.2, rgb: '130,160,140', alpha: 0.4,
-        });
-      }
-    }
   }
+
+  /** Chimney tops reported while drawing; they puff thick smoke now and then. */
+  private readonly vent = (sx: number, sy: number): void => {
+    if (sx < -10 || sx > W + 10 || sy < -10 || sy > H + 10) return;
+    if (this.rand() > this.frameDt * 1.6) return;
+    const dark = this.rand() < 0.6;
+    this.fx.add({
+      x: worldX(sx, this.cam), alt: altAt(sy, this.cam), vx: -6 + (this.rand() - 0.5) * 6, va: 12 + this.rand() * 8, ga: 0,
+      life: 3.2, size: 3, grow: 3.2, rgb: dark ? '58,60,58' : '120,130,122', alpha: dark ? 0.55 : 0.4,
+    });
+  };
 }

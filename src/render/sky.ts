@@ -1,6 +1,5 @@
 import { colorAt, css, valueAt } from './color';
 import { altAt, px, screenY, wrap, type Cam } from './draw';
-import { FAR_F } from './city';
 import { mulberry32, range } from './random';
 import { BACKDROP, H, HAZE, HAZE_ALPHA, SMOG, W, ZONE } from './world';
 
@@ -19,6 +18,14 @@ interface Star {
 }
 
 const BACKDROP_F = 0.6;
+
+/** Strength of the light shafts by camera altitude: only inside Zaun. */
+const RAYS: (readonly [number, number])[] = [
+  [250, 0],
+  [450, 0.6],
+  [900, 1],
+  [1060, 0],
+];
 const SUN_F = 0.3;
 /** Clouds wrap around a strip this wide (pixels). */
 const CLOUD_LOOP = W + 200;
@@ -63,12 +70,33 @@ export class Sky {
     }
   }
 
-  /** Veil over the far layer so it reads as distant: green smog low, warm air high. */
-  drawHaze(ctx: CanvasRenderingContext2D, cam: Cam): void {
+  /**
+   * Veil laid over a depth layer so it reads as distant: green smog low,
+   * warm air high. `f` is that layer's parallax, `mult` scales the strength.
+   */
+  drawHaze(ctx: CanvasRenderingContext2D, cam: Cam, f: number, mult: number): void {
     for (let y = 0; y < H; y += 2) {
-      const alt = altAt(y, cam, FAR_F);
-      const alpha = valueAt(HAZE_ALPHA, alt);
-      if (alpha > 0.01) px(ctx, 0, y, W, 2, css(colorAt(HAZE, alt), alpha));
+      const alt = altAt(y, cam, f);
+      const alpha = valueAt(HAZE_ALPHA, alt) * mult;
+      if (alpha > 0.01) px(ctx, 0, y, W, 2, css(colorAt(HAZE, alt), Math.min(0.9, alpha)));
+    }
+  }
+
+  /** Slanted shafts of daylight falling into Zaun from the gaps above. */
+  drawRays(ctx: CanvasRenderingContext2D, cam: Cam, t: number): void {
+    const k = valueAt(RAYS, cam.alt);
+    if (k < 0.01) return;
+    const loop = W + 160;
+    for (let i = 0; i < 4; i++) {
+      const w = 18 + ((i * 13) % 20);
+      const x0 = wrap(i * 101 - cam.x * 0.25, loop) - 80;
+      const flicker = 0.75 + 0.25 * Math.sin(t * 0.4 + i * 1.7);
+      for (let y = 0; y < H; y += 2) {
+        const fade = 1 - y / H;
+        const a = 0.09 * k * flicker * fade;
+        if (a < 0.005) break;
+        px(ctx, x0 + y * 0.45, y, w, 2, `rgba(255,240,200,${a.toFixed(3)})`);
+      }
     }
   }
 
