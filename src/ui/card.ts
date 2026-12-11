@@ -1,8 +1,9 @@
 import { champions, items, meta } from '../data';
-import { CLIMB } from '../game/scoring';
+import { comboMultiplier } from '../game/scoring';
+import type { Scored } from '../game/state';
 import { NameIndex, type Searchable } from '../game/search';
 import type { Band } from '../game/types';
-import type { Answer, Outcome, Round } from '../puzzles/rounds';
+import type { Answer, Round } from '../puzzles/rounds';
 import { el } from './dom';
 
 const champIndex = new NameIndex(champions);
@@ -224,13 +225,14 @@ export class RoundCard {
   }
 
   /** Show how the answer did; `onNext` continues. */
-  result(round: Round, out: Outcome, nextLabel: string, onNext: () => void): void {
+  result(round: Round, out: Scored, nextLabel: string, onNext: () => void): void {
     const t = round.template;
     this.root.querySelector('.suggest')?.replaceChildren();
     const res = el('div', `card-result band-${out.band}`);
     const verdict = el('div', 'card-verdict');
-    verdict.append(el('b', '', out.mine ? BAND_TEXT[out.band] : "Time's up!"), el('span', 'card-climb', signed(CLIMB[out.band])));
+    verdict.append(el('b', '', out.mine ? BAND_TEXT[out.band] : "Time's up!"), el('span', 'card-climb', signed(out.climb)));
     res.append(verdict);
+    if (out.combo > 1) res.append(el('p', 'card-combo', `Combo ×${out.combo} · climb ×${comboMultiplier(out.combo)}`));
 
     const line = (k: string, v: string) => {
       const p = el('p', 'card-line');

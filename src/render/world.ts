@@ -1,11 +1,23 @@
 import type { ColorStop, RGB } from './color';
 
-/** Logical canvas resolution (16:9, landscape). */
-export const W = 320;
+/**
+ * Logical canvas resolution. The height is fixed; the width follows the
+ * window's aspect ratio (16:9 gives 320) so the stage fills the screen.
+ */
 export const H = 180;
+export const MIN_W = 320;
+export const MAX_W = 480;
+export let W = MIN_W;
 
 /** Screen position of the ship's center; the camera follows this point. */
-export const SHIP_X = 120;
+export let SHIP_X = 120;
+
+/** Set the logical width (clamped); call before drawing the next frame. */
+export function setViewWidth(w: number): void {
+  W = Math.round(Math.max(MIN_W, Math.min(MAX_W, w)));
+  // the ship keeps 3/8 of the way across; the card has the rest
+  SHIP_X = Math.round(W * 0.375);
+}
 export const SHIP_Y = 100;
 
 /** Screen pixels per meter of altitude in the ship's own layer. */

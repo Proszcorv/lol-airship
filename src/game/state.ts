@@ -1,6 +1,6 @@
 import { evaluate, hasPerfect, makeGuessRound, makeNameRound, type Answer, type Outcome, type Round } from '../puzzles/rounds';
 import { CLOSEST_TEMPLATES } from '../puzzles/templates';
-import { CLIMB } from './scoring';
+import { climbFor, nextCombo } from './scoring';
 import type { Band } from './types';
 
 export const DAILY_ROUNDS = 7;
@@ -44,6 +44,12 @@ export interface GameOptions {
   startAltitude?: number;
 }
 
+/** An outcome with what it earned: meters (combo included) and the combo after it. */
+export interface Scored extends Outcome {
+  climb: number;
+  combo: number;
+}
+
 /** One playthrough: the rounds, the answers so far and the altitude they earned. */
 export class Game {
   readonly total: number;
@@ -53,6 +59,8 @@ export class Game {
   peak: number;
   readonly bands: Band[] = [];
   readonly answers: Answer[] = [];
+  /** Perfect/good answers in a row (see scoring.ts). */
+  combo = 0;
   private answered = false;
   private readonly source: RoundSource;
 
@@ -81,15 +89,17 @@ export class Game {
     return this.endless ? this.altitude <= 0 : this.index === this.total - 1;
   }
 
-  answer(a: Answer): Outcome {
+  answer(a: Answer): Scored {
     if (this.answered) throw new Error('round already answered');
     const out = evaluate(this.current, a);
     this.answered = true;
     this.answers.push(a);
     this.bands.push(out.band);
-    this.altitude = Math.max(0, this.altitude + CLIMB[out.band]);
+    this.combo = nextCombo(this.combo, out.band);
+    const climb = climbFor(out.band, this.combo);
+    this.altitude = Math.max(0, this.altitude + climb);
     this.peak = Math.max(this.peak, this.altitude);
-    return out;
+    return { ...out, climb, combo: this.combo };
   }
 
   next(): void {

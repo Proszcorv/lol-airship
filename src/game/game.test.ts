@@ -3,7 +3,7 @@ import { champions, items } from '../data';
 import { evaluate, hasPerfect, makeGuessRound, makeNameRound, type GuessRound, type NameRound } from '../puzzles/rounds';
 import { CLOSEST_TEMPLATES } from '../puzzles/templates';
 import { mulberry32 } from '../render/random';
-import { bandFor } from './scoring';
+import { bandFor, climbFor, CLIMB, nextCombo } from './scoring';
 import { NameIndex, normalize } from './search';
 import { DAILY_ROUNDS, ENDLESS_START, Game, RoundSource } from './state';
 
@@ -43,15 +43,33 @@ describe('NameIndex', () => {
 describe('bandFor', () => {
   it('maps relative deviation to five bands', () => {
     expect(bandFor('name', 0, 200)).toBe('perfect');
-    expect(bandFor('name', -100, 200)).toBe('good');
-    expect(bandFor('name', 300, 200)).toBe('ok');
-    expect(bandFor('name', 800, 200)).toBe('bad');
-    expect(bandFor('name', 801, 200)).toBe('miss');
+    expect(bandFor('name', 20, 200)).toBe('perfect');
+    expect(bandFor('name', -200, 200)).toBe('good');
+    expect(bandFor('name', 500, 200)).toBe('ok');
+    expect(bandFor('name', 1000, 200)).toBe('bad');
+    expect(bandFor('name', 1001, 200)).toBe('miss');
   });
 
   it('is more lenient for guessing a number', () => {
-    expect(bandFor('guess', 50, 200)).toBe('perfect');
-    expect(bandFor('name', 50, 200)).toBe('good');
+    expect(bandFor('guess', 60, 200)).toBe('perfect');
+    expect(bandFor('name', 60, 200)).toBe('good');
+  });
+});
+
+describe('combo', () => {
+  it('builds on perfect/good answers and breaks on anything worse', () => {
+    let c = 0;
+    c = nextCombo(c, 'perfect');
+    c = nextCombo(c, 'good');
+    expect(c).toBe(2);
+    expect(nextCombo(c, 'ok')).toBe(0);
+  });
+
+  it('multiplies climbs only, up to ×2', () => {
+    expect(climbFor('perfect', 1)).toBe(CLIMB.perfect);
+    expect(climbFor('perfect', 3)).toBe(Math.round(CLIMB.perfect * 1.5));
+    expect(climbFor('good', 10)).toBe(CLIMB.good * 2);
+    expect(climbFor('miss', 5)).toBe(CLIMB.miss);
   });
 });
 
@@ -78,8 +96,8 @@ describe('guess rounds', () => {
     const ie = item('Infinity Edge');
     const round: GuessRound = { kind: 'guess', template: tpl('item-gold'), subject: { id: ie.id, name: ie.name, value: ie.gold } };
     expect(evaluate(round, { value: 3450 }).band).toBe('perfect');
-    expect(evaluate(round, { value: 3400 }).band).toBe('good');
-    expect(evaluate(round, { value: 3300 }).band).toBe('ok');
+    expect(evaluate(round, { value: 3300 }).band).toBe('good');
+    expect(evaluate(round, { value: 3000 }).band).toBe('ok');
     expect(evaluate(round, { value: 1000 }).band).toBe('miss');
     expect(evaluate(round, null).band).toBe('miss');
   });
@@ -134,6 +152,6 @@ describe('Game', () => {
       g.next();
       n++;
     }
-    expect(n).toBe(Math.ceil(ENDLESS_START / 150));
+    expect(n).toBe(Math.ceil(ENDLESS_START / -CLIMB.miss));
   });
 });

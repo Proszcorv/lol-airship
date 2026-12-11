@@ -1,12 +1,12 @@
 import type { Band, RoundKind } from './types';
 
-/** Meters climbed per answer band (starting values; to be tuned). */
+/** Base meters climbed per answer band, before the combo bonus. */
 export const CLIMB: Record<Band, number> = {
-  perfect: 320,
-  good: 190,
-  ok: 90,
-  bad: -60,
-  miss: -150,
+  perfect: 360,
+  good: 220,
+  ok: 120,
+  bad: -40,
+  miss: -110,
 };
 
 /** Bands from best to worst. */
@@ -18,8 +18,8 @@ export const BANDS: readonly Band[] = ['perfect', 'good', 'ok', 'bad', 'miss'];
  * above `bad` is `miss`. All band tuning lives here.
  */
 export const BAND_LIMITS: Record<RoundKind, Record<Exclude<Band, 'miss'>, number>> = {
-  name: { perfect: 0.05, good: 0.5, ok: 1.5, bad: 4 },
-  guess: { perfect: 0.25, good: 0.75, ok: 2, bad: 5 },
+  name: { perfect: 0.1, good: 1, ok: 2.5, bad: 5 },
+  guess: { perfect: 0.35, good: 1.25, ok: 3, bad: 6 },
   exact: { perfect: 0, good: 0.03, ok: 0.1, bad: 0.3 },
 };
 
@@ -32,4 +32,23 @@ export function bandFor(kind: RoundKind, deviation: number, scale: number): Band
   if (rel <= lim.ok + eps) return 'ok';
   if (rel <= lim.bad + eps) return 'bad';
   return 'miss';
+}
+
+/** Perfect and good answers in a row build a combo; anything worse breaks it. */
+export const COMBO_STEP = 0.25;
+export const COMBO_MAX = 2;
+
+export function nextCombo(combo: number, band: Band): number {
+  return band === 'perfect' || band === 'good' ? combo + 1 : 0;
+}
+
+/** Climb multiplier for the n-th answer in a combo (1st: ×1, 2nd: ×1.25 … up to ×2). */
+export function comboMultiplier(combo: number): number {
+  return Math.min(COMBO_MAX, 1 + COMBO_STEP * Math.max(0, combo - 1));
+}
+
+/** Meters gained for a band at a given combo; only climbs are multiplied. */
+export function climbFor(band: Band, combo: number): number {
+  const base = CLIMB[band];
+  return base > 0 ? Math.round(base * comboMultiplier(combo)) : base;
 }

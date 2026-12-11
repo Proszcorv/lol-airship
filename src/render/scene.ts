@@ -1,11 +1,12 @@
 import type { Band } from '../game/types';
 import { City, FAR_F, MID_F } from './city';
+import { Dock } from './dock';
 import { altAt, screenY, worldX, wrap, type Cam } from './draw';
 import { Particles } from './particles';
 import { mulberry32, range } from './random';
 import { Ship, type ShipStyle } from './ship';
 import { Sky } from './sky';
-import { FORWARD_SPEED, H, W, ZONE } from './world';
+import { FORWARD_SPEED, H, MAX_W, setViewWidth, W, ZONE } from './world';
 
 interface Mote {
   x: number;
@@ -30,12 +31,14 @@ export class Scene {
   private readonly ship = new Ship();
   private readonly fx = new Particles();
   private readonly motes: Mote[] = [];
+  readonly dock = new Dock();
   private readonly rand = Math.random;
 
   private readonly cam: Cam = { x: 0, alt: 0 };
   private target = 0;
   private t = 0;
   private flash = 0;
+  private flashRgb = '120,210,255';
   private shake = 0;
   private puffTimer = 0;
   private last = 0;
@@ -44,18 +47,22 @@ export class Scene {
   private fallV = 0;
   /** Seconds left of the choking engine after a miss. */
   private chokeTime = 0;
+  /** Extra upward speed after a good answer (m/s), decaying: the ship surges past its target and settles. */
+  private liftV = 0;
+  private lastAlt = 0;
+  /** Forward speed now and the one it eases to (0 while moored at the dock). */
+  private speed = 0;
+  private cruise = 0;
 
   constructor(canvas: HTMLCanvasElement, private readonly opts: SceneOptions) {
-    canvas.width = W;
-    canvas.height = H;
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('2D canvas not supported');
-    ctx.imageSmoothingEnabled = false;
     this.ctx = ctx;
+    this.resize(W);
 
     const r = mulberry32(3);
     for (let i = 0; i < 160; i++) {
-      this.motes.push({ x: r() * (W + 8), alt: range(r, -60, ZONE.bridge), size: 1 + Math.floor(r() * 2), drift: range(r, 3, 9) });
+      this.motes.push({ x: r() * (MAX_W + 8), alt: range(r, -60, ZONE.bridge), size: 1 + Math.floor(r() * 2), drift: range(r, 3, 9) });
     }
   }
 
@@ -73,17 +80,42 @@ export class Scene {
     this.target = this.cam.alt = Math.max(0, meters);
   }
 
+  /** Change the logical width (the height stays 180). */
+  resize(width: number): void {
+    setViewWidth(width);
+    const c = this.ctx.canvas;
+    if (c.width !== W) c.width = W;
+    if (c.height !== H) c.height = H;
+    this.ctx.imageSmoothingEnabled = false;
+  }
+
+  /** Cast off from the dock and start flying forward. */
+  launch(): void {
+    this.dock.gangway = false;
+    this.dock.finishBoarding();
+    this.cruise = FORWARD_SPEED;
+  }
+
+  /** Fly on without the dock (dev shortcuts). */
+  cruiseNow(): void {
+    this.launch();
+    this.speed = FORWARD_SPEED;
+    this.dock.hidden = true;
+  }
+
   setShipStyle(style: ShipStyle): void {
     this.ship.setStyle(style);
   }
 
   /** Visual feedback for an answer. Altitude change is set separately. */
-  feedback(band: Band): void {
+  feedback(band: Band, combo = 0): void {
     const rm = this.opts.reducedMotion;
     const cx = this.cam.x;
     const ca = this.cam.alt;
+    // every answer in a combo makes the celebration bigger
+    const more = 1 + 0.35 * Math.max(0, combo - 1);
     const burst = (n: number, rgb: string, spreadX: number, up: number, life: number) => {
-      for (let i = 0; i < n; i++) {
+      for (let i = 0; i < Math.round(n * more); i++) {
         this.fx.add({
           x: cx + (this.rand() - 0.5) * spreadX, alt: ca,
           vx: FORWARD_SPEED + (this.rand() - 0.5) * 160, va: this.rand() * up, ga: -110,
@@ -93,14 +125,29 @@ export class Scene {
     };
     switch (band) {
       case 'perfect':
-        if (!rm) this.flash = 1;
-        burst(40, '140,220,255', 10, 150, 0.85);
+        if (!rm) {
+          this.flash = 1;
+          this.flashRgb = '120,210,255';
+        }
+        this.liftV = 260;
+        burst(50, '140,220,255', 10, 190, 1);
+        burst(26, '255,255,255', 30, 150, 0.8);
+        burst(22, '255,215,110', 60, 120, 1.1);
+        this.ring(46, '140,220,255');
         break;
       case 'good':
-        burst(16, '255,215,110', 40, 90, 0.7);
+        if (!rm) {
+          this.flash = 0.45;
+          this.flashRgb = '255,210,110';
+        }
+        this.liftV = 160;
+        burst(34, '255,215,110', 40, 130, 0.9);
+        burst(10, '255,255,230', 30, 100, 0.7);
+        this.ring(30, '255,215,110');
         break;
       case 'ok':
-        burst(6, '240,235,220', 30, 50, 0.5);
+        this.liftV = 70;
+        burst(12, '240,235,220', 30, 70, 0.6);
         break;
       case 'bad':
         if (!rm) this.shake = 5;
@@ -144,8 +191,15 @@ export class Scene {
     this.t += dt;
     this.frameDt = dt;
     const t = this.t;
-    cam.x += FORWARD_SPEED * dt;
+    this.speed += (this.cruise - this.speed) * (1 - Math.exp(-dt * 0.9));
+    cam.x += this.speed * dt;
     cam.alt += (this.target - cam.alt) * (1 - Math.exp(-dt * 2.2));
+    if (this.liftV > 1) {
+      cam.alt += this.liftV * dt;
+      this.liftV *= Math.exp(-dt * 2.2);
+    }
+    this.spawnWind(dt);
+    this.dock.update(dt);
     if (this.fallV > 1) {
       cam.alt = Math.max(-40, cam.alt - this.fallV * dt);
       this.fallV *= Math.exp(-dt * 2.4);
@@ -167,6 +221,7 @@ export class Scene {
     this.sky.drawRays(ctx, cam, t);
     this.city.drawSewerBack(ctx, cam);
     this.city.drawNear(ctx, cam, t, this.vent);
+    this.dock.draw(ctx, cam, t);
     this.drawMotes(cam, t);
     this.sky.drawSmog(ctx, cam);
     this.sky.drawClouds(ctx, cam, t);
@@ -190,7 +245,7 @@ export class Scene {
     this.fx.draw(ctx, cam);
 
     if (this.flash > 0) {
-      ctx.fillStyle = `rgba(120,210,255,${(this.flash * 0.35).toFixed(3)})`;
+      ctx.fillStyle = `rgba(${this.flashRgb},${(this.flash * 0.35).toFixed(3)})`;
       ctx.fillRect(0, 0, W, H);
       this.flash *= Math.exp(-dt * 7.7);
       if (this.flash < 0.02) this.flash = 0;
@@ -204,10 +259,39 @@ export class Scene {
     for (const m of this.motes) {
       const y = screenY(m.alt, cam);
       if (y < 0 || y > H) continue;
-      const x = wrap(m.x - cam.x + t * m.drift, W + 8) - 4;
+      const x = wrap(m.x - cam.x + t * m.drift, MAX_W + 8) - 4;
+      if (x > W + 4) continue;
       const a = m.alt < ZONE.sewerTop ? 0.18 : 0.28;
       this.ctx.fillStyle = `rgba(120,220,140,${a})`;
       this.ctx.fillRect(Math.round(x), Math.round(y), m.size * 2, m.size);
+    }
+  }
+
+  /** A ring of sparks bursting out around the ship. */
+  private ring(n: number, rgb: string): void {
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      this.fx.add({
+        x: this.cam.x + Math.cos(a) * 6, alt: this.cam.alt + Math.sin(a) * 10,
+        vx: this.speed + Math.cos(a) * 110, va: Math.sin(a) * 170, ga: 0,
+        life: 0.55, size: 1, grow: 0, rgb, alpha: 1,
+      });
+    }
+  }
+
+  /** Wind streaks rushing past while the ship climbs fast. */
+  private spawnWind(dt: number): void {
+    const v = (this.cam.alt - this.lastAlt) / Math.max(dt, 1e-3);
+    this.lastAlt = this.cam.alt;
+    if (v < 70) return;
+    const rate = Math.min(60, (v - 70) * 0.35);
+    for (let n = rate * dt; n > 0; n--) {
+      if (n < 1 && this.rand() > n) break;
+      this.fx.add({
+        x: worldX(this.rand() * W, this.cam), alt: this.cam.alt + 60 + this.rand() * 120,
+        vx: this.speed, va: 0, ga: 0,
+        life: 0.6, size: 1, grow: 0, tall: 6 + this.rand() * 10, rgb: '235,245,255', alpha: 0.55,
+      });
     }
   }
 

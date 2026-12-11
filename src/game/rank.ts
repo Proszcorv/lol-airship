@@ -5,8 +5,8 @@ export const RANKS: readonly (readonly [number, string])[] = [
   [0, 'Stuck in the sewer'],
   [300, 'Lost in the Zaun fog'],
   [1000, 'Out of the smog'],
-  [1600, 'Above Piltover'],
-  [1900, 'To the stars'],
+  [1700, 'Above Piltover'],
+  [2300, 'To the stars'],
 ];
 
 export function rankFor(altitude: number): string {

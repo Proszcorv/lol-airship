@@ -17,6 +17,8 @@ export interface Particle {
   grow: number; // px / s
   rgb: string;  // "r,g,b"
   alpha: number;
+  /** Height as a multiple of size (wind streaks are tall and thin). */
+  tall?: number;
 }
 
 export class Particles {
@@ -45,7 +47,8 @@ export class Particles {
       const x = screenX(p.x, cam);
       if (y < -10 || y > H + 10 || x < -10 || x > W + 10) continue;
       const a = Math.max(0, p.life / p.maxLife) * p.alpha;
-      px(ctx, x - p.size / 2, y - p.size / 2, p.size, p.size, `rgba(${p.rgb},${a.toFixed(3)})`);
+      const h = p.size * (p.tall ?? 1);
+      px(ctx, x - p.size / 2, y - h / 2, p.size, h, `rgba(${p.rgb},${a.toFixed(3)})`);
     }
   }
 }

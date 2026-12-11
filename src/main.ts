@@ -1,6 +1,6 @@
 import './style.css';
-import { dayNumber, seedFor, todayKey } from './game/daily';
-import { BANDS, CLIMB } from './game/scoring';
+import { addDays, dayNumber, seedFor, todayKey } from './game/daily';
+import { BANDS, climbFor } from './game/scoring';
 import { DAILY_ROUNDS, ENDLESS_START, Game } from './game/state';
 import { clearDaily, loadDaily, loadStats, recordDaily, saveDaily, saveStats } from './game/storage';
 import type { Band } from './game/types';
@@ -9,7 +9,9 @@ import { mulberry32 } from './render/random';
 import { Scene } from './render/scene';
 import { RoundCard } from './ui/card';
 import { EndScreen } from './ui/end';
-import { H, W, ZONE } from './render/world';
+import { Menu } from './ui/menu';
+import { popup } from './ui/popup';
+import { H, MAX_W, MIN_W, SHIP_X, W, ZONE } from './render/world';
 
 const wrap = document.getElementById('wrap') as HTMLDivElement;
 const canvas = document.getElementById('scene') as HTMLCanvasElement;
@@ -18,16 +20,26 @@ const hudAlt = document.getElementById('hud-alt') as HTMLElement;
 /** Room kept under the stage for the dev panel. */
 const DEV_PANEL_H = import.meta.env.DEV ? 96 : 0;
 
-/** Scale the 320x180 stage by whole pixels when there is room for at least 2x. */
+/**
+ * Fill the window: the stage is always 180 logical pixels tall and as wide
+ * as the window's shape allows (320-480), so 16:9 and wider screens have no
+ * bars. Only very wide or tall windows keep a border.
+ */
 function fit(): void {
-  const s = Math.min(window.innerWidth / W, (window.innerHeight - DEV_PANEL_H) / H);
-  const scale = s >= 2 ? Math.floor(s) : s;
-  wrap.style.width = `${Math.floor(W * scale)}px`;
-  wrap.style.height = `${Math.floor(H * scale)}px`;
+  const availW = window.innerWidth;
+  const availH = window.innerHeight - DEV_PANEL_H;
+  let scale = availH / H;
+  let w = availW / scale;
+  if (w < MIN_W) {
+    scale = availW / MIN_W;
+    w = MIN_W;
+  }
+  scene.resize(Math.min(MAX_W, Math.floor(w)));
+  wrap.style.width = `${Math.round(W * scale)}px`;
+  wrap.style.height = `${Math.round(H * scale)}px`;
   wrap.style.setProperty('--px', `${scale}px`);
+  wrap.style.setProperty('--ship-x', String(SHIP_X));
 }
-fit();
-window.addEventListener('resize', fit);
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = new Intl.NumberFormat('en-US');
@@ -44,6 +56,8 @@ const scene = new Scene(canvas, {
   },
 });
 scene.start();
+fit();
+window.addEventListener('resize', fit);
 
 // ---------------------------------------------------------------- the game
 
@@ -70,7 +84,8 @@ function playRounds(game: Game, hooks: { onShow?: () => void; onAnswered?: (a: A
       const out = game.answer(a);
       hooks.onAnswered?.(a);
       scene.setTarget(game.altitude);
-      scene.feedback(out.band);
+      scene.feedback(out.band, out.combo);
+      popup(wrap, out.band, out.climb, out.combo, a === null);
       card.result(round, out, game.done ? 'Results →' : 'Next round →', () => {
         if (game.done) {
           card.hide();
@@ -161,20 +176,68 @@ function startEndless(): void {
   });
 }
 
+// ---------------------------------------------------------------- the dock
+
+const menu = new Menu(wrap);
+
+/** The title menu, with the airship moored at the sewer dock. */
+function openMenu(): void {
+  wrap.classList.add('at-dock');
+  const save = loadDaily(today);
+  const stats = loadStats();
+  const daily = save.answers.length >= DAILY_ROUNDS ? 'done' : save.answers.length > 0 || save.started >= 0 ? 'going' : 'new';
+  const streakAlive = stats.lastDay === today || stats.lastDay === addDays(today, -1);
+  menu.show({
+    day: dayNumber(today),
+    daily,
+    streak: streakAlive ? stats.streak : 0,
+    endlessBest: stats.endlessBest,
+    onDaily: () => depart(daily === 'new', startDaily),
+    onEndless: () => depart(true, startEndless),
+  });
+}
+
+/**
+ * Leave the dock: the passengers of Zaun and Piltover walk up the gangway
+ * (a click or key skips that), the ship casts off, then the game starts.
+ */
+function depart(board: boolean, start: () => void): void {
+  wrap.classList.remove('at-dock');
+  if (!board) {
+    scene.launch();
+    start();
+    return;
+  }
+  const skip = () => scene.dock.finishBoarding();
+  wrap.addEventListener('pointerdown', skip);
+  window.addEventListener('keydown', skip);
+  scene.dock.board(6, Math.random).then(() => {
+    wrap.removeEventListener('pointerdown', skip);
+    window.removeEventListener('keydown', skip);
+    scene.launch();
+    setTimeout(start, reducedMotion ? 300 : 1300);
+  });
+}
+
 if (import.meta.env.DEV) {
   // ?alt=1200 jumps straight to an altitude (handy for screenshots).
   const alt = Number(params.get('alt'));
   mountDevPanel(alt > 0 ? alt : 0);
-  // ?nocard shows the scene alone; ?endless starts in endless mode
+  // ?nocard shows the scene alone; ?endless / ?daily skip the menu
   if (params.has('nocard')) {
+    scene.cruiseNow();
     if (alt > 0) scene.jumpTo(alt);
   } else if (params.has('endless')) {
+    scene.cruiseNow();
     startEndless();
-  } else {
+  } else if (params.has('daily')) {
+    scene.cruiseNow();
     startDaily();
+  } else {
+    openMenu();
   }
 } else {
-  startDaily();
+  openMenu();
 }
 
 /** Dev-only controls to fly through the city and try the feedback effects. */
@@ -207,14 +270,18 @@ function mountDevPanel(startAlt: number): void {
     scene.setTarget(m);
   };
 
+  let devCombo = 0;
   slider.value = String(startAlt);
   zoneLabel.textContent = zoneName(startAlt);
   slider.addEventListener('input', () => setAlt(Number(slider.value)));
   panel.querySelectorAll<HTMLButtonElement>('[data-band]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const band = btn.dataset.band as Band;
-      setAlt(Math.max(0, Number(slider.value) + CLIMB[band]));
-      scene.feedback(band);
+      devCombo = band === 'perfect' || band === 'good' ? devCombo + 1 : 0;
+      const climb = climbFor(band, devCombo);
+      setAlt(Math.max(0, Number(slider.value) + climb));
+      scene.feedback(band, devCombo);
+      popup(wrap, band, climb, devCombo, false);
     });
   });
 

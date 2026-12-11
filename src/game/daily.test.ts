@@ -45,7 +45,8 @@ describe('rank and share', () => {
   it('ranks by altitude', () => {
     expect(rankFor(0)).toBe('Stuck in the sewer');
     expect(rankFor(1000)).toBe('Out of the smog');
-    expect(rankFor(2240)).toBe('To the stars');
+    expect(rankFor(2299)).toBe('Above Piltover');
+    expect(rankFor(2300)).toBe('To the stars');
   });
 
   it('shares without spoilers', () => {

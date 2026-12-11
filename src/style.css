@@ -156,6 +156,79 @@ body {
 @keyframes tremble { 50% { transform: translateX(1px); } }
 .card-kind { flex: 1; }
 
+/* ---- title menu, right of the moored ship ---- */
+.menu {
+  position: absolute;
+  right: calc(var(--px) * 10);
+  top: calc(var(--px) * 26);
+  width: calc(var(--px) * 130);
+  padding: calc(var(--px) * 6);
+  background: #1b1712e8;
+  border: calc(var(--px) * 1) solid #000;
+  box-shadow: inset 0 0 0 calc(var(--px) * 1) var(--brass-d);
+  font-size: calc(var(--px) * 4.2);
+  line-height: 1.4;
+  display: grid;
+  gap: calc(var(--px) * 3);
+  z-index: 2;
+}
+.menu[hidden] { display: none; }
+.menu-title {
+  font-size: calc(var(--px) * 15);
+  letter-spacing: calc(var(--px) * 1.5);
+  color: var(--brass);
+  text-shadow: calc(var(--px) * 1) calc(var(--px) * 1) 0 #000;
+  line-height: 1;
+}
+.menu-sub { color: #fff; font-weight: bold; }
+.menu-how { color: #cbbf9f; }
+.menu-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--px) * 3); }
+.menu-facts { color: #8a8070; font-size: calc(var(--px) * 3.6); min-height: 1em; }
+
+.card-combo { color: #8fd3ff; font-weight: bold; letter-spacing: 1px; }
+
+/* the burst of text next to the ship after an answer */
+.popup {
+  position: absolute;
+  left: calc(var(--ship-x) * var(--px));
+  top: calc(var(--px) * 46);
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+  text-shadow: calc(var(--px) * 0.75) calc(var(--px) * 0.75) 0 #000;
+  font-weight: bold;
+  animation: popup-fade 2.2s ease-out forwards;
+  z-index: 3;
+}
+.popup-word { font-size: calc(var(--px) * 11); letter-spacing: 2px; }
+.popup-meters { font-size: calc(var(--px) * 7.5); }
+.popup-combo { font-size: calc(var(--px) * 5); color: #8fd3ff; letter-spacing: 2px; }
+.popup.band-perfect { color: #8fd3ff; }
+.popup.band-perfect .popup-meters { color: #fff; }
+.popup.band-good { color: #f3cf6a; }
+.popup.band-good .popup-meters { color: #fff3cf; }
+.popup.band-ok { color: #e8dcc0; }
+.popup.band-bad { color: #b0a8a0; }
+.popup.band-miss { color: #e07060; }
+@keyframes popup-fade {
+  0% { opacity: 0; }
+  8%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .popup { animation-name: popup-burst; }
+  .popup.band-perfect .popup-word { animation: popup-shine 0.5s steps(2) 3; }
+}
+@keyframes popup-burst {
+  0% { opacity: 0; transform: translate(-50%, 20%) scale(0.4); }
+  12% { opacity: 1; transform: translate(-50%, -10%) scale(1.25); }
+  22% { transform: translate(-50%, 0) scale(1); }
+  70% { opacity: 1; transform: translate(-50%, -30%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -70%) scale(1); }
+}
+@keyframes popup-shine { 50% { color: #fff; } }
+
 /* end screens */
 .end-rank { font-size: 1.15em; font-weight: bold; }
 .end-squares { display: flex; gap: calc(var(--px) * 1.5); }
@@ -174,6 +247,7 @@ body {
 .end-actions { display: flex; justify-content: space-between; gap: calc(var(--px) * 2); }
 .end-actions .btn { flex: 1; }
 #hud-label { color: var(--brass); }
+.at-dock .hud { visibility: hidden; }
 
 /* ---- dev panel (only mounted in `npm run dev`) ---- */
 .dev {

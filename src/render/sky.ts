@@ -1,7 +1,7 @@
 import { colorAt, css, valueAt } from './color';
 import { altAt, px, screenY, wrap, type Cam } from './draw';
 import { mulberry32, range } from './random';
-import { BACKDROP, H, HAZE, HAZE_ALPHA, SMOG, W, ZONE } from './world';
+import { BACKDROP, H, HAZE, HAZE_ALPHA, MAX_W, SMOG, W, ZONE } from './world';
 
 interface Cloud {
   x: number;
@@ -28,7 +28,7 @@ const RAYS: (readonly [number, number])[] = [
 ];
 const SUN_F = 0.3;
 /** Clouds wrap around a strip this wide (pixels). */
-const CLOUD_LOOP = W + 200;
+const CLOUD_LOOP = MAX_W + 200;
 
 /** Backdrop gradient, sun, stars, clouds and the haze/smog veils. */
 export class Sky {
@@ -37,7 +37,7 @@ export class Sky {
 
   constructor(seed = 99) {
     const r = mulberry32(seed);
-    for (let i = 0; i < 70; i++) {
+    for (let i = 0; i < 95; i++) {
       this.clouds.push({
         x: r() * CLOUD_LOOP,
         alt: range(r, ZONE.cloudLow, ZONE.cloudHigh),
@@ -46,8 +46,8 @@ export class Sky {
         far: r() < 0.45,
       });
     }
-    for (let i = 0; i < 90; i++) {
-      this.stars.push({ x: Math.floor(r() * W), y: Math.floor(r() * H * 0.8), phase: r() * 10 });
+    for (let i = 0; i < 135; i++) {
+      this.stars.push({ x: Math.floor(r() * MAX_W), y: Math.floor(r() * H * 0.8), phase: r() * 10 });
     }
   }
 
