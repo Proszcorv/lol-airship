@@ -25,7 +25,7 @@ export class Particles {
   private readonly list: Particle[] = [];
 
   add(p: Omit<Particle, 'maxLife'>): void {
-    if (this.list.length > 600) return;
+    if (this.list.length > 1400) return;
     this.list.push({ ...p, maxLife: p.life });
   }
 

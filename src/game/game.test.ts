@@ -41,9 +41,10 @@ describe('NameIndex', () => {
 });
 
 describe('bandFor', () => {
-  it('maps relative deviation to five bands', () => {
+  it('maps relative deviation to six bands', () => {
     expect(bandFor('name', 0, 200)).toBe('perfect');
-    expect(bandFor('name', 20, 200)).toBe('perfect');
+    expect(bandFor('name', 1, 200)).toBe('great');
+    expect(bandFor('name', 20, 200)).toBe('great');
     expect(bandFor('name', -200, 200)).toBe('good');
     expect(bandFor('name', 500, 200)).toBe('ok');
     expect(bandFor('name', 1000, 200)).toBe('bad');
@@ -51,17 +52,24 @@ describe('bandFor', () => {
   });
 
   it('is more lenient for guessing a number', () => {
-    expect(bandFor('guess', 60, 200)).toBe('perfect');
+    expect(bandFor('guess', 60, 200)).toBe('great');
     expect(bandFor('name', 60, 200)).toBe('good');
+  });
+
+  it('keeps perfect for the exact value only', () => {
+    expect(bandFor('guess', 0, 2)).toBe('perfect');
+    expect(bandFor('guess', 1, 4)).toBe('great');
+    expect(bandFor('guess', -2, 200)).toBe('great');
   });
 });
 
 describe('combo', () => {
-  it('builds on perfect/good answers and breaks on anything worse', () => {
+  it('builds on perfect/great/good answers and breaks on anything worse', () => {
     let c = 0;
     c = nextCombo(c, 'perfect');
+    c = nextCombo(c, 'great');
     c = nextCombo(c, 'good');
-    expect(c).toBe(2);
+    expect(c).toBe(3);
     expect(nextCombo(c, 'ok')).toBe(0);
   });
 
@@ -95,7 +103,8 @@ describe('guess rounds', () => {
   it('score a typed number against the real value', () => {
     const ie = item('Infinity Edge');
     const round: GuessRound = { kind: 'guess', template: tpl('item-gold'), subject: { id: ie.id, name: ie.name, value: ie.gold } };
-    expect(evaluate(round, { value: 3450 }).band).toBe('perfect');
+    expect(evaluate(round, { value: 3500 }).band).toBe('perfect');
+    expect(evaluate(round, { value: 3450 }).band).toBe('great');
     expect(evaluate(round, { value: 3300 }).band).toBe('good');
     expect(evaluate(round, { value: 3000 }).band).toBe('ok');
     expect(evaluate(round, { value: 1000 }).band).toBe('miss');

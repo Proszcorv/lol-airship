@@ -3,7 +3,8 @@ import { el } from './dom';
 
 const WORD: Record<Band, string> = {
   perfect: 'BULLSEYE!',
-  good: 'SO CLOSE!',
+  great: 'SO CLOSE!',
+  good: 'NICE!',
   ok: 'NOT BAD',
   bad: 'OFF…',
   miss: 'WAY OFF!',
@@ -21,11 +22,12 @@ export function popup(parent: HTMLElement, band: Band, climb: number, combo: num
     el('b', 'popup-word', timedOut ? "TIME'S UP!" : WORD[band]),
     el('span', 'popup-meters', climb >= 0 ? `+${climb} m` : `−${-climb} m`),
   );
+  if (band === 'perfect' && !timedOut) p.append(el('span', 'popup-exact', 'EXACT HIT!'));
   if (combo > 1) p.append(el('span', 'popup-combo', `COMBO ×${combo}`));
   parent.appendChild(p);
   p.addEventListener('animationend', (e) => {
     if (e.target === p) p.remove();
   });
   // fallback if animations are off
-  setTimeout(() => p.remove(), 2600);
+  setTimeout(() => p.remove(), band === 'perfect' ? 3800 : 2600);
 }

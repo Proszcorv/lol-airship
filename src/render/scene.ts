@@ -6,7 +6,7 @@ import { Particles } from './particles';
 import { mulberry32, range } from './random';
 import { Ship, type ShipStyle } from './ship';
 import { Sky } from './sky';
-import { FORWARD_SPEED, H, MAX_W, setViewWidth, W, ZONE } from './world';
+import { FORWARD_SPEED, H, MAX_W, setViewWidth, SHIP_X, W, ZONE } from './world';
 
 interface Mote {
   x: number;
@@ -53,6 +53,10 @@ export class Scene {
   /** Forward speed now and the one it eases to (0 while moored at the dock). */
   private speed = 0;
   private cruise = 0;
+  /** Seconds left of the golden wake after an exact hit. */
+  private glitter = 0;
+  /** Fireworks still to go off after an exact hit: seconds from now, offset from the ship. */
+  private fireworks: { at: number; dx: number; dalt: number; rgb: string }[] = [];
 
   constructor(canvas: HTMLCanvasElement, private readonly opts: SceneOptions) {
     const ctx = canvas.getContext('2d');
@@ -136,7 +140,32 @@ export class Scene {
       }
     };
     switch (band) {
-      case 'perfect':
+      case 'perfect': {
+        // the exact value: rare, so it gets the full show — a white-gold
+        // flash, a huge surge, fireworks all over the sky and a glittering
+        // golden wake behind the ship for a few seconds
+        if (!rm) {
+          this.flash = 1.6;
+          this.flashRgb = '255,240,200';
+        }
+        this.liftV = 420;
+        burst(70, '255,215,110', 10, 230, 1.3);
+        burst(50, '255,255,255', 30, 200, 1);
+        burst(40, '140,220,255', 60, 160, 1.2);
+        this.ring(70, '255,235,160');
+        this.glitter = 3.5;
+        const colors = ['255,215,110', '140,220,255', '255,120,170', '170,255,150', '255,255,255', '200,150,255'];
+        for (let i = 0; i < 9; i++) {
+          this.fireworks.push({
+            at: 0.25 + i * 0.22 + this.rand() * 0.1,
+            dx: 40 + this.rand() * (W - 60) - SHIP_X,
+            dalt: 40 + this.rand() * 160,
+            rgb: colors[i % colors.length],
+          });
+        }
+        break;
+      }
+      case 'great':
         if (!rm) {
           this.flash = 1;
           this.flashRgb = '120,210,255';
@@ -211,6 +240,7 @@ export class Scene {
       this.liftV *= Math.exp(-dt * 2.2);
     }
     this.spawnWind(dt);
+    this.spawnCelebration(dt);
     this.dock.update(dt);
     if (this.fallV > 1) {
       cam.alt = Math.max(-40, cam.alt - this.fallV * dt);
@@ -276,6 +306,39 @@ export class Scene {
       const a = m.alt < ZONE.sewerTop ? 0.18 : 0.28;
       this.ctx.fillStyle = `rgba(120,220,140,${a})`;
       this.ctx.fillRect(Math.round(x), Math.round(y), m.size * 2, m.size);
+    }
+  }
+
+  /** Fireworks and the golden wake after an exact hit. */
+  private spawnCelebration(dt: number): void {
+    for (const f of this.fireworks) f.at -= dt;
+    for (const f of this.fireworks.filter((f) => f.at <= 0)) {
+      const x = this.cam.x + f.dx;
+      const alt = this.cam.alt + f.dalt;
+      const n = 36;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + this.rand() * 0.2;
+        const v = 55 + this.rand() * 35;
+        this.fx.add({
+          x, alt, vx: this.speed + Math.cos(a) * v, va: Math.sin(a) * v * 1.6, ga: -40,
+          life: 1.1 + this.rand() * 0.6, size: this.rand() < 0.3 ? 3 : 2, grow: -0.8, rgb: f.rgb, alpha: 1,
+        });
+      }
+      // a white core flash
+      this.fx.add({ x, alt, vx: this.speed, va: 0, ga: 0, life: 0.15, size: 5, grow: -10, rgb: '255,255,255', alpha: 1 });
+    }
+    this.fireworks = this.fireworks.filter((f) => f.at > 0);
+
+    if (this.glitter > 0) {
+      this.glitter -= dt;
+      for (let n = dt * 70; n > 0; n--) {
+        if (n < 1 && this.rand() > n) break;
+        this.fx.add({
+          x: this.cam.x - 30 + (this.rand() - 0.5) * 14, alt: this.cam.alt + (this.rand() - 0.5) * 30,
+          vx: this.speed - 20 - this.rand() * 20, va: -10 - this.rand() * 20, ga: 0,
+          life: 0.9, size: 1, grow: 0, rgb: this.rand() < 0.5 ? '255,225,140' : '255,255,255', alpha: 1,
+        });
+      }
     }
   }
 

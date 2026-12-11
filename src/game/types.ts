@@ -1,5 +1,6 @@
 /** Answer quality, best to worst. `miss` is "way off" (or out of time). */
-export type Band = 'perfect' | 'good' | 'ok' | 'bad' | 'miss';
+/** perfect: the exact value (rare). great: very close. Then good, ok, bad, miss. */
+export type Band = 'perfect' | 'great' | 'good' | 'ok' | 'bad' | 'miss';
 
 /**
  * 'name': name a champion/item nearest a target value;

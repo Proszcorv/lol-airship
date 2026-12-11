@@ -11,8 +11,9 @@ const itemIndex = new NameIndex(items);
 const patch = meta.patch.split('.').slice(0, 2).join('.');
 
 const BAND_TEXT: Record<Band, string> = {
-  perfect: 'Bullseye!',
-  good: 'So close!',
+  perfect: 'BULLSEYE! Exact!',
+  great: 'So close!',
+  good: 'Nice!',
   ok: 'Not bad.',
   bad: 'Off…',
   miss: 'Way off!',

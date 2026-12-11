@@ -1,6 +1,6 @@
 import './style.css';
 import { addDays, dayNumber, seedFor, todayKey } from './game/daily';
-import { BANDS, climbFor } from './game/scoring';
+import { BANDS, climbFor, nextCombo } from './game/scoring';
 import { DAILY_ROUNDS, ENDLESS_START, Game } from './game/state';
 import { clearDaily, loadDaily, loadStats, recordDaily, saveDaily, saveStats } from './game/storage';
 import type { Band } from './game/types';
@@ -295,7 +295,7 @@ function mountDevPanel(startAlt: number): void {
   panel.querySelectorAll<HTMLButtonElement>('[data-band]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const band = btn.dataset.band as Band;
-      devCombo = band === 'perfect' || band === 'good' ? devCombo + 1 : 0;
+      devCombo = nextCombo(devCombo, band);
       const climb = climbFor(band, devCombo);
       setAlt(Math.max(0, Number(slider.value) + climb));
       scene.feedback(band, devCombo);

@@ -17,7 +17,8 @@ export function rankFor(altitude: number): string {
 }
 
 export const SQUARE: Record<Band, string> = {
-  perfect: '🟦',
+  perfect: '🌟',
+  great: '🟦',
   good: '🟨',
   ok: '🟩',
   bad: '🟫',
