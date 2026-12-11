@@ -164,7 +164,7 @@ export class RoundCard {
 
     if (this.recap) r.prepend(this.recap);
     r.append(el('p', 'card-note',
-      t.pool === 'item'
+      t.note ?? (t.pool === 'item')
         ? `Only current-patch (${patch}) Summoner's Rift items count.`
         : `Champions and stats as of patch ${patch}.`));
 

@@ -1,5 +1,5 @@
 import { evaluate, hasPerfect, makeGuessRound, makeNameRound, type Answer, type Outcome, type Round } from '../puzzles/rounds';
-import { CLOSEST_TEMPLATES } from '../puzzles/templates';
+import { canName, CLOSEST_TEMPLATES } from '../puzzles/templates';
 import { climbFor, nextCombo } from './scoring';
 import type { Band } from './types';
 
@@ -26,9 +26,10 @@ export class RoundSource {
 
   private make(i: number): Round {
     for (;;) {
-      const options = CLOSEST_TEMPLATES.filter((t) => !this.recent.includes(t.id));
+      const naming = i % 2 === 0;
+      const options = CLOSEST_TEMPLATES.filter((t) => !this.recent.includes(t.id) && (!naming || canName(t)));
       const t = options[Math.floor(this.rng() * options.length)];
-      const round = i % 2 === 0 ? makeNameRound(t, this.rng) : makeGuessRound(t, this.rng, this.asked);
+      const round = naming && canName(t) ? makeNameRound(t, this.rng) : makeGuessRound(t, this.rng, this.asked);
       if (!hasPerfect(round)) continue;
       if (round.kind === 'guess') this.asked.add(round.subject.id);
       this.recent.push(t.id);

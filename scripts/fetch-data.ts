@@ -10,11 +10,12 @@
  * - Riot Universe (universe-meeps search index): home region (faction).
  */
 import { mkdir, writeFile } from 'node:fs/promises';
-import type { Champion, Item } from '../src/data/types.ts';
+import type { Champion, Item, Skin } from '../src/data/types.ts';
 
 const UA = { 'User-Agent': 'lol-airship-data-snapshot/0.1 (hobby project, build-time only)' };
 const DDRAGON = 'https://ddragon.leagueoflegends.com';
 const WIKI_MODULE = 'https://wiki.leagueoflegends.com/en-us/Module:ChampionData/data';
+const SKIN_MODULE = 'https://wiki.leagueoflegends.com/en-us/Module:SkinData/data';
 const UNIVERSE = 'https://universe-meeps.leagueoflegends.com/v1/en_us/search/index.json';
 /** Summoner's Rift map id in Data Dragon. */
 const SR = '11';
@@ -103,6 +104,86 @@ function parseWiki(lua: string): Map<number, WikiChampion> {
   return out;
 }
 
+type Lua = string | number | boolean | null | Lua[] | { [k: string]: Lua };
+
+/**
+ * A small reader for the Lua table literals of wiki data modules (strings,
+ * numbers, booleans, nil, nested tables with ["key"] = or positional
+ * values). Enough for Module:SkinData/data, which nests too deep for regexes.
+ */
+function parseLua(src: string): Lua {
+  let i = src.indexOf('{');
+  const ws = () => {
+    for (;;) {
+      while (/\s/.test(src[i] ?? '')) i++;
+      if (src.startsWith('--', i)) {
+        const nl = src.indexOf('\n', i);
+        i = nl < 0 ? src.length : nl;
+      } else return;
+    }
+  };
+  const str = (): string => {
+    const q = src[i++];
+    let out = '';
+    while (src[i] !== q) {
+      if (src[i] === '\\') {
+        const c = src[++i];
+        out += c === 'n' ? '\n' : c;
+      } else out += src[i];
+      i++;
+    }
+    i++;
+    return out;
+  };
+  const value = (): Lua => {
+    ws();
+    const c = src[i];
+    if (c === '{') return table();
+    if (c === '"' || c === "'") return str();
+    const m = /^(-?\d+(?:\.\d+)?|true|false|nil)/.exec(src.slice(i, i + 32));
+    if (!m) throw new Error(`Lua parse error at ${i}: ${src.slice(i, i + 40)}`);
+    i += m[0].length;
+    return m[0] === 'true' ? true : m[0] === 'false' ? false : m[0] === 'nil' ? null : Number(m[0]);
+  };
+  const table = (): Lua => {
+    i++; // {
+    const keyed: Record<string, Lua> = {};
+    const list: Lua[] = [];
+    for (;;) {
+      ws();
+      if (src[i] === '}') {
+        i++;
+        break;
+      }
+      if (src[i] === '[') {
+        i++;
+        ws();
+        const k = src[i] === '"' || src[i] === "'" ? str() : String(value());
+        ws();
+        i++; // ]
+        ws();
+        i++; // =
+        keyed[k] = value();
+      } else {
+        list.push(value());
+      }
+      ws();
+      if (src[i] === ',' || src[i] === ';') i++;
+    }
+    return list.length && !Object.keys(keyed).length ? list : Object.keys(keyed).length ? keyed : list;
+  };
+  return value();
+}
+
+interface WikiSkin {
+  id?: number;
+  availability?: string;
+  cost?: number | string;
+  release?: string;
+  set?: string[];
+  formatname?: string;
+}
+
 const simplify = (s: string): string => s.normalize('NFD').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
 
 // ------------------------------------------------------------ main
@@ -111,11 +192,12 @@ async function main(): Promise<void> {
   const [patch] = await getJson<string[]>(`${DDRAGON}/api/versions.json`);
   console.log(`Data Dragon patch ${patch}`);
 
-  const [champFull, itemFile, wikiLua, universe] = await Promise.all([
+  const [champFull, itemFile, wikiLua, universe, skinLua] = await Promise.all([
     getJson<{ data: Record<string, DDChampion> }>(`${DDRAGON}/cdn/${patch}/data/en_US/championFull.json`),
     getJson<{ data: Record<string, DDItem> }>(`${DDRAGON}/cdn/${patch}/data/en_US/item.json`),
     getText(`${WIKI_MODULE}?action=raw`),
     getJson<UniverseIndex>(UNIVERSE),
+    getText(`${SKIN_MODULE}?action=raw`),
   ]);
 
   const wiki = parseWiki(wikiLua);
@@ -165,6 +247,32 @@ async function main(): Promise<void> {
   }
   champions.sort((a, b) => a.name.localeCompare(b.name, 'en'));
 
+  // Skins of current champions: released ones only, no default look, no chromas.
+  const today = new Date().toISOString().slice(0, 10);
+  const champByName = new Map(champions.map((c) => [simplify(c.name), c]));
+  const skinData = parseLua(skinLua) as Record<string, { skins?: Record<string, WikiSkin> }>;
+  const skins: Skin[] = [];
+  for (const [champName, entry] of Object.entries(skinData)) {
+    const champ = champByName.get(simplify(champName));
+    if (!champ) continue;
+    for (const [skinName, s] of Object.entries(entry.skins ?? {})) {
+      if (skinName === 'Original' || s.id === undefined || s.id === 0) continue;
+      if (!s.release || !/^\d{4}-\d{2}-\d{2}$/.test(s.release) || s.release > today) continue;
+      if (s.availability === 'Upcoming') continue;
+      skins.push({
+        id: `${champ.id}-${s.id}`,
+        champion: champ.id,
+        name: s.formatname ?? `${skinName} ${champ.name}`,
+        year: Number(s.release.slice(0, 4)),
+        cost: typeof s.cost === 'number' && s.cost > 0 ? s.cost : null,
+        lines: Array.isArray(s.set) ? s.set : [],
+      });
+    }
+  }
+  skins.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
+  const missing = champions.filter((c) => !skins.some((s) => s.champion === c.id) && c.skins > 0);
+  for (const c of missing) warnings.push(`${c.name}: no skins on the wiki`);
+
   // Items buyable on Summoner's Rift by anyone. Ids over 4 digits are copies
   // for other modes (Arena etc.), even when flagged for SR; the same name can
   // appear under several ids, so keep the lowest.
@@ -195,7 +303,7 @@ async function main(): Promise<void> {
   const meta = {
     patch,
     fetchedAt: new Date().toISOString().slice(0, 10),
-    counts: { champions: champions.length, items: items.length },
+    counts: { champions: champions.length, items: items.length, skins: skins.length },
     sources: {
       dataDragon: {
         url: `${DDRAGON}/cdn/${patch}/data/en_US/`,
@@ -205,6 +313,11 @@ async function main(): Promise<void> {
       leagueWiki: {
         url: WIKI_MODULE,
         fields: ['champion releaseDate', 'champion blueEssence', 'champion rp'],
+        license: 'CC BY-SA 3.0',
+      },
+      leagueWikiSkins: {
+        url: SKIN_MODULE,
+        fields: ['skin name, release year, RP cost, skin lines'],
         license: 'CC BY-SA 3.0',
       },
       riotUniverse: {
@@ -218,9 +331,9 @@ async function main(): Promise<void> {
   const dir = new URL('../src/data/', import.meta.url);
   await mkdir(dir, { recursive: true });
   const write = (name: string, data: unknown) => writeFile(new URL(name, dir), JSON.stringify(data, null, 1) + '\n');
-  await Promise.all([write('champions.json', champions), write('items.json', items), write('meta.json', meta)]);
+  await Promise.all([write('champions.json', champions), write('items.json', items), write('meta.json', meta), write('skins.json', skins)]);
 
-  console.log(`${champions.length} champions, ${items.length} items`);
+  console.log(`${champions.length} champions, ${items.length} items, ${skins.length} skins`);
   for (const w of warnings) console.warn(`warning: ${w}`);
 }
 

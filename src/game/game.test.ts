@@ -1,14 +1,39 @@
 import { describe, expect, it } from 'vitest';
 import { champions, items } from '../data';
 import { evaluate, hasPerfect, makeGuessRound, makeNameRound, type GuessRound, type NameRound } from '../puzzles/rounds';
-import { CLOSEST_TEMPLATES } from '../puzzles/templates';
+import { canName, CLOSEST_TEMPLATES, valuesOf, type NameableTemplate } from '../puzzles/templates';
 import { mulberry32 } from '../render/random';
 import { bandFor, climbFor, CLIMB, nextCombo } from './scoring';
 import { NameIndex, normalize } from './search';
 import { DAILY_ROUNDS, ENDLESS_START, Game, RoundSource, SINK, sinkRate } from './state';
 
 const tpl = (id: string) => CLOSEST_TEMPLATES.find((t) => t.id === id)!;
+const nameable = (id: string) => tpl(id) as NameableTemplate;
 const item = (name: string) => items.find((i) => i.name === name)!;
+
+describe('skin, skin line and region templates', () => {
+  it('are guess-only and have plenty of sensible subjects', () => {
+    for (const id of ['skin-year', 'skin-cost', 'skin-line', 'region-size']) {
+      const t = tpl(id);
+      expect(canName(t), id).toBe(false);
+      expect(valuesOf(t).length, id).toBeGreaterThanOrEqual(10);
+    }
+  });
+
+  it('use real data', () => {
+    const v = (id: string, name: string) => valuesOf(tpl(id)).find((s) => s.name === name)?.value;
+    expect(v('skin-year', 'Dynasty Ahri')).toBe(2011);
+    expect(v('skin-cost', 'Dynasty Ahri')).toBe(975);
+    expect(v('skin-line', 'Star Guardian')).toBeGreaterThan(10);
+    expect(v('skin-line', 'Legacy')).toBeUndefined();
+    expect(v('region-size', 'Ionia')).toBeGreaterThan(15);
+  });
+
+  it('are never picked for name rounds', () => {
+    const src = new RoundSource(mulberry32(5));
+    for (let i = 0; i < 60; i += 2) expect(canName(src.get(i).template)).toBe(true);
+  });
+});
 
 describe('normalize', () => {
   it('ignores case, accents and punctuation', () => {
@@ -98,15 +123,15 @@ describe('combo', () => {
 });
 
 describe('name rounds', () => {
-  it('always have a perfect answer, for every template', () => {
-    for (const t of CLOSEST_TEMPLATES) {
+  it('always have a perfect answer, for every nameable template', () => {
+    for (const t of CLOSEST_TEMPLATES.filter(canName)) {
       const rng = mulberry32(7);
       for (let i = 0; i < 50; i++) expect(hasPerfect(makeNameRound(t, rng)), t.id).toBe(true);
     }
   });
 
   it('score an answer and list the best ones', () => {
-    const round: NameRound = { kind: 'name', template: tpl('item-gold'), target: 3500 };
+    const round: NameRound = { kind: 'name', template: nameable('item-gold'), target: 3500 };
     const out = evaluate(round, { id: item('Infinity Edge').id });
     expect(out.band).toBe('perfect');
     expect(out.best.names[0]).toBe('Infinity Edge');

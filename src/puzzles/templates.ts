@@ -1,4 +1,4 @@
-import { champions, items, type Champion, type Item } from '../data';
+import { champions, items, skins, type Champion, type Item } from '../data';
 
 const num = new Intl.NumberFormat('en-US');
 
@@ -15,6 +15,8 @@ interface TemplateBase {
   /** Deviation that counts as one "scale unit" for banding (see scoring.ts). */
   scale: number;
   format: (v: number) => string;
+  /** Small print on the card (data scope / source); a default is used when missing. */
+  note?: string;
 }
 
 export type ClosestTemplate =
@@ -28,7 +30,27 @@ export type ClosestTemplate =
     pool: 'item';
     value: (i: Item) => number | null;
     targetable?: (i: Item) => boolean;
+  })
+  | (TemplateBase & {
+    /** Guess rounds only: a fixed list of subjects (skins, skin lines, regions). */
+    pool: 'fixed';
+    subjects: () => readonly Valued[];
   });
+
+/** Templates that can also be played as 'name' rounds (they have a name pool). */
+export type NameableTemplate = Exclude<ClosestTemplate, { pool: 'fixed' }>;
+export const canName = (t: ClosestTemplate): t is NameableTemplate => t.pool !== 'fixed';
+
+/** Build a subject list once, on first use. */
+function lazy(make: () => Valued[]): () => readonly Valued[] {
+  let cache: Valued[] | null = null;
+  return () => (cache ??= make());
+}
+
+/** Wiki 'sets' that are not real skin lines. */
+const NOT_A_LINE = new Set(['Legacy']);
+const SKIN_NOTE = 'Skin data from the League of Legends Wiki.';
+const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 const gold = (v: number) => `${num.format(v)} gold`;
 
@@ -98,7 +120,70 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
     unit: 'skins',
     scale: 4,
     value: (c) => c.skins,
-    format: (v) => `${v} skin${v === 1 ? '' : 's'}`,
+    format: (v) => count(v, 'skin'),
+  },
+  {
+    id: 'skin-year',
+    pool: 'fixed',
+    title: 'Skin release',
+    question: '',
+    ask: (n) => `In which year was ${n} released?`,
+    unit: '',
+    scale: 1.5,
+    subjects: lazy(() => skins.map((s) => ({ id: s.id, name: s.name, value: s.year }))),
+    format: (v) => String(v),
+    note: SKIN_NOTE,
+  },
+  {
+    id: 'skin-cost',
+    pool: 'fixed',
+    title: 'Skin price',
+    question: '',
+    ask: (n) => `How much RP does ${n} cost?`,
+    unit: 'RP',
+    scale: 150,
+    subjects: lazy(() =>
+      skins
+        .filter((s) => s.cost !== null && s.cost >= 390 && s.cost <= 3250)
+        .map((s) => ({ id: s.id, name: s.name, value: s.cost as number }))),
+    format: (v) => `${num.format(v)} RP`,
+    note: `Original store price. ${SKIN_NOTE}`,
+  },
+  {
+    id: 'skin-line',
+    pool: 'fixed',
+    title: 'Skin line',
+    question: '',
+    ask: (n) => `How many skins are in the ${n} skin line?`,
+    unit: 'skins',
+    scale: 3,
+    subjects: lazy(() => {
+      const size = new Map<string, number>();
+      for (const s of skins) {
+        // the wiki splits some lines by season ("Star Guardian Season 4"); count the whole line
+        const lines = new Set(s.lines.map((l) => l.replace(/ Season \d+$/, '')).filter((l) => !NOT_A_LINE.has(l)));
+        for (const l of lines) size.set(l, (size.get(l) ?? 0) + 1);
+      }
+      return [...size].filter(([, n]) => n >= 5).map(([l, n]) => ({ id: `line:${l}`, name: l, value: n }));
+    }),
+    format: (v) => count(v, 'skin'),
+    note: `Champion skins only, chromas not counted. ${SKIN_NOTE}`,
+  },
+  {
+    id: 'region-size',
+    pool: 'fixed',
+    title: 'Region',
+    question: '',
+    ask: (n) => `How many champions come from ${n}?`,
+    unit: 'champions',
+    scale: 2,
+    subjects: lazy(() => {
+      const size = new Map<string, number>();
+      for (const c of champions) if (c.region !== 'Runeterra') size.set(c.region, (size.get(c.region) ?? 0) + 1);
+      return [...size].map(([r, n]) => ({ id: `region:${r}`, name: r, value: n }));
+    }),
+    format: (v) => count(v, 'champion'),
+    note: 'Home regions as listed on Universe of League of Legends.',
   },
 ];
 
@@ -111,6 +196,7 @@ export interface Valued {
 /** Every entity of the template's pool that has a value, with that value. */
 export function valuesOf(t: ClosestTemplate, onlyTargetable = false): Valued[] {
   const out: Valued[] = [];
+  if (t.pool === 'fixed') return [...t.subjects()];
   if (t.pool === 'champion') {
     for (const c of champions) {
       const v = t.value(c);

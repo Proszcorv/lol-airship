@@ -41,3 +41,19 @@ export interface Item {
   consumable: boolean;
   stats: Record<string, number>;
 }
+
+/** A champion skin (not the default look, not a chroma), from the League of Legends Wiki. */
+export interface Skin {
+  /** `<champion id>-<skin number>` */
+  id: string;
+  /** Champion id (as in champions.json). */
+  champion: string;
+  /** Full name, e.g. "Dynasty Ahri". */
+  name: string;
+  /** Release year. */
+  year: number;
+  /** Price in RP when it is a plain number; null for special/unpriced skins. */
+  cost: number | null;
+  /** Skin lines (wiki "set"), e.g. ["Star Guardian"]. */
+  lines: string[];
+}

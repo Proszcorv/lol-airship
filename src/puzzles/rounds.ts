@@ -1,11 +1,11 @@
 import { bandFor } from '../game/scoring';
 import type { Band } from '../game/types';
-import { valuesOf, type ClosestTemplate, type Valued } from './templates';
+import { valuesOf, type ClosestTemplate, type NameableTemplate, type Valued } from './templates';
 
 /** Name a champion/item whose value is nearest `target`. */
 export interface NameRound {
   kind: 'name';
-  template: ClosestTemplate;
+  template: NameableTemplate;
   target: number;
 }
 
@@ -36,7 +36,7 @@ export const TIME_LIMIT: Record<Round['kind'], number> = { name: 15, guess: 10 }
  * Pick a target from the values that really occur, so a perfect answer
  * always exists; distinct values are equally likely, however many share one.
  */
-export function makeNameRound(template: ClosestTemplate, rng: () => number): NameRound {
+export function makeNameRound(template: NameableTemplate, rng: () => number): NameRound {
   const values = [...new Set(valuesOf(template, true).map((v) => v.value))].sort((a, b) => a - b);
   if (!values.length) throw new Error(`template ${template.id} has no targets`);
   return { kind: 'name', template, target: values[Math.floor(rng() * values.length)] };

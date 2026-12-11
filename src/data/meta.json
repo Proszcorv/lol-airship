@@ -3,7 +3,8 @@
  "fetchedAt": "2026-12-11",
  "counts": {
   "champions": 173,
-  "items": 199
+  "items": 199,
+  "skins": 1978
  },
  "sources": {
   "dataDragon": {
@@ -20,6 +21,13 @@
     "champion releaseDate",
     "champion blueEssence",
     "champion rp"
+   ],
+   "license": "CC BY-SA 3.0"
+  },
+  "leagueWikiSkins": {
+   "url": "https://wiki.leagueoflegends.com/en-us/Module:SkinData/data",
+   "fields": [
+    "skin name, release year, RP cost, skin lines"
    ],
    "license": "CC BY-SA 3.0"
   },

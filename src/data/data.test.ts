@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { champions, items, meta } from './index';
+import { champions, items, meta, skins } from './index';
+
+describe('skin snapshot', () => {
+  it('has the skins of current champions, without defaults or chromas', () => {
+    expect(skins.length).toBeGreaterThan(1500);
+    const ids = new Set(champions.map((c) => c.id));
+    expect(skins.every((s) => ids.has(s.champion))).toBe(true);
+    expect(new Set(skins.map((s) => s.id)).size).toBe(skins.length);
+    expect(skins.some((s) => s.name.startsWith('Original'))).toBe(false);
+    expect(skins.every((s) => s.year >= 2009 && s.year <= new Date().getFullYear())).toBe(true);
+  });
+});
 
 describe('champion snapshot', () => {
   it('has the whole roster with unique ids and names', () => {

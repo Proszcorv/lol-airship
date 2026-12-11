@@ -31,7 +31,7 @@ Built with Vite and TypeScript, using no framework and a 180 px tall pixel canva
 ## Data and credits
 
 - Champion and item data comes from Riot's **Data Dragon**.
-- Release dates and Blue Essence costs come from the **League of Legends Wiki** (CC BY-SA 3.0).
+- Release dates, Blue Essence costs and skin data (release year, RP price, skin lines) come from the **League of Legends Wiki** (CC BY-SA 3.0).
 - Regions come from **Universe of League of Legends**.
 
 Per-field sources are listed in `src/data/meta.json`.
