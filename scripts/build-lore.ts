@@ -7,11 +7,13 @@
  *   can grow, so fans disagree). A source listing several forms counts with
  *   the one closest to the others. Lengths, wingspans and form-only entries
  *   (Gnar, Zac, Kayn…) are skipped.
- * - Age: the midpoint of each source's reading ("almost 10,000" → 10000),
- *   averaged over the sources. Vague ages ("hundreds of years", "unclear")
- *   are skipped, and so are champions whose readings are over 3× apart.
- *   LeagueFeed sorts champions into coarse brackets, so it only counts
- *   next to another source.
+ * - Official heights (the Arcane account's chart) replace the fan average.
+ * - Age: the midpoint of each concrete reading (a number, a range, "around
+ *   35", "late 20s"), averaged. Bounds ("at least 181", "over 1000",
+ *   "almost 200") and LeagueFeed's brackets are shared by whole groups of
+ *   champions, so averaging them gave identical ages (Nami, Rakan and Rengar
+ *   all 181): they only serve as a check, never as the value. Vague ages are
+ *   skipped, and so are champions whose readings are over 3× apart.
  * - EXCLUDED: champions whose numbers depend on who you count (an Aspect's
  *   host is mortal, the Aspect inside is ancient).
  *
@@ -29,6 +31,7 @@ const SOURCES = {
   esportstales: 'https://www.esportstales.com/league-of-legends/champions-heights-and-weights',
   gameriv: 'https://gameriv.com/league-of-legends-champion-height-and-weight-list/',
   leaguefeed: 'https://leaguefeed.net/champion-weight-height-age-chart/',
+  arcaneOfficial: 'https://gameriv.com/all-arcane-characters-height-officially-revealed/ (@arcaneshow, 2022-08-04)',
 };
 
 /** Numbers we leave out on purpose, with the reason. */
@@ -36,6 +39,7 @@ const EXCLUDED: Record<string, { age?: string; height?: string }> = {
   Leona: { age: 'Aspect of the Sun host: mortal host or millennia-old Aspect' },
   Diana: { age: 'Aspect of the Moon host: mortal host or millennia-old Aspect' },
   Pantheon: { age: 'Atreus carries the Aspect of War; sources mix the two' },
+  Kled: { age: 'a yordle with no age in the lore; the sources only guess an era' },
 };
 
 const simplify = (s: string): string => s.normalize('NFD').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
@@ -70,6 +74,10 @@ export function ageRange(s: string): [number, number] | null {
   return m ? [Number(m[1]), Number(m[1])] : null;
 }
 
+/** A reading that only bounds the age ("at least 181", "over 1000", "1000+"). */
+// an era shared by a whole group ("starting from about 7000-9000 years ago": every Void champion)
+const isBound = (s: string): boolean => /at ?least|over|almost|nearly|\+|potentially|years ago/i.test(s);
+
 /** GameRiv-style height: feet'inches (its metric column has typos), else cm. */
 export function feetHeight(s: string): number | null {
   if (/unknown|infinite|wingspan|long|across|space|spirit|nightmare|size/i.test(s)) return null;
@@ -98,7 +106,7 @@ async function main(): Promise<void> {
   byKey.set('nunu', byKey.get(simplify('Nunu & Willump'))!);
 
   const heights: Readings = new Map();
-  const ages = new Map<string, { values: number[]; texts: string[]; strong: number }>();
+  const ages = new Map<string, { values: number[]; checks: number[]; texts: string[] }>();
   const skipped: string[] = [];
 
   // --- heights: 0 esports.net, 1 esportstales, 2 gameriv
@@ -125,10 +133,9 @@ async function main(): Promise<void> {
       seen.add(key);
       const r = row[col] ? ageRange(row[col]) : null;
       if (!r) continue;
-      const a = ages.get(key) ?? { values: [], texts: [], strong: 0 };
-      a.values.push(mid(r));
+      const a = ages.get(key) ?? { values: [], checks: [], texts: [] };
+      (strong && !isBound(row[col]) ? a.values : a.checks).push(mid(r));
       a.texts.push(row[col]);
-      if (strong) a.strong++;
       ages.set(key, a);
     }
   };
@@ -149,6 +156,13 @@ async function main(): Promise<void> {
     (out[champ.id] ??= {}).height = round3(mean(picks));
   }
 
+  // official numbers win over fan averages
+  for (const [name, cm] of await rows('heights-official-arcane.txt')) {
+    const champ = byKey.get(simplify(name));
+    if (champ) (out[champ.id] ??= {}).height = Number(cm) / 100;
+    else skipped.push(`official height ${name}: no such champion`);
+  }
+
   for (const [key, a] of ages) {
     const champ = byKey.get(key);
     if (!champ) continue;
@@ -156,11 +170,12 @@ async function main(): Promise<void> {
       skipped.push(`age ${champ.name}: ${EXCLUDED[champ.id].age}`);
       continue;
     }
-    if (a.strong === 0) {
-      skipped.push(`age ${champ.name}: only a LeagueFeed bracket (${a.texts.join(' / ')})`);
+    if (a.values.length === 0) {
+      skipped.push(`age ${champ.name}: only bounds or brackets (${a.texts.join(' / ')})`);
       continue;
     }
-    if (Math.max(...a.values) > Math.min(...a.values) * 3) {
+    const all = [...a.values, ...a.checks];
+    if (Math.max(...all) > Math.min(...all) * 3) {
       skipped.push(`age ${champ.name}: sources too far apart (${a.texts.join(' / ')})`);
       continue;
     }
@@ -178,6 +193,8 @@ async function main(): Promise<void> {
   const n = (k: 'height' | 'age') => Object.values(out).filter((v) => v[k] !== undefined).length;
   console.log(`lore.json: ${n('height')} heights, ${n('age')} ages`);
   for (const s of skipped) console.log(`skipped ${s}`);
+  const missing = champions.filter((c) => !out[c.id]).map((c) => c.name);
+  if (missing.length) console.log(`no data in any source: ${missing.join(', ')}`);
 }
 
 await main();

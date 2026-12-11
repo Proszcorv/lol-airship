@@ -66,7 +66,7 @@
   "stats": {
    "hp": 600,
    "hpPerLevel": 119,
-   "mana": 200,
+   "mana": 0,
    "armor": 23,
    "magicResist": 37,
    "attackDamage": 62,
@@ -144,7 +144,7 @@
   "stats": {
    "hp": 630,
    "hpPerLevel": 110,
-   "mana": 200,
+   "mana": 0,
    "armor": 35,
    "magicResist": 32,
    "attackDamage": 63,
@@ -391,7 +391,7 @@
   "tags": [
    "Fighter"
   ],
-  "resource": "",
+  "resource": "None",
   "region": "The Void",
   "releaseDate": "2022-06-09",
   "skins": 4,
@@ -400,7 +400,7 @@
   "stats": {
    "hp": 580,
    "hpPerLevel": 105,
-   "mana": 45,
+   "mana": 0,
    "armor": 28,
    "magicResist": 32,
    "attackDamage": 55,
@@ -1020,7 +1020,7 @@
   "stats": {
    "hp": 540,
    "hpPerLevel": 79,
-   "mana": 100,
+   "mana": 0,
    "armor": 32,
    "magicResist": 30,
    "attackDamage": 60,
@@ -1663,7 +1663,7 @@
   "stats": {
    "hp": 580,
    "hpPerLevel": 98,
-   "mana": 200,
+   "mana": 0,
    "armor": 29,
    "magicResist": 30,
    "attackDamage": 48,
@@ -1735,10 +1735,13 @@
   "skins": 4,
   "blueEssence": 2400,
   "rp": 880,
+  "notes": [
+   "Base HP is Kled alone; Skaarl has a separate health bar."
+  ],
   "stats": {
    "hp": 410,
    "hpPerLevel": 84,
-   "mana": 100,
+   "mana": 0,
    "armor": 35,
    "magicResist": 28,
    "attackDamage": 65,
@@ -1758,7 +1761,7 @@
   "resource": "Mana",
   "region": "The Void",
   "releaseDate": "2010-06-24",
-  "skins": 16,
+  "skins": 15,
   "blueEssence": 2400,
   "rp": 880,
   "stats": {
@@ -1816,7 +1819,7 @@
   "stats": {
    "hp": 645,
    "hpPerLevel": 108,
-   "mana": 200,
+   "mana": 0,
    "armor": 36,
    "magicResist": 32,
    "attackDamage": 66,
@@ -2204,7 +2207,7 @@
   "stats": {
    "hp": 645,
    "hpPerLevel": 104,
-   "mana": 100,
+   "mana": 0,
    "armor": 37,
    "magicResist": 32,
    "attackDamage": 61,
@@ -2746,7 +2749,7 @@
   "stats": {
    "hp": 600,
    "hpPerLevel": 99,
-   "mana": 100,
+   "mana": 0,
    "armor": 35,
    "magicResist": 32,
    "attackDamage": 62,
@@ -2824,7 +2827,7 @@
   "stats": {
    "hp": 660,
    "hpPerLevel": 111,
-   "mana": 100,
+   "mana": 0,
    "armor": 35,
    "magicResist": 28,
    "attackDamage": 69,
@@ -2850,7 +2853,7 @@
   "stats": {
    "hp": 590,
    "hpPerLevel": 104,
-   "mana": 4,
+   "mana": 0,
    "armor": 34,
    "magicResist": 32,
    "attackDamage": 68,
@@ -2902,7 +2905,7 @@
   "stats": {
    "hp": 640,
    "hpPerLevel": 105,
-   "mana": 150,
+   "mana": 0,
    "armor": 36,
    "magicResist": 28,
    "attackDamage": 64,
@@ -3106,7 +3109,7 @@
   "stats": {
    "hp": 610,
    "hpPerLevel": 99,
-   "mana": 400,
+   "mana": 0,
    "armor": 34,
    "magicResist": 32,
    "attackDamage": 64,
@@ -3132,7 +3135,7 @@
   "stats": {
    "hp": 625,
    "hpPerLevel": 95,
-   "mana": 100,
+   "mana": 0,
    "armor": 35,
    "magicResist": 32,
    "attackDamage": 62,
@@ -3623,7 +3626,7 @@
   "stats": {
    "hp": 696,
    "hpPerLevel": 108,
-   "mana": 100,
+   "mana": 0,
    "armor": 33,
    "magicResist": 32,
    "attackDamage": 66,
@@ -3907,7 +3910,7 @@
   "stats": {
    "hp": 630,
    "hpPerLevel": 109,
-   "mana": 10000,
+   "mana": 0,
    "armor": 34,
    "magicResist": 32,
    "attackDamage": 57,
@@ -3958,7 +3961,7 @@
   "stats": {
    "hp": 600,
    "hpPerLevel": 110,
-   "mana": 2,
+   "mana": 0,
    "armor": 24,
    "magicResist": 30,
    "attackDamage": 55,
@@ -4139,7 +4142,7 @@
   "stats": {
    "hp": 590,
    "hpPerLevel": 110,
-   "mana": 100,
+   "mana": 0,
    "armor": 32,
    "magicResist": 32,
    "attackDamage": 60,
@@ -4165,7 +4168,7 @@
   "stats": {
    "hp": 620,
    "hpPerLevel": 105,
-   "mana": 500,
+   "mana": 0,
    "armor": 33,
    "magicResist": 32,
    "attackDamage": 62,
@@ -4318,7 +4321,7 @@
   "stats": {
    "hp": 654,
    "hpPerLevel": 99,
-   "mana": 200,
+   "mana": 0,
    "armor": 32,
    "magicResist": 29,
    "attackDamage": 63,

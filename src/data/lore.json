@@ -5,7 +5,8 @@
   "esportsnetAge": "https://www.esports.net/news/lol/league-of-legends-champions-ages/",
   "esportstales": "https://www.esportstales.com/league-of-legends/champions-heights-and-weights",
   "gameriv": "https://gameriv.com/league-of-legends-champion-height-and-weight-list/",
-  "leaguefeed": "https://leaguefeed.net/champion-weight-height-age-chart/"
+  "leaguefeed": "https://leaguefeed.net/champion-weight-height-age-chart/",
+  "arcaneOfficial": "https://gameriv.com/all-arcane-characters-height-officially-revealed/ (@arcaneshow, 2022-08-04)"
  },
  "excluded": {
   "Leona": {
@@ -16,37 +17,37 @@
   },
   "Pantheon": {
    "age": "Atreus carries the Aspect of War; sources mix the two"
+  },
+  "Kled": {
+   "age": "a yordle with no age in the lore; the sources only guess an era"
   }
  },
  "champions": {
   "Aatrox": {
    "height": 7.11,
-   "age": 5048
+   "age": 4974
   },
   "Ahri": {
    "height": 1.66
   },
   "Akali": {
    "height": 1.6,
-   "age": 19
+   "age": 20
   },
   "Akshan": {
    "height": 1.78,
-   "age": 31
+   "age": 28
   },
   "Alistar": {
    "height": 3.18
   },
   "Amumu": {
    "height": 1.01,
-   "age": 5197
-  },
-  "Anivia": {
-   "age": 10000
+   "age": 5198
   },
   "Annie": {
    "height": 1.27,
-   "age": 8
+   "age": 9
   },
   "Aphelios": {
    "height": 1.83,
@@ -54,11 +55,11 @@
   },
   "Ashe": {
    "height": 1.75,
-   "age": 23
+   "age": 24
   },
   "Azir": {
    "height": 2.56,
-   "age": 3092
+   "age": 3031
   },
   "Belveth": {
    "height": 3.05
@@ -78,20 +79,19 @@
    "age": 28
   },
   "Caitlyn": {
-   "height": 1.7,
-   "age": 27
+   "height": 1.85,
+   "age": 26
   },
   "Camille": {
    "height": 2.08,
-   "age": 80
+   "age": 81
   },
   "Cassiopeia": {
    "height": 3.96,
-   "age": 27
+   "age": 26
   },
   "Chogath": {
-   "height": 21.9,
-   "age": 8000
+   "height": 21.9
   },
   "Corki": {
    "height": 0.86
@@ -105,7 +105,7 @@
   },
   "Draven": {
    "height": 1.85,
-   "age": 33
+   "age": 32
   },
   "DrMundo": {
    "height": 2.64,
@@ -119,58 +119,51 @@
    "height": 1.85
   },
   "Evelynn": {
-   "height": 1.64,
-   "age": 10000
+   "height": 1.64
   },
   "Ezreal": {
    "height": 1.72,
-   "age": 21
+   "age": 22
   },
   "Fiddlesticks": {
-   "height": 1.83,
-   "age": 10000
+   "height": 1.83
   },
   "Fiora": {
    "height": 1.8,
    "age": 28
   },
   "Fizz": {
-   "height": 0.91,
-   "age": 10000
+   "height": 0.91
   },
   "Galio": {
    "height": 48.8,
-   "age": 693
+   "age": 700
   },
   "Gangplank": {
    "height": 1.83,
-   "age": 53
+   "age": 57
   },
   "Garen": {
    "height": 1.95,
-   "age": 27
+   "age": 26
   },
   "Gnar": {
-   "height": 0.74,
-   "age": 10000
+   "height": 0.74
   },
   "Gragas": {
    "height": 2.18,
-   "age": 50
+   "age": 55
   },
   "Graves": {
    "height": 1.75,
-   "age": 40
-  },
-  "Gwen": {
-   "age": 1000
+   "age": 42
   },
   "Hecarim": {
    "height": 2.74,
-   "age": 1089
+   "age": 1058
   },
   "Heimerdinger": {
-   "height": 0.963,
+   "height": 0.9,
    "age": 317
   },
   "Hwei": {
@@ -179,18 +172,14 @@
   },
   "Illaoi": {
    "height": 1.95,
-   "age": 48
+   "age": 49
   },
   "Irelia": {
    "height": 1.72,
-   "age": 24
+   "age": 25
   },
   "Ivern": {
-   "height": 3.03,
-   "age": 8748
-  },
-  "Janna": {
-   "age": 6000
+   "height": 3.03
   },
   "JarvanIV": {
    "height": 1.9,
@@ -198,15 +187,15 @@
   },
   "Jax": {
    "height": 1.88,
-   "age": 3482
+   "age": 3500
   },
   "Jayce": {
-   "height": 1.83,
-   "age": 36
+   "height": 1.88,
+   "age": 37
   },
   "Jhin": {
    "height": 1.93,
-   "age": 38
+   "age": 39
   },
   "Jinx": {
    "height": 1.6,
@@ -214,22 +203,22 @@
   },
   "Kaisa": {
    "height": 1.67,
-   "age": 20
+   "age": 21
   },
   "Kalista": {
    "height": 1.78,
-   "age": 1105
+   "age": 1053
   },
   "Karma": {
    "height": 1.72,
-   "age": 31
+   "age": 32
   },
   "Karthus": {
    "height": 1.61
   },
   "Kassadin": {
    "height": 1.75,
-   "age": 49
+   "age": 50
   },
   "Katarina": {
    "height": 1.65,
@@ -237,39 +226,33 @@
   },
   "Kayle": {
    "height": 1.67,
-   "age": 1070
+   "age": 1000
   },
   "Kayn": {
    "height": 1.8,
    "age": 20
   },
   "Kennen": {
-   "height": 0.783,
-   "age": 10000
+   "height": 0.783
   },
   "Khazix": {
-   "height": 2.27,
-   "age": 8000
+   "height": 2.27
   },
   "Kindred": {
-   "height": 1.22,
-   "age": 10000
+   "height": 1.22
   },
   "Kled": {
-   "height": 0.91,
-   "age": 1104
+   "height": 0.91
   },
   "KogMaw": {
-   "height": 2.23,
-   "age": 8000
+   "height": 2.23
   },
   "KSante": {
    "height": 2.01,
    "age": 30
   },
   "Leblanc": {
-   "height": 1.65,
-   "age": 1403
+   "height": 1.65
   },
   "LeeSin": {
    "height": 1.67,
@@ -279,8 +262,7 @@
    "height": 1.85
   },
   "Lissandra": {
-   "height": 1.93,
-   "age": 9748
+   "height": 1.93
   },
   "Lucian": {
    "height": 1.83,
@@ -291,23 +273,24 @@
   },
   "Lux": {
    "height": 1.77,
-   "age": 20
+   "age": 21
   },
   "Malphite": {
-   "height": 104,
-   "age": 3000
+   "height": 104
   },
   "Malzahar": {
    "height": 1.67,
    "age": 45
   },
   "Maokai": {
-   "height": 6.7,
-   "age": 10000
+   "height": 6.7
   },
   "MasterYi": {
    "height": 1.8,
-   "age": 49
+   "age": 50
+  },
+  "Mel": {
+   "height": 1.72
   },
   "Milio": {
    "age": 12
@@ -317,27 +300,25 @@
    "age": 28
   },
   "MonkeyKing": {
-   "height": 1.88,
-   "age": 200
+   "height": 1.88
   },
   "Mordekaiser": {
    "height": 3.66
   },
   "Morgana": {
    "height": 1.65,
-   "age": 1070
+   "age": 1000
   },
   "Naafiri": {
    "height": 2.13,
    "age": 4763
   },
   "Nami": {
-   "height": 1.77,
-   "age": 181
+   "height": 1.77
   },
   "Nasus": {
    "height": 3.35,
-   "age": 4232
+   "age": 4750
   },
   "Nautilus": {
    "height": 12,
@@ -349,14 +330,11 @@
   },
   "Nidalee": {
    "height": 1.67,
-   "age": 30
-  },
-  "Nocturne": {
-   "age": 1104
+   "age": 32
   },
   "Nunu": {
    "height": 1.32,
-   "age": 8
+   "age": 9
   },
   "Olaf": {
    "height": 1.8,
@@ -364,18 +342,16 @@
   },
   "Orianna": {
    "height": 1.72,
-   "age": 25
+   "age": 27
   },
   "Ornn": {
-   "height": 55.5,
-   "age": 10000
+   "height": 55.5
   },
   "Pantheon": {
    "height": 1.75
   },
   "Poppy": {
-   "height": 0.963,
-   "age": 1104
+   "height": 0.963
   },
   "Pyke": {
    "height": 1.83,
@@ -383,23 +359,20 @@
   },
   "Qiyana": {
    "height": 1.52,
-   "age": 20
+   "age": 21
   },
   "Quinn": {
    "height": 1.73,
    "age": 27
   },
   "Rakan": {
-   "height": 1.75,
-   "age": 181
+   "height": 1.75
   },
   "Rammus": {
-   "height": 0.91,
-   "age": 4598
+   "height": 0.91
   },
   "RekSai": {
-   "height": 9.12,
-   "age": 3123
+   "height": 9.12
   },
   "Rell": {
    "height": 1.7,
@@ -411,11 +384,10 @@
   },
   "Renekton": {
    "height": 3.35,
-   "age": 4232
+   "age": 4750
   },
   "Rengar": {
-   "height": 2.03,
-   "age": 181
+   "height": 2.03
   },
   "Riven": {
    "height": 1.8,
@@ -426,7 +398,7 @@
   },
   "Ryze": {
    "height": 1.72,
-   "age": 1080
+   "age": 1030
   },
   "Samira": {
    "height": 1.77,
@@ -434,7 +406,7 @@
   },
   "Sejuani": {
    "height": 1.83,
-   "age": 23
+   "age": 24
   },
   "Senna": {
    "height": 1.7,
@@ -446,7 +418,7 @@
   },
   "Sett": {
    "height": 1.96,
-   "age": 30
+   "age": 32
   },
   "Shaco": {
    "height": 1.65
@@ -461,33 +433,28 @@
   },
   "Singed": {
    "height": 1.9,
-   "age": 115
+   "age": 101
   },
   "Sion": {
-   "height": 2.74,
-   "age": 123
+   "height": 2.74
   },
   "Sivir": {
    "height": 1.72,
    "age": 27
   },
   "Skarner": {
-   "height": 3.86,
-   "age": 10000
-  },
-  "Smolder": {
-   "age": 20
+   "height": 3.86
   },
   "Sona": {
    "height": 1.67,
-   "age": 22
+   "age": 23
   },
   "Soraka": {
    "height": 1.88
   },
   "Swain": {
    "height": 1.8,
-   "age": 50
+   "age": 52
   },
   "Sylas": {
    "height": 1.9,
@@ -496,12 +463,9 @@
   "Syndra": {
    "height": 1.67
   },
-  "TahmKench": {
-   "age": 10000
-  },
   "Taliyah": {
    "height": 1.75,
-   "age": 23
+   "age": 24
   },
   "Talon": {
    "height": 1.72,
@@ -516,7 +480,7 @@
   },
   "Thresh": {
    "height": 2.44,
-   "age": 1089
+   "age": 1058
   },
   "Tristana": {
    "height": 0.81
@@ -530,7 +494,7 @@
   },
   "TwistedFate": {
    "height": 1.85,
-   "age": 39
+   "age": 40
   },
   "Twitch": {
    "height": 1.21,
@@ -538,7 +502,7 @@
   },
   "Udyr": {
    "height": 1.78,
-   "age": 49
+   "age": 50
   },
   "Urgot": {
    "height": 3.05,
@@ -546,15 +510,14 @@
   },
   "Varus": {
    "height": 1.7,
-   "age": 3660
+   "age": 3517
   },
   "Vayne": {
    "height": 1.75,
    "age": 28
   },
   "Veigar": {
-   "height": 0.75,
-   "age": 1000
+   "height": 0.75
   },
   "Velkoz": {
    "height": 9.14,
@@ -564,36 +527,33 @@
    "height": 0.81
   },
   "Vi": {
-   "height": 1.77,
-   "age": 23
+   "height": 1.7,
+   "age": 24
   },
   "Viego": {
    "height": 1.9,
-   "age": 1048
+   "age": 1045
   },
   "Viktor": {
-   "height": 1.88,
-   "age": 37
+   "height": 1.72,
+   "age": 39
   },
   "Vladimir": {
-   "height": 1.9,
-   "age": 1597
+   "height": 1.9
   },
   "Volibear": {
-   "height": 33.1,
-   "age": 10000
+   "height": 33.1
   },
   "Warwick": {
    "height": 2.33,
-   "age": 42
+   "age": 44
   },
   "Xayah": {
-   "height": 1.62,
-   "age": 200
+   "height": 1.62
   },
   "Xerath": {
    "height": 4.57,
-   "age": 3092
+   "age": 3031
   },
   "XinZhao": {
    "height": 1.72,
@@ -601,7 +561,7 @@
   },
   "Yasuo": {
    "height": 1.76,
-   "age": 33
+   "age": 32
   },
   "Yone": {
    "height": 1.91,
@@ -609,7 +569,7 @@
   },
   "Yorick": {
    "height": 1.85,
-   "age": 1109
+   "age": 1059
   },
   "Yuumi": {
    "height": 0.201
@@ -630,15 +590,14 @@
   },
   "Zilean": {
    "height": 1.85,
-   "age": 3676
+   "age": 3542
   },
   "Zoe": {
    "height": 1.44,
-   "age": 1227
+   "age": 1473
   },
   "Zyra": {
-   "height": 1.8,
-   "age": 1000
+   "height": 1.8
   }
  }
 }

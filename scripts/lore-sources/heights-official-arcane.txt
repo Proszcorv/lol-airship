@@ -1,0 +1,12 @@
+# Official Arcane heights, posted by the official Arcane account (@arcaneshow) on 2022-08-04.
+# Read from: https://gameriv.com/all-arcane-characters-height-officially-revealed/
+# These override the fan averages. Ekko and Sevika are left out: the article says
+# their numbers were not confirmed officially.
+# Format: Champion | height in cm
+Jinx | 160
+Vi | 170
+Caitlyn | 185
+Viktor | 172
+Jayce | 188
+Mel | 172
+Heimerdinger | 90

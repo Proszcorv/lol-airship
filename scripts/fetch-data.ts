@@ -18,6 +18,14 @@ const WIKI_MODULE = 'https://wiki.leagueoflegends.com/en-us/Module:ChampionData/
 const SKIN_MODULE = 'https://wiki.leagueoflegends.com/en-us/Module:SkinData/data';
 const UNIVERSE = 'https://universe-meeps.leagueoflegends.com/v1/en_us/search/index.json';
 /** Summoner's Rift map id in Data Dragon. */
+/** The most an RP skin costs (Ultimate); higher prices are Blue Essence. */
+const MAX_RP_SKIN = 3250;
+
+/** Caveats kept next to a champion's numbers. */
+const CHAMPION_NOTES: Record<string, string[]> = {
+  Kled: ['Base HP is Kled alone; Skaarl has a separate health bar.'],
+};
+
 const SR = '11';
 const ARAM = '12';
 const ARENA = '30';
@@ -227,17 +235,20 @@ async function main(): Promise<void> {
       name: c.name,
       title: c.title,
       tags: c.tags,
-      resource: c.partype,
+      resource: c.partype || 'None',
       region: region ?? 'Runeterra',
       releaseDate: w?.date ?? '',
-      // chromas are listed as skins too; they have a parent skin
-      skins: c.skins.filter((k) => k.num !== 0 && k.parentSkin == null).length,
+      // counted from skins.json below, so the two always agree
+      skins: 0,
       blueEssence: w?.be ?? null,
       rp: w?.rp ?? null,
+      ...(CHAMPION_NOTES[c.id] ? { notes: CHAMPION_NOTES[c.id] } : {}),
       stats: {
         hp: s.hp,
         hpPerLevel: s.hpperlevel,
-        mana: s.mp,
+        // Data Dragon keeps technical values in mp for other resources
+        // (Viego 10000, Rengar 4, Vladimir 2, Bel'Veth 45)
+        mana: c.partype === 'Mana' ? s.mp : 0,
         armor: s.armor,
         magicResist: s.spellblock,
         attackDamage: s.attackdamage,
@@ -249,7 +260,16 @@ async function main(): Promise<void> {
   }
   champions.sort((a, b) => a.name.localeCompare(b.name, 'en'));
 
-  // Skins of current champions: released ones only, no default look, no chromas.
+  // Skins of current champions: released ones only, no default look, no
+  // chromas, and only skins the client has (Data Dragon lists them by number):
+  // that drops removed skins the wiki keeps for history (no number, e.g.
+  // Crimson Akali), event-only looks (Pengu Garen) and skins the wiki still
+  // calls upcoming (Prestige Classic Baron Kog'Maw).
+  const clientSkins = new Map(Object.values(champFull.data).map((c) => [
+    c.id,
+    // chromas are listed as skins too; they have a parent skin
+    new Set(c.skins.filter((k) => k.num !== 0 && k.parentSkin == null).map((k) => k.num)),
+  ]));
   const today = new Date().toISOString().slice(0, 10);
   const champByName = new Map(champions.map((c) => [simplify(c.name), c]));
   const skinData = parseLua(skinLua) as Record<string, { skins?: Record<string, WikiSkin> }>;
@@ -258,22 +278,34 @@ async function main(): Promise<void> {
     const champ = champByName.get(simplify(champName));
     if (!champ) continue;
     for (const [skinName, s] of Object.entries(entry.skins ?? {})) {
-      if (skinName === 'Original' || s.id === undefined || s.id === 0) continue;
+      // a nil id (Lua) reads as null: a removed skin kept for history
+      if (skinName === 'Original' || s.id == null || s.id === 0) continue;
       if (!s.release || !/^\d{4}-\d{2}-\d{2}$/.test(s.release) || s.release > today) continue;
       if (s.availability === 'Upcoming') continue;
+      if (!clientSkins.get(champ.id)?.has(s.id)) {
+        warnings.push(`${champ.name}: wiki skin ${skinName} (#${s.id}) is not in Data Dragon, left out`);
+        continue;
+      }
+      const cost = typeof s.cost === 'number' && s.cost > 0 ? s.cost : null;
       skins.push({
         id: `${champ.id}-${s.id}`,
         champion: champ.id,
         name: s.formatname ?? `${skinName} ${champ.name}`,
         year: Number(s.release.slice(0, 4)),
-        cost: typeof s.cost === 'number' && s.cost > 0 ? s.cost : null,
+        cost,
+        // no RP skin costs more than 3250; the few above are Blue Essence
+        // skins (Rustiest Blitzcrank, Urfwick 150000, Urf the Manatee 5000)
+        currency: cost === null ? null : cost > MAX_RP_SKIN ? 'BE' : 'RP',
         lines: Array.isArray(s.set) ? s.set : [],
       });
     }
   }
   skins.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
-  const missing = champions.filter((c) => !skins.some((s) => s.champion === c.id) && c.skins > 0);
-  for (const c of missing) warnings.push(`${c.name}: no skins on the wiki`);
+  for (const c of champions) {
+    c.skins = skins.filter((s) => s.champion === c.id).length;
+    const listed = clientSkins.get(c.id)?.size ?? 0;
+    if (listed !== c.skins) warnings.push(`${c.name}: ${listed} skins in Data Dragon, ${c.skins} released on the wiki`);
+  }
 
   // Items buyable on Summoner's Rift by anyone. Ids over 4 digits are copies
   // for other modes (Arena etc.), even when flagged for SR; the same name can

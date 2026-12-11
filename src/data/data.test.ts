@@ -1,5 +1,39 @@
 import { describe, expect, it } from 'vitest';
-import { champions, items, meta, skins } from './index';
+import { champions, items, lore, meta, skins } from './index';
+
+describe('snapshot consistency', () => {
+  it('has no removed skins without a skin number', () => {
+    expect(skins.filter((s) => /-null$/.test(s.id) || !/-\d+$/.test(s.id)).map((s) => s.id)).toEqual([]);
+  });
+
+  it('counts the same skins in champions.json and skins.json', () => {
+    const perChampion = new Map<string, number>();
+    for (const s of skins) perChampion.set(s.champion, (perChampion.get(s.champion) ?? 0) + 1);
+    const off = champions.filter((c) => c.skins !== (perChampion.get(c.id) ?? 0)).map((c) => `${c.name} ${c.skins} vs ${perChampion.get(c.id) ?? 0}`);
+    expect(off).toEqual([]);
+  });
+
+  it('keeps Blue Essence skin prices out of RP', () => {
+    for (const s of skins) {
+      if (s.cost === null) expect(s.currency, s.name).toBeNull();
+      else if (s.currency === 'RP') expect(s.cost, s.name).toBeLessThanOrEqual(3250);
+    }
+    expect(skins.find((s) => s.name === 'Urfwick')?.currency).toBe('BE');
+  });
+
+  it('has a resource for every champion, and mana only for Mana users', () => {
+    for (const c of champions) {
+      expect(c.resource, c.name).not.toBe('');
+      if (c.resource !== 'Mana') expect(c.stats.mana, c.name).toBe(0);
+    }
+  });
+
+  it('has no bracket ages: no age over 100 shared by three or more champions', () => {
+    const byAge = new Map<number, string[]>();
+    for (const [id, v] of Object.entries(lore.champions)) if (v.age !== undefined && v.age > 100) byAge.set(v.age, [...(byAge.get(v.age) ?? []), id]);
+    expect([...byAge.values()].filter((ids) => ids.length >= 3)).toEqual([]);
+  });
+});
 
 describe('skin snapshot', () => {
   it('has the skins of current champions, without defaults or chromas', () => {

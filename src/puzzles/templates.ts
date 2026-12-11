@@ -203,7 +203,7 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
     subjects: lazy(() => {
       const tiers = new Map<number, Valued[]>();
       for (const s of skins) {
-        if (s.cost === null || s.cost < 390 || s.cost > 3250) continue;
+        if (s.currency !== 'RP' || s.cost === null || s.cost < 390) continue;
         tiers.set(s.cost, [...(tiers.get(s.cost) ?? []), { id: s.id, name: s.name, value: s.cost }]);
       }
       const PER_TIER = 60;

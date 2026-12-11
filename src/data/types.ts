@@ -5,18 +5,22 @@ export interface Champion {
   name: string;
   title: string;
   tags: string[];
+  /** Data Dragon "partype" (Mana, Energy, Fury…); "None" when it has none. */
   resource: string;
   /** Home region from Riot Universe; unaffiliated champions are 'Runeterra'. */
   region: string;
   /** YYYY-MM-DD, from the League of Legends Wiki. */
   releaseDate: string;
-  /** Skins excluding the default one and chromas. */
+  /** Skins excluding the default one and chromas: the champion's entries in skins.json. */
   skins: number;
   blueEssence: number | null;
   rp: number | null;
+  /** Caveats about the numbers, e.g. Kled's HP without Skaarl. */
+  notes?: string[];
   stats: {
     hp: number;
     hpPerLevel: number;
+    /** 0 unless the resource is Mana (Data Dragon puts technical values there). */
     mana: number;
     armor: number;
     magicResist: number;
@@ -63,8 +67,10 @@ export interface Skin {
   name: string;
   /** Release year. */
   year: number;
-  /** Price in RP when it is a plain number; null for special/unpriced skins. */
+  /** Store price in `currency`; null for special/unpriced skins. */
   cost: number | null;
+  /** RP for store skins; BE for the few Blue Essence skins; null when unpriced. */
+  currency: 'RP' | 'BE' | null;
   /** Skin lines (wiki "set"), e.g. ["Star Guardian"]. */
   lines: string[];
 }

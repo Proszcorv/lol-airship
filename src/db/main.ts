@@ -321,6 +321,7 @@ function showDetail(r: Champion | Item): void {
       ['Skinek', `${c.skins} (chromák nélkül)`],
       ['Magasság', loreOf(c).height !== undefined ? `${meters(loreOf(c).height!)} (rajongói becslés)` : '–'],
       ['Kor', loreOf(c).age !== undefined ? `${years(loreOf(c).age!)} (rajongói becslés)` : (lore.excluded?.[c.id]?.age ? `– (kihagyva: ${lore.excluded[c.id].age})` : '–')],
+      ...(c.notes ? c.notes.map((n): [string, string] => ['Megjegyzés', n]) : []),
       ['Ár', c.blueEssence ? `${num.format(c.blueEssence)} BE · ${num.format(c.rp ?? 0)} RP` : '–'],
     ]), el('h3', '', 'Alap statok (1. szint)'), dl([
       ['HP', `${num.format(s.hp)} (+${dec.format(s.hpPerLevel)}/szint)`],
