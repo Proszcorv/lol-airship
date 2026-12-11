@@ -10,7 +10,8 @@ A reference/prototype.html egy korai demó: a hajó animációi és a pixeles te
 
 ## Nyelv és szövegek
 - A **játék** minden szövege (UI, kérdések, rangok, megosztás) **angolul** legyen.
-- Az **adatbázis-oldal** (`db.html`) és a kommunikáció a felhasználóval **magyarul**. A db.html nyilvános: a buildbe is bekerül, és a menüből, illetve a vége-képernyőről linkelve van, hogy a játékos utánanézhessen egy válasznak.
+- Az **adatbázis-oldal** (`db.html`) is **angol**: nyilvános, a buildbe is bekerül, és a menüből, illetve a vége-képernyőről linkelve van, hogy a játékos utánanézhessen egy válasznak.
+- A kommunikáció a felhasználóval **magyarul** folyik.
 - A LoL-os nevek és fogalmak mindenhol **angolul** maradnak (champion, item, Zaun, Piltover, Ionia, attack range, gold stb.).
 - A kódban minden azonosító és komment angolul legyen.
 

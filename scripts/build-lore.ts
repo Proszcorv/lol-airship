@@ -157,9 +157,13 @@ async function main(): Promise<void> {
   }
 
   // official numbers win over fan averages
+  const officialHeight: string[] = [];
   for (const [name, cm] of await rows('heights-official-arcane.txt')) {
     const champ = byKey.get(simplify(name));
-    if (champ) (out[champ.id] ??= {}).height = Number(cm) / 100;
+    if (champ) {
+      (out[champ.id] ??= {}).height = Number(cm) / 100;
+      officialHeight.push(champ.id);
+    }
     else skipped.push(`official height ${name}: no such champion`);
   }
 
@@ -187,6 +191,7 @@ async function main(): Promise<void> {
     note: 'Fan-compiled lore numbers (Riot publishes no official list), averaged over several fan sources. See scripts/build-lore.ts.',
     sources: SOURCES,
     excluded: EXCLUDED,
+    officialHeight: officialHeight.sort(),
     champions: sorted,
   };
   await writeFile(OUT, JSON.stringify(lore, null, 1) + '\n');

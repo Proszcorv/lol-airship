@@ -54,6 +54,8 @@ export interface Lore {
   sources: Record<string, string>;
   /** Numbers left out on purpose, with the reason. */
   excluded?: Record<string, { age?: string; height?: string }>;
+  /** Champions whose height is official (the Arcane chart), not a fan estimate. */
+  officialHeight?: string[];
   champions: Record<string, { height?: number; age?: number }>;
 }
 

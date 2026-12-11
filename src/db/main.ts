@@ -1,6 +1,6 @@
 /**
  * Personal, browsable view of the data snapshot (dev only: `npm run db`).
- * UI text is Hungarian; LoL terms stay English. Icons come from the Data
+ * Public: linked from the game so players can check an answer. UI text is English. Icons come from the Data
  * Dragon CDN, which is fine here because this page is not part of the game.
  */
 import './db.css';
@@ -11,12 +11,14 @@ import { canName, CATEGORIES, CLOSEST_TEMPLATES, scaleOf, valuesOf } from '../pu
 import { el } from '../ui/dom';
 
 const CDN = `https://ddragon.leagueoflegends.com/cdn/${meta.patch}/img`;
-const num = new Intl.NumberFormat('hu-HU');
-const dec = new Intl.NumberFormat('hu-HU', { maximumFractionDigits: 3 });
+const num = new Intl.NumberFormat('en-US');
+const dec = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 });
 /** Fan-compiled lore numbers (scripts/build-lore.ts); undefined when unknown. */
+/** Champions whose height comes from the official Arcane chart, not fans. */
+const OFFICIAL_HEIGHT = new Set(lore.officialHeight ?? []);
 const loreOf = (c: Champion) => lore.champions[c.id] ?? {};
 const meters = (m: number) => (m < 3 ? `${num.format(Math.round(m * 100))}\u00a0cm` : `${dec.format(m)}\u00a0m`);
-const years = (y: number) => `${num.format(y)}\u00a0év`;
+const years = (y: number) => `${num.format(y)}\u00a0years`;
 const itemById = new Map(items.map((i) => [i.id, i]));
 /** Reverse recipe: which items an item builds into. */
 const buildsInto = new Map<string, Item[]>();
@@ -63,19 +65,19 @@ const icon = (src: string, alt: string) => {
 
 const CHAMP_COLS: Column<Champion>[] = [
   {
-    key: 'name', label: 'Név', value: (c) => c.name,
+    key: 'name', label: 'Name', value: (c) => c.name,
     render: (c) => {
       const d = el('div', 'namecell');
       d.append(icon(`${CDN}/champion/${c.id}.png`, ''), el('span', '', c.name));
       return d;
     },
   },
-  { key: 'region', label: 'Régió', value: (c) => c.region },
-  { key: 'tags', label: 'Szerep', value: (c) => c.tags.join(', ') },
-  { key: 'release', label: 'Megjelenés', value: (c) => c.releaseDate },
-  { key: 'skins', label: 'Skinek', value: (c) => c.skins, num: true },
-  { key: 'height', label: 'Magasság', value: (c) => loreOf(c).height ?? -1, render: (c) => { const h = loreOf(c).height; return h === undefined ? '–' : meters(h); }, num: true },
-  { key: 'age', label: 'Kor', value: (c) => loreOf(c).age ?? -1, render: (c) => { const a = loreOf(c).age; return a === undefined ? '–' : years(a); }, num: true },
+  { key: 'region', label: 'Region', value: (c) => c.region },
+  { key: 'tags', label: 'Role', value: (c) => c.tags.join(', ') },
+  { key: 'release', label: 'Release', value: (c) => c.releaseDate },
+  { key: 'skins', label: 'Skins', value: (c) => c.skins, num: true },
+  { key: 'height', label: 'Height', value: (c) => loreOf(c).height ?? -1, render: (c) => { const h = loreOf(c).height; return h === undefined ? '–' : meters(h); }, num: true },
+  { key: 'age', label: 'Age', value: (c) => loreOf(c).age ?? -1, render: (c) => { const a = loreOf(c).age; return a === undefined ? '–' : years(a); }, num: true },
   { key: 'be', label: 'BE', value: (c) => c.blueEssence ?? 0, render: (c) => (c.blueEssence ? num.format(c.blueEssence) : '–'), num: true },
   { key: 'hp', label: 'HP', value: (c) => c.stats.hp, num: true },
   { key: 'armor', label: 'Armor', value: (c) => c.stats.armor, num: true },
@@ -88,19 +90,19 @@ const CHAMP_COLS: Column<Champion>[] = [
 
 const ITEM_COLS: Column<Item>[] = [
   {
-    key: 'name', label: 'Név', value: (i) => i.name,
+    key: 'name', label: 'Name', value: (i) => i.name,
     render: (i) => {
       const d = el('div', 'namecell');
       d.append(icon(`${CDN}/item/${i.id}.png`, ''), el('span', '', i.name));
       return d;
     },
   },
-  { key: 'mode', label: 'Mód', value: (i) => i.mode },
-  { key: 'gold', label: 'Ár', value: (i) => i.gold, render: (i) => num.format(i.gold), num: true },
-  { key: 'base', label: 'Kombinálás', value: (i) => i.goldBase, render: (i) => num.format(i.goldBase), num: true },
-  { key: 'sell', label: 'Eladás', value: (i) => i.sell, render: (i) => num.format(i.sell), num: true },
-  { key: 'stats', label: 'Statok', value: (i) => itemStats(i).join(', '), render: (i) => itemStats(i).join(' · ') || '–' },
-  { key: 'tags', label: 'Kategóriák', value: (i) => i.tags.join(', '), render: (i) => i.tags.join(', ') },
+  { key: 'mode', label: 'Mode', value: (i) => i.mode },
+  { key: 'gold', label: 'Cost', value: (i) => i.gold, render: (i) => num.format(i.gold), num: true },
+  { key: 'base', label: 'Combine', value: (i) => i.goldBase, render: (i) => num.format(i.goldBase), num: true },
+  { key: 'sell', label: 'Sell', value: (i) => i.sell, render: (i) => num.format(i.sell), num: true },
+  { key: 'stats', label: 'Stats', value: (i) => itemStats(i).join(', '), render: (i) => itemStats(i).join(' · ') || '–' },
+  { key: 'tags', label: 'Tags', value: (i) => i.tags.join(', '), render: (i) => i.tags.join(', ') },
 ];
 
 // ------------------------------------------------------------------ state
@@ -123,17 +125,17 @@ const table = $<HTMLTableElement>('table');
 const tools = $<HTMLElement>('tools');
 const detail = $<HTMLElement>('detail');
 
-$('meta').textContent = `Patch ${meta.patch} · letöltve: ${meta.fetchedAt} · ${champions.length} champion, ${items.length} item`;
-$('sources').innerHTML = `Források: <a href="https://developer.riotgames.com/docs/lol#data-dragon" target="_blank" rel="noreferrer">Riot Data Dragon</a> (statok, árak, skinek),
-  <a href="https://wiki.leagueoflegends.com/" target="_blank" rel="noreferrer">League of Legends Wiki</a> (megjelenés, BE/RP; CC BY-SA 3.0),
-  <a href="https://universe.leagueoflegends.com/" target="_blank" rel="noreferrer">Riot Universe</a> (régió), rajongói összesítések (magasság, kor: <code>scripts/lore-sources/</code>). Nem hivatalos, a Riot Games nem támogatja.`;
+$('meta').textContent = `Patch ${meta.patch} · updated ${meta.fetchedAt} · ${champions.length} champions, ${items.length} items`;
+$('sources').innerHTML = `Sources: <a href="https://developer.riotgames.com/docs/lol#data-dragon" target="_blank" rel="noreferrer">Riot Data Dragon</a> (stats, prices, skins),
+  <a href="https://wiki.leagueoflegends.com/" target="_blank" rel="noreferrer">League of Legends Wiki</a> (release dates, BE/RP, skin data; CC BY-SA 3.0),
+  <a href="https://universe.leagueoflegends.com/" target="_blank" rel="noreferrer">Riot Universe</a> (regions), community charts and the official Arcane account (height, age). Smog to Stars isn't endorsed by Riot Games.`;
 
-const uniq = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b, 'hu'));
+const uniq = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b, 'en'));
 
 function select(label: string, options: string[], value: string, onChange: (v: string) => void): HTMLElement {
   const wrap = el('label', 'field');
   const s = el('select');
-  s.append(new Option('mind', ''), ...options.map((o) => new Option(o, o)));
+  s.append(new Option('all', ''), ...options.map((o) => new Option(o, o)));
   s.value = value;
   s.addEventListener('change', () => onChange(s.value));
   wrap.append(el('span', '', label), s);
@@ -143,12 +145,12 @@ function select(label: string, options: string[], value: string, onChange: (v: s
 function renderTools(): void {
   if (state.tab === 'questions') {
     tools.replaceChildren(el('p', 'hint',
-      `${CATEGORIES.length} kategória, ${CLOSEST_TEMPLATES.length} kérdéstípus. Egy napi kör (${CATEGORY_BLOCK} kérdés) minden kérdése más kategóriából jön; a „Nevezd meg” és a „Mennyi?” körök váltakoznak.`));
+      `${CATEGORIES.length} categories, ${CLOSEST_TEMPLATES.length} question types. Every question of a daily flight (${CATEGORY_BLOCK} rounds) comes from a different category; "Name it" and "How much?" rounds take turns.`));
     return;
   }
   const search = el('input', 'search');
   search.type = 'search';
-  search.placeholder = state.tab === 'champions' ? 'Keresés név vagy cím szerint…' : 'Keresés név szerint…';
+  search.placeholder = state.tab === 'champions' ? 'Search by name or title…' : 'Search by name…';
   search.value = state.q;
   search.addEventListener('input', () => {
     state.q = search.value;
@@ -157,8 +159,8 @@ function renderTools(): void {
   const parts: HTMLElement[] = [search];
   if (state.tab === 'champions') {
     parts.push(
-      select('Régió', uniq(champions.map((c) => c.region)), state.region, (v) => { state.region = v; renderTable(); }),
-      select('Szerep', uniq(champions.flatMap((c) => c.tags)), state.role, (v) => { state.role = v; renderTable(); }),
+      select('Region', uniq(champions.map((c) => c.region)), state.region, (v) => { state.region = v; renderTable(); }),
+      select('Role', uniq(champions.flatMap((c) => c.tags)), state.role, (v) => { state.role = v; renderTable(); }),
     );
   } else {
     const cb = el('label', 'field check');
@@ -166,9 +168,9 @@ function renderTools(): void {
     box.type = 'checkbox';
     box.checked = state.hideConsumables;
     box.addEventListener('change', () => { state.hideConsumables = box.checked; renderTable(); });
-    cb.append(box, el('span', '', 'Fogyóeszközök elrejtése'));
-    parts.push(select('Mód', ['SR', 'ARAM', 'Arena'], state.mode, (v) => { state.mode = v; renderTable(); }));
-    parts.push(select('Kategória', uniq(items.flatMap((i) => i.tags)), state.tag, (v) => { state.tag = v; renderTable(); }), cb);
+    cb.append(box, el('span', '', 'Hide consumables'));
+    parts.push(select('Mode', ['SR', 'ARAM', 'Arena'], state.mode, (v) => { state.mode = v; renderTable(); }));
+    parts.push(select('Tag', uniq(items.flatMap((i) => i.tags)), state.tag, (v) => { state.tag = v; renderTable(); }), cb);
   }
   parts.push(el('span', 'count', ''));
   tools.replaceChildren(...parts);
@@ -192,7 +194,7 @@ function rows(): (Champion | Item)[] {
 /** The question catalogue: every category and template, with a sample question. */
 function renderQuestions(): void {
   const head = el('tr');
-  for (const h of ['Kategória', 'Típus', '„Nevezd meg” kérdés', '„Mennyi?” példa', 'Alanyok', 'Pontozási skála', 'Megjegyzés']) head.append(el('th', '', h));
+  for (const h of ['Category', 'Rounds', '"Name it" question', '"How much?" example', 'Subjects', 'Scoring scale', 'Note']) head.append(el('th', '', h));
   const thead = el('thead');
   thead.append(head);
   const tbody = el('tbody');
@@ -201,10 +203,10 @@ function renderQuestions(): void {
       const subjects = valuesOf(t, true);
       const sample = subjects[Math.floor(subjects.length / 2)];
       const tr = el('tr');
-      const scale = t.scaleFor ? `arányos (pl. ${dec.format(scaleOf(t, sample.value))} ${t.unit} ennél: ${t.format(sample.value)})` : `${dec.format(t.scale)} ${t.unit}`;
+      const scale = t.scaleFor ? `grows with the answer (${dec.format(scaleOf(t, sample.value))} ${t.unit} at ${t.format(sample.value)})` : `${dec.format(t.scale)} ${t.unit}`;
       for (const cell of [
         cat,
-        canName(t) ? 'Nevezd meg + Mennyi?' : 'csak Mennyi?',
+        canName(t) ? 'Name it + How much?' : 'How much? only',
         canName(t) ? t.question : '–',
         `${t.ask(sample.name)} → ${t.format(sample.value)}`,
         num.format(subjects.length),
@@ -226,7 +228,7 @@ function renderTable(): void {
   const list = rows().sort((a, b) => {
     const va = col.value(a);
     const vb = col.value(b);
-    const d = typeof va === 'number' && typeof vb === 'number' ? va - vb : String(va).localeCompare(String(vb), 'hu');
+    const d = typeof va === 'number' && typeof vb === 'number' ? va - vb : String(va).localeCompare(String(vb), 'en');
     return d * sort.dir || a.name.localeCompare(b.name, 'en');
   });
 
@@ -266,7 +268,7 @@ function renderTable(): void {
   }
   table.replaceChildren(thead, tbody);
   const count = tools.querySelector('.count');
-  if (count) count.textContent = `${list.length} találat`;
+  if (count) count.textContent = `${list.length} results`;
 }
 
 // ------------------------------------------------------------------ detail
@@ -295,7 +297,7 @@ function chip(i: Item): HTMLElement {
 function showDetail(r: Champion | Item): void {
   detail.hidden = false;
   const close = el('button', 'close', '×');
-  close.setAttribute('aria-label', 'Bezárás');
+  close.setAttribute('aria-label', 'Close');
   close.addEventListener('click', () => {
     detail.hidden = true;
     state.selected = null;
@@ -314,17 +316,17 @@ function showDetail(r: Champion | Item): void {
     const splash = icon(`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${c.id}_0.jpg`, '');
     splash.className = 'splash';
     detail.replaceChildren(close, splash, head, dl([
-      ['Régió', c.region],
-      ['Szerep', c.tags.join(', ')],
-      ['Erőforrás', c.resource || '–'],
-      ['Megjelenés', c.releaseDate],
-      ['Skinek', `${c.skins} (chromák nélkül)`],
-      ['Magasság', loreOf(c).height !== undefined ? `${meters(loreOf(c).height!)} (rajongói becslés)` : '–'],
-      ['Kor', loreOf(c).age !== undefined ? `${years(loreOf(c).age!)} (rajongói becslés)` : (lore.excluded?.[c.id]?.age ? `– (kihagyva: ${lore.excluded[c.id].age})` : '–')],
-      ...(c.notes ? c.notes.map((n): [string, string] => ['Megjegyzés', n]) : []),
-      ['Ár', c.blueEssence ? `${num.format(c.blueEssence)} BE · ${num.format(c.rp ?? 0)} RP` : '–'],
-    ]), el('h3', '', 'Alap statok (1. szint)'), dl([
-      ['HP', `${num.format(s.hp)} (+${dec.format(s.hpPerLevel)}/szint)`],
+      ['Region', c.region],
+      ['Role', c.tags.join(', ')],
+      ['Resource', c.resource || '–'],
+      ['Release', c.releaseDate],
+      ['Skins', `${c.skins} (chromas not counted)`],
+      ['Height', loreOf(c).height !== undefined ? `${meters(loreOf(c).height!)} (${OFFICIAL_HEIGHT.has(c.id) ? 'official' : 'fan estimate'})` : '–'],
+      ['Age', loreOf(c).age !== undefined ? `${years(loreOf(c).age!)} (fan estimate)` : (lore.excluded?.[c.id]?.age ? `– (left out: ${lore.excluded[c.id].age})` : '–')],
+      ...(c.notes ? c.notes.map((n): [string, string] => ['Note', n]) : []),
+      ['Price', c.blueEssence ? `${num.format(c.blueEssence)} BE · ${num.format(c.rp ?? 0)} RP` : '–'],
+    ]), el('h3', '', 'Base stats (level 1)'), dl([
+      ['HP', `${num.format(s.hp)} (+${dec.format(s.hpPerLevel)}/level)`],
       ['Mana', num.format(s.mana)],
       ['Armor', dec.format(s.armor)],
       ['Magic Resist', dec.format(s.magicResist)],
@@ -342,12 +344,12 @@ function showDetail(r: Champion | Item): void {
     t.append(el('h2', '', i.name), el('p', 'sub', `${num.format(i.gold)} gold`));
     head.append(big, t);
     const parts: Node[] = [close, head, dl([
-      ['Teljes ár', `${num.format(i.gold)} gold`],
-      ['Kombinálás', `${num.format(i.goldBase)} gold`],
-      ['Eladás', `${num.format(i.sell)} gold`],
-      ['Mód', i.mode === 'SR' ? "Summoner's Rift" : i.mode],
-      ['Kategóriák', i.tags.join(', ') || '–'],
-      ['Fogyóeszköz', i.consumable ? 'igen' : 'nem'],
+      ['Total cost', `${num.format(i.gold)} gold`],
+      ['Combine cost', `${num.format(i.goldBase)} gold`],
+      ['Sells for', `${num.format(i.sell)} gold`],
+      ['Mode', i.mode === 'SR' ? "Summoner's Rift" : i.mode],
+      ['Tags', i.tags.join(', ') || '–'],
+      ['Consumable', i.consumable ? 'yes' : 'no'],
     ])];
     const st = itemStats(i);
     if (st.length) {
@@ -360,13 +362,13 @@ function showDetail(r: Champion | Item): void {
       const sum = from.reduce((a, b) => a + b.gold, 0);
       const box = el('div', 'chips');
       box.append(...from.map(chip));
-      parts.push(el('h3', '', 'Recept'), box, el('p', 'note', `${from.map((f) => num.format(f.gold)).join(' + ')} + ${num.format(i.goldBase)} kombinálás = ${num.format(sum + i.goldBase)} gold`));
+      parts.push(el('h3', '', 'Recipe'), box, el('p', 'note', `${from.map((f) => num.format(f.gold)).join(' + ')} + ${num.format(i.goldBase)} combine = ${num.format(sum + i.goldBase)} gold`));
     }
     const into = buildsInto.get(i.id) ?? [];
     if (into.length) {
       const box = el('div', 'chips');
       box.append(...into.sort((a, b) => a.gold - b.gold).map(chip));
-      parts.push(el('h3', '', 'Ebből épül'), box);
+      parts.push(el('h3', '', 'Builds into'), box);
     }
     detail.replaceChildren(...parts);
   }

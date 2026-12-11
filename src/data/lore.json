@@ -22,6 +22,15 @@
    "age": "a yordle with no age in the lore; the sources only guess an era"
   }
  },
+ "officialHeight": [
+  "Caitlyn",
+  "Heimerdinger",
+  "Jayce",
+  "Jinx",
+  "Mel",
+  "Vi",
+  "Viktor"
+ ],
  "champions": {
   "Aatrox": {
    "height": 7.11,
