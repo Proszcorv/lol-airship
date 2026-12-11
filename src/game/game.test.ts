@@ -34,7 +34,8 @@ describe('skin, skin line and region templates', () => {
     expect(v('lore-height', 'Jinx')).toBe(160);
     expect(v('lore-height', 'Galio')).toBeUndefined();
     expect(v('lore-giant', 'Galio')).toBe(49);
-    expect(v('lore-age', 'Annie')).toBe(9);
+    expect(v('lore-age', 'Annie')).toBe(8);
+    expect(v('lore-age', 'Leona')).toBeUndefined(); // Aspect host: left out
     expect(v('lore-age', 'Nasus')).toBeGreaterThan(3000);
   });
 

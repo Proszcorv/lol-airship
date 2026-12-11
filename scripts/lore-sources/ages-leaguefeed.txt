@@ -1,0 +1,112 @@
+# Champion ages, fan compiled (champions grouped into age brackets).
+# Source: https://leaguefeed.net/champion-weight-height-age-chart/ (dated 2023-10-27)
+# Brackets are coarse, so build-lore.ts only uses these to support another source.
+# Format: Champion | age as written
+Lissandra | Somewhere between 8996-9996 years old
+Ivern | Somewhere between 8996-9996 years old
+Rek'Sai | Somewhere between 2996-3496 years old
+Azir | Somewhere between 2996-3496 years old
+Xerath | Somewhere between 2996-3496 years old
+Mordekaiser | Somewhere between 1396-1446 years old
+Vladimir | Somewhere between 1446-2996 years old
+Vel'Koz | Somewhere between 6996-8996 years old
+Nasus | Somewhere between 3496-4396 years old
+Renekton | Somewhere between 3496-4396 years old
+Zilean | Somewhere between 3496-4396 years old
+Jax | Somewhere between 3496-4396 years old
+Varus | Somewhere between 3496-4396 years old
+Amumu | Somewhere between 4396-5996 years old
+Rammus | Somewhere between 4396-5996 years old
+Aatrox | Somewhere between 4396-5996 years old
+LeBlanc | Somewhere between 1021-1396 years old
+Ryze | Somewhere between 1021-1396 years old
+Zoe | Somewhere between 1021-1396 years old
+Thresh | Somewhere between 1021-1396 years old
+Hecarim | Somewhere between 1021-1396 years old
+Yorick | Somewhere between 1021-1396 years old
+Kalista | Somewhere between 1021-1396 years old
+Galio | Somewhere between 667-704 years old
+Kayle | Somewhere between 1021-1396 years old
+Nocturne | Somewhere between 1021-1396 years old
+Morgana | Somewhere between 1021-1396 years old
+Kled | Somewhere between 1021-1396 years old
+Poppy | Somewhere between 1021-1396 years old
+Sion | Somewhere between 81-209 years old
+Singed | Somewhere between 81-209 years old
+Swain | Somewhere between 41-50 years old
+Master Yi | Somewhere between 41-50 years old
+Gangplank | Somewhere between 41-50 years old
+Kassadin | Somewhere between 41-50 years old
+Illaoi | Somewhere between 41-50 years old
+Gragas | Somewhere between 41-50 years old
+Malzahar | Somewhere between 41-50 years old
+Udyr | Somewhere between 41-50 years old
+Xin Zhao | Somewhere between 41-50 years old
+Urgot | Somewhere between 41-50 years old
+Teemo | Somewhere between 41-50 years old
+Vex | Somewhere between 41-50 years old
+Camille | 80 years old
+Shen | 33-35 years old
+Draven | 33-35 years old
+Zed | 33-35 years old
+Jayce | 33-35 years old
+Viktor | 33-35 years old
+Yasuo | 33-35 years old
+Senna | 33-35 years old
+Lucian | 33-35 years old
+Warwick | 36-40 years old
+Lee Sin | 36-40 years old
+Graves | 36-40 years old
+Jhin | 36-40 years old
+Twisted Fate | 36-40 years old
+Darius | 36-40 years old
+Irelia | 24 years old
+Jinx | 21 years old
+Vi | 21 years old
+Sejuani | 23 years old
+Taliyah | 23 years old
+Ashe | 23 years old
+Ekko | 17 years old
+Seraphine | 17 years old
+Rell | 16 Years old
+Milio | 12 Years old
+Akali | 19 years old
+Nunu | 8 years old
+Annie | 8 years old
+Kai'Sa | 20 years old
+Qiyana | 20 years old
+Sona | 20 years old
+Lux | 20 years old
+Orianna | 20 years old
+Kayn | 20 years old
+Ezreal | 20 years old
+Aphelios | 25-31 years old
+Miss Fortune | 25-31 years old
+Nidalee | 25-31 years old
+Leona | 25-31 years old
+Shyvana | 25-31 years old
+Diana | 25-31 years old
+Taric | 25-31 years old
+Garen | 25-31 years old
+Caitlyn | 25-31 years old
+Riven | 25-31 years old
+Sivir | 25-31 years old
+Cassiopeia | 25-31 years old
+Quinn | 25-31 years old
+Tryndamere | 25-31 years old
+Fiora | 25-31 years old
+Karma | 25-31 years old
+Vayne | 25-31 years old
+Sett | 25-31 years old
+Lillia | Challenging to determine; 8000 to just a few years old
+Yone | Approximately 35 years old
+Samira | Approximately 32 years old
+Viego | Approximately 1050 years old
+Gwen | Physically appears 18-25 years old
+Akshan | Approximately 35 years old
+Zeri | Between 22-27 years old
+Renata Glasc | Approximately 50 years old
+Bel'Veth | Potentially thousands of years old
+Nilah | Likely in her 30s
+K'Sante | Visually appears 35-40 years old
+Naafiri | Immortal and ageless

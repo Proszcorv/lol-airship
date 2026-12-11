@@ -1,0 +1,171 @@
+# Champion heights, fan compiled.
+# Source: https://gameriv.com/league-of-legends-champion-height-and-weight-list/ (published 2024-06-03)
+# Format: Champion | height as written (first form; feet are more reliable than its metric column)
+Aatrox | 22'3 / 6.78m
+Ahri | 5'5 / 167.6cm
+Akali | 5'3 / 160cm or 5'4 / 163cm
+Akshan | 5'10 / 177.8cm
+Alistar | 10'5 / 3.175m
+Amumu | 3'7 / 109cm
+Anivia | Her wingspan is about 450 feet/137.16 meters.
+Annie | 4'2 / 127cm
+Aphelios | 6'0 / 183cm
+Ashe | 5'9 / 175cm
+Aurelion Sol | Space sized
+Azir | 8'5 / 2.56m
+Bard | Infinite.
+Bel'Veth | 10'0 / 3.05m (from head to feet)
+Blitzcrank | 9' / 2.74m
+Brand | 5'10 / 178cm
+Braum | 7'5 / 2.26m
+Briar | 5'3 / 1.62m
+Caitlyn | 5'7 / 170cm
+Camille | 6'10 / 2.08m
+Cassiopeia | 13' / 3.96m long
+Cho'Gath | 72' / 22m at zero stacks
+Corki | 2'10 / 86.3cm
+Darius | 6'5 / 195.6cm
+Diana | 5'10 / 178cm
+Dr. Mundo | 8'8 / 2.64m
+Draven | 6'1 / 185.4cm
+Ekko | 5'9 / 175.3cm
+Elise | 6'1 / 185.4cm (human form)
+Evelynn | 5'4 / 164cm
+Ezreal | 5'8 / 172.7cm
+Fiddlesticks | 6'0 / 183cm
+Fiora | 5'11 / 180.3cm
+Fizz | 3' / 91.4cm
+Galio | 160' / 48.8m
+Gangplank | 6'0 / 183cm
+Garen | 6'5 / 195.6cm
+Gnar | 2'5 / 73.7cm (mini Gnar)
+Gragas | 7'2 / 2.18m
+Graves | 5'9 / 175cm
+Gwen | Unknown
+Hecarim | 9'/2.74m tall
+Heimerdinger | 3'2 / 96.5cm
+Hwei | 5'10 / 1.55448m
+Illaoi | 6'5 / 195.6cm
+Irelia | 5'8 / 172.7cm
+Ivern | 10'0 / 3m
+Janna | She's a spirit, no concrete size or weight.
+Jarvan IV | 6'3 / 190.5cm
+Jax | 6'2 / 188cm
+Jayce | 6'0 / 183cm
+Jhin | 6'4 / 193cm
+Jinx | 5'3 / 160cm
+K'Sante | 6'7 / 2.046m
+Kai'Sa | 5'6 / 167.6cm
+Kalista | 5'10 / 178cm
+Karma | 5'8 / 172.7cm
+Karthus | 5'3 / 160cm
+Kassadin | 5'9 / 175cm
+Katarina | 5'5 / 165.1cm
+Kayle | 5'6 / 167.6cm
+Kayn | 6'0 / 182.9cm
+Kennen | 2'7 / 78.7cm
+Kha'Zix | 8' / 2.43m stretched
+Kindred | Infinite. She is ~4' / 122cm tall
+Kled | 3'0 / 91.4cm
+Kog'Maw | ~8' / 243.8cm long
+LeBlanc | 5'5 / 165.1cm
+Lee Sin | 5'6 / 167.6cm
+Leona | 6'1 / 185.4cm
+Lillia | Unknown
+Lissandra | 6'4 / 193cm
+Lucian | 6'0 / 183cm
+Lulu | 2'6 / 76.2cm
+Lux | 5'10 / 177.8cm
+Malphite | 340' / 103.6m
+Malzahar | 5'6 / 167.6cm
+Maokai | 22' / 6.7m tall
+Master Yi | 5'11 / 180.3cm
+Milio | Unknown
+Miss Fortune | 5'6 / 167.6cm
+Mordekaiser | 12' / 3.66m
+Morgana | 5'5 / 165.1cm
+Naafiri | 7'0 / 2.14 meters
+Nami | 6'2 / 188cm long (stands at 5'6 / 167.6cm)
+Nasus | 9' / 2.74m
+Nautilus | 39'3 / 12m
+Neeko | 4'9 / 144.8cm
+Nidalee | 5'6 / 167.6cm (human form)
+Nilah | Unknown
+Nocturne | Living nightmare, N/A.
+Nunu | 4'4 / 132cm
+Willump | 9' / 2.74m
+Olaf | 5'11 / 180.3cm
+Orianna | 5'8 / 172.7cm
+Ornn | 15' / 4.6m
+Pantheon | 5'9 / 175cm
+Poppy | 3'2 / 96.5cm
+Pyke | 5'10 / 178cm
+Qiyana | 5'0 / 152.4cm
+Quinn | 5'8 / 172.7cm
+Rakan | 5'9 / 175cm
+Rammus | 3'0 / 91.4cm
+Rek'Sai | 30 feet / 9.1m
+Rell | 5'7 / 170cm
+Renata Glasc | 6'0 / 1.83m
+Renekton | 9' / 2.74m
+Rengar | 6'8 / 2.03m
+Rhaast | 9' / 2.74m
+Riven | 5'11 / 180.3cm
+Rumble | 2'7 / 78.7cm
+Ryze | 5'8 / 172.7cm
+Samira | 5'10 / 1.524m
+Sejuani | 6'0 / 183cm
+Senna | 5'7 / 170cm
+Seraphine | 5'3 / 1.524m
+Sett | Unknown.
+Shaco | 5'5" / 1.65m
+Shen | 5'8 / 172.7cm
+Shyvana | 5'6 / 167.6cm (human form including armor)
+Singed | 6'3 / 190.5cm
+Sion | 9' / 2.745m
+Sivir | 5'8 / 172.7cm
+Skarner | 16' / 4.88m from claw to tail
+Smolder | Unknown
+Sona | 5'6 / 167.6cm
+Soraka | 6'2 / 188cm
+Swain | 5'11 / 180.3cm
+Sylas | 6'3 / 190.5cm
+Syndra | 5'6 / 167.6cm
+Tahm Kench | Seems to change the size to accommodate his victims.
+Taliyah | 5'9 / 175cm
+Talon | 5'8 / 172.7cm
+Taric | 6'2 / 188cm
+Teemo | 2'8 / 81.3cm
+Thresh | 8' / 2.44m
+Tristana | 2'8 / 81.3 cm
+Trundle | 15' / 4.57m
+Tryndamere | 6'1 / 185.4cm
+Twisted Fate | 6'1 / 185.4cm
+Twitch | 3'7 / 109.2 cm
+Udyr | 5'10 / 178cm
+Urgot | 10' / 3.05m
+Varus | 5'7 / 170cm
+Vayne | 5'9 / 175cm
+Veigar | 2'5 / 73.7cm
+Vel'Koz | 30' / 9.14m tall (at least)
+Vi | 5'9 / 175cm (no gloves)
+Viego | 6'3 / 1.82m
+Viktor | 6'2 / 188cm
+Vladimir | 6'3 / 190.5cm
+Volibear | 30' / 9.14m tall
+Warwick | 7'8 / 233.7cm
+Wukong | 6'2 / 188cm
+Xayah | 5'3 / 165cm
+Xerath | 15' (no weight given; described as made of energy)
+Xin Zhao | 5'8 / 172.7cm
+Yasuo | 5'11 / 180.3cm
+Yone | 6'3 / 190.5cm
+Yorick | 6'1 / 185.4cm upright
+Yuumi | 8" / 20.3cm tall
+Zac | 5'2 / 157.5cm
+Zed | 5'10 / 178cm
+Zeri | Unknown.
+Ziggs | 2'6 / 76.2cm
+Zilean | 6'1 / 185.4cm
+Zoe | 4'9 / 144.8cm
+Zyra | 5'11 / 180.3cm

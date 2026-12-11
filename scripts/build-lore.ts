@@ -1,14 +1,19 @@
 /**
  * Builds src/data/lore.json (champion height and age) from fan-compiled
  * lists kept verbatim in scripts/lore-sources/. Riot publishes no official
- * numbers for most champions, so the two sources are combined:
+ * numbers for most champions, so several fan sources are combined:
  *
- * - Height: from esports.net; where esportstales differs by more than 10%
- *   (gods and ascended can grow, so fans disagree) the two are averaged.
- *   Champions listed only by form (Gnar, Zac, Kayn…) or wingspan are skipped.
+ * - Height: the average of every source that gives one (gods and ascended
+ *   can grow, so fans disagree). A source listing several forms counts with
+ *   the one closest to the others. Lengths, wingspans and form-only entries
+ *   (Gnar, Zac, Kayn…) are skipped.
  * - Age: the midpoint of each source's reading ("almost 10,000" → 10000),
- *   averaged over both sources. Vague ages ("hundreds of years", "unclear")
- *   are skipped, and so are champions whose two ages are over 3× apart.
+ *   averaged over the sources. Vague ages ("hundreds of years", "unclear")
+ *   are skipped, and so are champions whose readings are over 3× apart.
+ *   LeagueFeed sorts champions into coarse brackets, so it only counts
+ *   next to another source.
+ * - EXCLUDED: champions whose numbers depend on who you count (an Aspect's
+ *   host is mortal, the Aspect inside is ancient).
  *
  * Run: npm run build-lore
  */
@@ -22,6 +27,15 @@ const SOURCES = {
   esportsnetHeight: 'https://www.esports.net/news/lol/league-of-legends-champions-height',
   esportsnetAge: 'https://www.esports.net/news/lol/league-of-legends-champions-ages/',
   esportstales: 'https://www.esportstales.com/league-of-legends/champions-heights-and-weights',
+  gameriv: 'https://gameriv.com/league-of-legends-champion-height-and-weight-list/',
+  leaguefeed: 'https://leaguefeed.net/champion-weight-height-age-chart/',
+};
+
+/** Numbers we leave out on purpose, with the reason. */
+const EXCLUDED: Record<string, { age?: string; height?: string }> = {
+  Leona: { age: 'Aspect of the Sun host: mortal host or millennia-old Aspect' },
+  Diana: { age: 'Aspect of the Moon host: mortal host or millennia-old Aspect' },
+  Pantheon: { age: 'Atreus carries the Aspect of War; sources mix the two' },
 };
 
 const simplify = (s: string): string => s.normalize('NFD').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
@@ -40,7 +54,7 @@ const baseName = (n: string): string => simplify(n.replace(/\(.*\)/, ''));
 /** A loose age reading: [low, high] years, or null when too vague to use. */
 export function ageRange(s: string): [number, number] | null {
   const t = s.toLowerCase().replace(/,/g, '').replace(/'/g, '');
-  if (/unclear|immune|less than|up to|hundreds|couple|several|few|millennia|centuries|decades|at death/.test(t)) return null;
+  if (/unclear|immune|less than|up to|hundreds|couple|several|few|millennia|centuries|decades|at death|appears|potentially thousands|immortal|challenging|likely/.test(t)) return null;
   // "almost 10000", "over 1000", "at least 181", "1000+" → that number
   let m = t.match(/(\d+)\s*(?:-|to)\s*(\d+)/);
   if (m) return [Number(m[1]), Number(m[2])];
@@ -56,82 +70,113 @@ export function ageRange(s: string): [number, number] | null {
   return m ? [Number(m[1]), Number(m[1])] : null;
 }
 
+/** GameRiv-style height: feet'inches (its metric column has typos), else cm. */
+export function feetHeight(s: string): number | null {
+  if (/unknown|infinite|wingspan|long|across|space|spirit|nightmare|size/i.test(s)) return null;
+  const ft = s.match(/^~?(\d+)\s*(?:'|feet)\s*(\d+)?/);
+  if (ft) return Math.round((Number(ft[1]) * 12 + Number(ft[2] ?? 0)) * 2.54) / 100;
+  const cm = s.match(/([\d.]+)\s*cm/);
+  return cm ? Number(cm[1]) / 100 : null;
+}
+
 const mid = (r: [number, number]): number => (r[0] + r[1]) / 2;
-/** Round to 3 significant digits (heights) or whole years (ages). */
+const mean = (xs: number[]): number => xs.reduce((s, x) => s + x, 0) / xs.length;
+/** Round to 3 significant digits. */
 const round3 = (v: number): number => Number(v.toPrecision(3));
+
+type Readings = Map<string, number[][]>; // champion key → one list of candidates per source
+
+function add(map: Readings, key: string, source: number, v: number): void {
+  const list = map.get(key) ?? [];
+  (list[source] ??= []).push(v);
+  map.set(key, list);
+}
 
 async function main(): Promise<void> {
   const champions = JSON.parse(await readFile(new URL('../src/data/champions.json', import.meta.url), 'utf8')) as Champion[];
-  const byName = new Map(champions.map((c) => [simplify(c.name), c]));
-  byName.set('nunu', byName.get(simplify('Nunu & Willump'))!);
+  const byKey = new Map(champions.map((c) => [simplify(c.name), c]));
+  byKey.set('nunu', byKey.get(simplify('Nunu & Willump'))!);
 
-  const tales = await rows('heights-ages-esportstales.txt');
-  const taleHeights = new Map<string, number[]>();
-  const taleAges = new Map<string, string>();
-  for (const [name, h, age] of tales) {
-    const key = baseName(name);
-    const m = h.match(/\/\s*([\d.]+)m/);
-    if (m) taleHeights.set(key, [...(taleHeights.get(key) ?? []), Number(m[1])]);
-    if (age && !taleAges.has(key)) taleAges.set(key, age);
+  const heights: Readings = new Map();
+  const ages = new Map<string, { values: number[]; texts: string[]; strong: number }>();
+  const skipped: string[] = [];
+
+  // --- heights: 0 esports.net, 1 esportstales, 2 gameriv
+  for (const [name, h] of await rows('heights-esportsnet.txt')) {
+    const m = h.match(/^([\d.]+) meters/);
+    if (m && !/form|\(wingspan\)/i.test(h)) add(heights, simplify(name), 0, Number(m[1]));
+    else skipped.push(`height ${name} (esports.net): ${h}`);
   }
+  for (const [name, h] of await rows('heights-ages-esportstales.txt')) {
+    const m = h.match(/\/\s*([\d.]+)m/);
+    if (m && !/length|claw to tail|long\)/i.test(name + h)) add(heights, baseName(name), 1, Number(m[1]));
+  }
+  for (const [name, h] of await rows('heights-gameriv.txt')) {
+    const v = feetHeight(h);
+    if (v !== null && !/form/i.test(h)) add(heights, simplify(name), 2, v);
+  }
+
+  // --- ages: esports.net and esportstales count alone; leaguefeed only supports
+  const readAges = async (file: string, col: number, strong: boolean) => {
+    const seen = new Set<string>();
+    for (const row of await rows(file)) {
+      const key = baseName(row[0]);
+      if (seen.has(key)) continue; // a champion listed twice (forms): first row
+      seen.add(key);
+      const r = row[col] ? ageRange(row[col]) : null;
+      if (!r) continue;
+      const a = ages.get(key) ?? { values: [], texts: [], strong: 0 };
+      a.values.push(mid(r));
+      a.texts.push(row[col]);
+      if (strong) a.strong++;
+      ages.set(key, a);
+    }
+  };
+  await readAges('ages-esportsnet.txt', 1, true);
+  await readAges('heights-ages-esportstales.txt', 2, true);
+  await readAges('ages-leaguefeed.txt', 1, false);
 
   const out: Record<string, { height?: number; age?: number }> = {};
-  const skipped: string[] = [];
-  const averaged: string[] = [];
 
-  // Heights: when the lists disagree (gods and ascended can grow), use the average.
-  for (const [name, h] of await rows('heights-esportsnet.txt')) {
-    const champ = byName.get(simplify(name));
-    const m = h.match(/^([\d.]+) meters/);
-    if (!champ || !m || /form|\(wingspan\)/i.test(h)) {
-      skipped.push(`height ${name}: ${h}`);
-      continue;
-    }
-    const v = Number(m[1]);
-    const others = taleHeights.get(simplify(name));
-    // a champion with several forms in the other list: compare with the closest one
-    const other = others?.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a));
-    let height = v;
-    if (other !== undefined && Math.abs(other - v) / v > 0.1) {
-      height = round3((v + other) / 2);
-      averaged.push(`height ${name}: ${v} / ${other} → ${height} m`);
-    }
-    (out[champ.id] ??= {}).height = height;
+  for (const [key, perSource] of heights) {
+    const champ = byKey.get(key);
+    if (!champ) continue;
+    if (EXCLUDED[champ.id]?.height) continue;
+    const singles = perSource.filter((l) => l?.length === 1).map((l) => l[0]);
+    const anchor = singles.length ? mean(singles) : perSource.find((l) => l)![0];
+    // a source with several forms counts with the one closest to the others
+    const picks = perSource.filter(Boolean).map((l) => l.reduce((a, b) => (Math.abs(b - anchor) < Math.abs(a - anchor) ? b : a)));
+    (out[champ.id] ??= {}).height = round3(mean(picks));
   }
 
-  // Ages: average the two readings; skip when they are more than 3× apart
-  // (that is a disagreement about who the champion is, not about a number).
-  for (const [name, a] of await rows('ages-esportsnet.txt')) {
-    const champ = byName.get(simplify(name));
-    const r = ageRange(a);
-    const otherText = taleAges.get(simplify(name));
-    const other = otherText ? ageRange(otherText) : null;
-    if (!champ || (!r && !other)) {
-      skipped.push(`age ${name}: ${a}${otherText ? ` / ${otherText}` : ''}`);
+  for (const [key, a] of ages) {
+    const champ = byKey.get(key);
+    if (!champ) continue;
+    if (EXCLUDED[champ.id]?.age) {
+      skipped.push(`age ${champ.name}: ${EXCLUDED[champ.id].age}`);
       continue;
     }
-    const values = [r, other].filter((x): x is [number, number] => x !== null).map(mid);
-    const lo = Math.min(...values);
-    const hi = Math.max(...values);
-    if (hi > lo * 3) {
-      skipped.push(`age ${name}: ${a} vs ${otherText}`);
+    if (a.strong === 0) {
+      skipped.push(`age ${champ.name}: only a LeagueFeed bracket (${a.texts.join(' / ')})`);
       continue;
     }
-    const age = Math.round(values.reduce((s, x) => s + x, 0) / values.length);
-    if (values.length > 1 && hi !== lo) averaged.push(`age ${name}: ${a} / ${otherText} → ${age}`);
-    (out[champ.id] ??= {}).age = age;
+    if (Math.max(...a.values) > Math.min(...a.values) * 3) {
+      skipped.push(`age ${champ.name}: sources too far apart (${a.texts.join(' / ')})`);
+      continue;
+    }
+    (out[champ.id] ??= {}).age = Math.round(mean(a.values));
   }
 
   const sorted = Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
   const lore = {
-    note: 'Fan-compiled lore numbers (Riot publishes no official list); values of two sources averaged. See scripts/build-lore.ts.',
+    note: 'Fan-compiled lore numbers (Riot publishes no official list), averaged over several fan sources. See scripts/build-lore.ts.',
     sources: SOURCES,
+    excluded: EXCLUDED,
     champions: sorted,
   };
   await writeFile(OUT, JSON.stringify(lore, null, 1) + '\n');
   const n = (k: 'height' | 'age') => Object.values(out).filter((v) => v[k] !== undefined).length;
   console.log(`lore.json: ${n('height')} heights, ${n('age')} ages`);
-  for (const s of averaged) console.log(`averaged ${s}`);
   for (const s of skipped) console.log(`skipped ${s}`);
 }
 

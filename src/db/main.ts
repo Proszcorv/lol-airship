@@ -4,13 +4,17 @@
  * Dragon CDN, which is fine here because this page is not part of the game.
  */
 import './db.css';
-import { champions, items, meta, type Champion, type Item } from '../data';
+import { champions, items, lore, meta, type Champion, type Item } from '../data';
 import { normalize } from '../game/search';
 import { el } from '../ui/dom';
 
 const CDN = `https://ddragon.leagueoflegends.com/cdn/${meta.patch}/img`;
 const num = new Intl.NumberFormat('hu-HU');
 const dec = new Intl.NumberFormat('hu-HU', { maximumFractionDigits: 3 });
+/** Fan-compiled lore numbers (scripts/build-lore.ts); undefined when unknown. */
+const loreOf = (c: Champion) => lore.champions[c.id] ?? {};
+const meters = (m: number) => (m < 3 ? `${num.format(Math.round(m * 100))}\u00a0cm` : `${dec.format(m)}\u00a0m`);
+const years = (y: number) => `${num.format(y)}\u00a0év`;
 const itemById = new Map(items.map((i) => [i.id, i]));
 /** Reverse recipe: which items an item builds into. */
 const buildsInto = new Map<string, Item[]>();
@@ -68,6 +72,8 @@ const CHAMP_COLS: Column<Champion>[] = [
   { key: 'tags', label: 'Szerep', value: (c) => c.tags.join(', ') },
   { key: 'release', label: 'Megjelenés', value: (c) => c.releaseDate },
   { key: 'skins', label: 'Skinek', value: (c) => c.skins, num: true },
+  { key: 'height', label: 'Magasság', value: (c) => loreOf(c).height ?? -1, render: (c) => { const h = loreOf(c).height; return h === undefined ? '–' : meters(h); }, num: true },
+  { key: 'age', label: 'Kor', value: (c) => loreOf(c).age ?? -1, render: (c) => { const a = loreOf(c).age; return a === undefined ? '–' : years(a); }, num: true },
   { key: 'be', label: 'BE', value: (c) => c.blueEssence ?? 0, render: (c) => (c.blueEssence ? num.format(c.blueEssence) : '–'), num: true },
   { key: 'hp', label: 'HP', value: (c) => c.stats.hp, num: true },
   { key: 'armor', label: 'Armor', value: (c) => c.stats.armor, num: true },
@@ -116,7 +122,7 @@ const detail = $<HTMLElement>('detail');
 $('meta').textContent = `Patch ${meta.patch} · letöltve: ${meta.fetchedAt} · ${champions.length} champion, ${items.length} item`;
 $('sources').innerHTML = `Források: <a href="https://developer.riotgames.com/docs/lol#data-dragon" target="_blank" rel="noreferrer">Riot Data Dragon</a> (statok, árak, skinek),
   <a href="https://wiki.leagueoflegends.com/" target="_blank" rel="noreferrer">League of Legends Wiki</a> (megjelenés, BE/RP; CC BY-SA 3.0),
-  <a href="https://universe.leagueoflegends.com/" target="_blank" rel="noreferrer">Riot Universe</a> (régió). Nem hivatalos, a Riot Games nem támogatja.`;
+  <a href="https://universe.leagueoflegends.com/" target="_blank" rel="noreferrer">Riot Universe</a> (régió), rajongói összesítések (magasság, kor: <code>scripts/lore-sources/</code>). Nem hivatalos, a Riot Games nem támogatja.`;
 
 const uniq = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b, 'hu'));
 
@@ -272,6 +278,8 @@ function showDetail(r: Champion | Item): void {
       ['Erőforrás', c.resource || '–'],
       ['Megjelenés', c.releaseDate],
       ['Skinek', `${c.skins} (chromák nélkül)`],
+      ['Magasság', loreOf(c).height !== undefined ? `${meters(loreOf(c).height!)} (rajongói becslés)` : '–'],
+      ['Kor', loreOf(c).age !== undefined ? `${years(loreOf(c).age!)} (rajongói becslés)` : (lore.excluded?.[c.id]?.age ? `– (kihagyva: ${lore.excluded[c.id].age})` : '–')],
       ['Ár', c.blueEssence ? `${num.format(c.blueEssence)} BE · ${num.format(c.rp ?? 0)} RP` : '–'],
     ]), el('h3', '', 'Alap statok (1. szint)'), dl([
       ['HP', `${num.format(s.hp)} (+${dec.format(s.hpPerLevel)}/szint)`],
