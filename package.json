@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "fetch-data": "node scripts/fetch-data.ts",
+    "build-lore": "node scripts/build-lore.ts",
     "db": "vite --open /db.html"
   },
   "devDependencies": {

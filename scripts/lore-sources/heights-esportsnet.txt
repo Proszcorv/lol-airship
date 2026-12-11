@@ -1,0 +1,159 @@
+# Champion heights, fan compiled.
+# Source: https://www.esports.net/news/lol/league-of-legends-champions-height (article dated 2024-11-30)
+# Format: Champion | height (meters / inches) as written on the page
+Yuumi | 0.20 meters / 8 inches
+Gnar | Mini Gnar 0.73 meters / Mega Gnar 8.53 meters
+Ziggs | 0.76 meters / 30 inches
+Lulu | 0.76 meters / 30 inches
+Kennen | 0.78 meters / 31 inches
+Veigar | 0.78 meters / 31 inches
+Rumble | 0.79 meters / 31 inches
+Vex | 0.81 meters / 32 inches
+Teemo | 0.81 meters / 32 inches
+Tristana | 0.81 meters / 32 inches
+Amumu | 0.85 meters / 33.5 inches
+Corki | 0.86 meters / 34 inches
+Rammus | 0.91 meters / 36 inches
+Fizz | 0.91 meters / 36 inches
+Kled | 0.91 meters / 36 inches
+Heimerdinger | 0.96 meters / 38 inches
+Poppy | 0.96 meters / 38 inches
+Twitch | 1.09 meters / 43 inches
+Kindred | 1.22 meters / 48 inches
+Annie | 1.27 meters / 50 inches
+Nunu & Willump | Nunu 1.32 meters / Willump 2.74 meters
+Zoe | 1.44 meters / 57 inches
+Neeko | 1.44 meters / 57 inches
+Qiyana | 1.52 meters / 60 inches
+Zac | Min 1.57 meters / Max 2.29 meters
+Akali | 1.60 meters / 63 inches
+Jinx | 1.60 meters / 63 inches
+Karthus | 1.60 meters / 63 inches
+Briar | 1.60 meters / 63 inches
+Seraphine | 1.60 meters / 63 inches
+Evelynn | 1.64 meters / 64.5 inches
+Xayah | 1.65 meters / 65 inches
+Morgana | 1.65 meters / 65 inches
+Shaco | 1.65 meters / 65 inches
+LeBlanc | 1.65 meters / 65 inches
+Katarina | 1.65 meters / 65 inches
+Lee Sin | 1.67 meters / 65.7 inches
+Miss Fortune | 1.67 meters / 65.7 inches
+Sona | 1.67 meters / 65.7 inches
+Shyvana | Human form 1.67 meters / Dragon form 5.5 meters
+Kayle | 1.67 meters / 65.7 inches
+Malzahar | 1.67 meters / 65.7 inches
+Ahri | 1.67 meters / 65.7 inches
+Syndra | 1.67 meters / 65.7 inches
+Nidalee | 1.67 meters / 65.7 inches
+Kai'Sa | 1.67 meters / 65.7 inches
+Caitlyn | 1.70 meters / 67 inches
+Varus | 1.70 meters / 67 inches
+Senna | 1.70 meters / 67 inches
+Rell | 1.70 meters / 67 inches
+Ezreal | 1.72 meters / 67.7 inches
+Xin Zhao | 1.72 meters / 67.7 inches
+Sivir | 1.72 meters / 67.7 inches
+Talon | 1.72 meters / 67.7 inches
+Karma | 1.72 meters / 67.7 inches
+Irelia | 1.72 meters / 67.7 inches
+Orianna | 1.72 meters / 67.7 inches
+Ryze | 1.72 meters / 67.7 inches
+Shen | 1.72 meters / 67.7 inches
+Quinn | 1.73 meters / 68 inches
+Ekko | 1.75 meters / 69 inches
+Ashe | 1.75 meters / 69 inches
+Rakan | 1.75 meters / 69 inches
+Graves | 1.75 meters / 69 inches
+Kassadin | 1.75 meters / 69 inches
+Taliyah | 1.75 meters / 69 inches
+Vi | 1.75 meters / 69 inches
+Vayne | 1.75 meters / 69 inches
+Pantheon | 1.75 meters / 69 inches
+Samira | 1.77 meters / 69.7 inches
+Lux | 1.77 meters / 69.7 inches
+Hwei | 1.78 meters / 70 inches
+Kalista | 1.78 meters / 70 inches
+Brand | 1.78 meters / 70 inches
+Diana | 1.78 meters / 70 inches
+Pyke | 1.78 meters / 70 inches
+Udyr | 1.78 meters / 70 inches
+Zed | 1.78 meters / 70 inches
+Yasuo | 1.80 meters / 71 inches
+Swain | 1.80 meters / 71 inches
+Zyra | 1.80 meters / 71 inches
+Master Yi | 1.80 meters / 71 inches
+Olaf | 1.80 meters / 71 inches
+Riven | 1.80 meters / 71 inches
+Fiora | 1.80 meters / 71 inches
+Kayn | 1.82 meters (Rhaast form) - 2.74 meters
+Aphelios | 1.83 meters / 72 inches
+Gangplank | 1.83 meters / 72 inches
+Lucian | 1.83 meters / 72 inches
+Fiddlesticks | 1.83 meters / 72 inches
+Sejuani | 1.83 meters / 72 inches
+Renata Glasc | 1.83 meters / 72 inches
+Jayce | 1.83 meters / 72 inches
+Elise | 1.85 meters / 72.8 inches
+Yorick | 1.85 meters / 72.8 inches
+Twisted Fate | 1.85 meters / 72.8 inches
+Tryndamere | 1.85 meters / 72.8 inches
+Leona | 1.85 meters / 72.8 inches
+Zilean | 1.85 meters / 72.8 inches
+Draven | 1.85 meters / 72.8 inches
+Jax | 1.88 meters / 74 inches
+Wukong | 1.88 meters / 74 inches
+Viktor | 1.88 meters / 74 inches
+Soraka | 1.88 meters / 74 inches
+Taric | 1.88 meters / 74 inches
+Nami | 1.88 meters / 74 inches
+Viego | 1.90 meters / 74.8 inches
+Jarvan IV | 1.90 meters / 74.8 inches
+Vladimir | 1.90 meters / 74.8 inches
+Sylas | 1.90 meters / 74.8 inches
+Singed | 1.90 meters / 74.8 inches
+Yone | 1.91 meters / 75.2 inches
+Lissandra | 1.93 meters / 76 inches
+Jhin | 1.93 meters / 76 inches
+Kha'Zix | 1.93 meters / 76 inches
+Illaoi | 1.95 meters / 76.8 inches
+Garen | 1.95 meters / 76.8 inches
+Darius | 1.95 meters / 76.8 inches
+Sett | 1.96 meters / 77 inches
+K'Sante | 2.01 meters / 79 inches
+Rengar | 2.03 meters / 80 inches
+Camille | 2.08 meters / 82 inches
+Naafiri | 2.13 meters / 84 inches
+Gragas | 2.18 meters / 86 inches
+Braum | 2.26 meters / 89 inches
+Warwick | 2.33 meters / 91.7 inches
+Kog'Maw | 2.43 meters / 95.6 inches
+Thresh | 2.44 meters / 96 inches
+Azir | 2.56 meters / 100.7 inches
+Dr. Mundo | 2.64 meters / 104 inches
+Nasus | 2.74 meters / 107.8 inches
+Renekton | 2.74 meters / 107.8 inches
+Hecarim | 2.74 meters / 107.8 inches
+Blitzcrank | 2.74 meters / 107.8 inches
+Sion | 2.75 meters / 108.2 inches
+Ivern | 3 meters / 118 inches
+Urgot | 3.05 meters / 120 inches
+Bel'Veth | 3.05 meters (6.71 meters wingspan)
+Alistar | 3.2 meters / 126 inches
+Mordekaiser | 3.66 meters / 144 inches
+Cassiopeia | 3.96 meters / 156 inches
+Xerath | 4.57 meters / 180 inches
+Trundle | 4.57 meters / 180 inches
+Skarner | 4.88 meters / 192 inches
+Maokai | 6.7 meters / 263.7 inches
+Aatrox | 6.78 meters / 267 inches
+Rek'Sai | 9.1 meters / 358 inches
+Vel'Koz | 9.14 meters / 359.8 inches
+Volibear | 9.14 meters / 359.8 inches
+Nautilus | 12 meters / 472.4 inches
+Cho'Gath | 22 meters at zero stacks (each stack adds around 3.6 meters)
+Galio | 48.8 meters / 1921 inches
+Ornn | 81 meters / 3189 inches
+Malphite | 103.6 meters / 4079 inches
+Anivia | 137.2 meters (wingspan)
+Bard | Infinite

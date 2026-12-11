@@ -43,6 +43,13 @@ export interface Item {
 }
 
 /** A champion skin (not the default look, not a chroma), from the League of Legends Wiki. */
+/** Fan-compiled lore numbers (scripts/build-lore.ts), by champion id. */
+export interface Lore {
+  note: string;
+  sources: Record<string, string>;
+  champions: Record<string, { height?: number; age?: number }>;
+}
+
 export interface Skin {
   /** `<champion id>-<skin number>` */
   id: string;

@@ -1,0 +1,513 @@
+{
+ "note": "Fan-compiled lore numbers (Riot publishes no official list); only values the sources agree on. See scripts/build-lore.ts.",
+ "sources": {
+  "esportsnetHeight": "https://www.esports.net/news/lol/league-of-legends-champions-height",
+  "esportsnetAge": "https://www.esports.net/news/lol/league-of-legends-champions-ages/",
+  "esportstales": "https://www.esportstales.com/league-of-legends/champions-heights-and-weights"
+ },
+ "champions": {
+  "Ahri": {
+   "height": 1.67
+  },
+  "Akali": {
+   "height": 1.6,
+   "age": 20
+  },
+  "Akshan": {
+   "age": 28
+  },
+  "Alistar": {
+   "height": 3.2
+  },
+  "Annie": {
+   "height": 1.27,
+   "age": 9
+  },
+  "Aphelios": {
+   "height": 1.83,
+   "age": 28
+  },
+  "Ashe": {
+   "height": 1.75,
+   "age": 24
+  },
+  "Azir": {
+   "height": 2.56,
+   "age": 3031
+  },
+  "Blitzcrank": {
+   "height": 2.74,
+   "age": 9
+  },
+  "Brand": {
+   "height": 1.78
+  },
+  "Braum": {
+   "height": 2.26
+  },
+  "Briar": {
+   "height": 1.6,
+   "age": 28
+  },
+  "Caitlyn": {
+   "height": 1.7,
+   "age": 25
+  },
+  "Camille": {
+   "height": 2.08,
+   "age": 81
+  },
+  "Cassiopeia": {
+   "height": 3.96,
+   "age": 28
+  },
+  "Corki": {
+   "height": 0.86
+  },
+  "Darius": {
+   "height": 1.95,
+   "age": 39
+  },
+  "Diana": {
+   "height": 1.78
+  },
+  "Draven": {
+   "height": 1.85,
+   "age": 32
+  },
+  "DrMundo": {
+   "height": 2.64
+  },
+  "Ekko": {
+   "height": 1.75,
+   "age": 18
+  },
+  "Elise": {
+   "height": 1.85
+  },
+  "Evelynn": {
+   "height": 1.64
+  },
+  "Ezreal": {
+   "height": 1.72,
+   "age": 22
+  },
+  "Fiddlesticks": {
+   "height": 1.83
+  },
+  "Fiora": {
+   "height": 1.8,
+   "age": 29
+  },
+  "Fizz": {
+   "height": 0.91
+  },
+  "Galio": {
+   "height": 48.8
+  },
+  "Gangplank": {
+   "height": 1.83
+  },
+  "Garen": {
+   "height": 1.95,
+   "age": 26
+  },
+  "Gragas": {
+   "height": 2.18
+  },
+  "Graves": {
+   "height": 1.75,
+   "age": 39
+  },
+  "Hecarim": {
+   "height": 2.74
+  },
+  "Heimerdinger": {
+   "height": 0.96,
+   "age": 317
+  },
+  "Hwei": {
+   "height": 1.78,
+   "age": 32
+  },
+  "Illaoi": {
+   "height": 1.95
+  },
+  "Irelia": {
+   "height": 1.72,
+   "age": 25
+  },
+  "Ivern": {
+   "height": 3
+  },
+  "JarvanIV": {
+   "height": 1.9,
+   "age": 27
+  },
+  "Jax": {
+   "height": 1.88
+  },
+  "Jayce": {
+   "height": 1.83,
+   "age": 33
+  },
+  "Jhin": {
+   "height": 1.93,
+   "age": 39
+  },
+  "Jinx": {
+   "height": 1.6,
+   "age": 22
+  },
+  "Kaisa": {
+   "height": 1.67,
+   "age": 21
+  },
+  "Kalista": {
+   "height": 1.78,
+   "age": 1048
+  },
+  "Karma": {
+   "height": 1.72,
+   "age": 29
+  },
+  "Karthus": {
+   "height": 1.6
+  },
+  "Kassadin": {
+   "height": 1.75
+  },
+  "Katarina": {
+   "height": 1.65,
+   "age": 29
+  },
+  "Kayle": {
+   "height": 1.67
+  },
+  "Kayn": {
+   "age": 21
+  },
+  "Kennen": {
+   "height": 0.78
+  },
+  "Khazix": {
+   "height": 1.93
+  },
+  "Kindred": {
+   "height": 1.22
+  },
+  "Kled": {
+   "height": 0.91,
+   "age": 1000
+  },
+  "KSante": {
+   "height": 2.01
+  },
+  "Leblanc": {
+   "height": 1.65
+  },
+  "LeeSin": {
+   "height": 1.67,
+   "age": 39
+  },
+  "Leona": {
+   "height": 1.85
+  },
+  "Lissandra": {
+   "height": 1.93
+  },
+  "Lucian": {
+   "height": 1.83,
+   "age": 34
+  },
+  "Lulu": {
+   "height": 0.76
+  },
+  "Lux": {
+   "height": 1.77,
+   "age": 21
+  },
+  "Malphite": {
+   "height": 103.6
+  },
+  "Malzahar": {
+   "height": 1.67
+  },
+  "Maokai": {
+   "height": 6.7
+  },
+  "MasterYi": {
+   "height": 1.8
+  },
+  "Milio": {
+   "age": 12
+  },
+  "MissFortune": {
+   "height": 1.67,
+   "age": 29
+  },
+  "MonkeyKing": {
+   "height": 1.88
+  },
+  "Mordekaiser": {
+   "height": 3.66
+  },
+  "Morgana": {
+   "height": 1.65
+  },
+  "Naafiri": {
+   "height": 2.13
+  },
+  "Nautilus": {
+   "height": 12,
+   "age": 210
+  },
+  "Neeko": {
+   "height": 1.44
+  },
+  "Nidalee": {
+   "height": 1.67,
+   "age": 29
+  },
+  "Nunu": {
+   "age": 9
+  },
+  "Olaf": {
+   "height": 1.8,
+   "age": 39
+  },
+  "Orianna": {
+   "height": 1.72
+  },
+  "Ornn": {
+   "height": 81
+  },
+  "Pantheon": {
+   "height": 1.75
+  },
+  "Poppy": {
+   "height": 0.96
+  },
+  "Pyke": {
+   "height": 1.78
+  },
+  "Qiyana": {
+   "height": 1.52,
+   "age": 21
+  },
+  "Quinn": {
+   "height": 1.73,
+   "age": 29
+  },
+  "Rakan": {
+   "height": 1.75
+  },
+  "Rammus": {
+   "height": 0.91
+  },
+  "RekSai": {
+   "height": 9.1
+  },
+  "Rell": {
+   "height": 1.7,
+   "age": 17
+  },
+  "Renata": {
+   "height": 1.83,
+   "age": 49
+  },
+  "Rengar": {
+   "height": 2.03
+  },
+  "Riven": {
+   "height": 1.8,
+   "age": 29
+  },
+  "Rumble": {
+   "height": 0.79
+  },
+  "Ryze": {
+   "height": 1.72
+  },
+  "Samira": {
+   "height": 1.77,
+   "age": 33
+  },
+  "Sejuani": {
+   "height": 1.83,
+   "age": 24
+  },
+  "Senna": {
+   "height": 1.7,
+   "age": 34
+  },
+  "Seraphine": {
+   "height": 1.6,
+   "age": 18
+  },
+  "Sett": {
+   "height": 1.96,
+   "age": 32
+  },
+  "Shaco": {
+   "height": 1.65
+  },
+  "Shen": {
+   "height": 1.72,
+   "age": 34
+  },
+  "Shyvana": {
+   "age": 29
+  },
+  "Singed": {
+   "height": 1.9
+  },
+  "Sion": {
+   "height": 2.75
+  },
+  "Sivir": {
+   "height": 1.72,
+   "age": 29
+  },
+  "Skarner": {
+   "height": 4.88
+  },
+  "Sona": {
+   "height": 1.67,
+   "age": 21
+  },
+  "Soraka": {
+   "height": 1.88
+  },
+  "Swain": {
+   "height": 1.8,
+   "age": 49
+  },
+  "Sylas": {
+   "height": 1.9,
+   "age": 30
+  },
+  "Syndra": {
+   "height": 1.67
+  },
+  "Taliyah": {
+   "height": 1.75,
+   "age": 24
+  },
+  "Talon": {
+   "height": 1.72,
+   "age": 23
+  },
+  "Taric": {
+   "height": 1.88,
+   "age": 29
+  },
+  "Teemo": {
+   "height": 0.81
+  },
+  "Thresh": {
+   "height": 2.44
+  },
+  "Tristana": {
+   "height": 0.81
+  },
+  "Trundle": {
+   "height": 4.57
+  },
+  "Tryndamere": {
+   "height": 1.85,
+   "age": 29
+  },
+  "TwistedFate": {
+   "height": 1.85,
+   "age": 39
+  },
+  "Udyr": {
+   "height": 1.78
+  },
+  "Urgot": {
+   "height": 3.05
+  },
+  "Varus": {
+   "height": 1.7,
+   "age": 3533
+  },
+  "Vayne": {
+   "height": 1.75,
+   "age": 29
+  },
+  "Veigar": {
+   "height": 0.78
+  },
+  "Velkoz": {
+   "height": 9.14
+  },
+  "Vex": {
+   "height": 0.81
+  },
+  "Vi": {
+   "height": 1.75,
+   "age": 26
+  },
+  "Viego": {
+   "height": 1.9,
+   "age": 1045
+  },
+  "Viktor": {
+   "height": 1.88
+  },
+  "Vladimir": {
+   "height": 1.9
+  },
+  "Warwick": {
+   "height": 2.33,
+   "age": 44
+  },
+  "Xayah": {
+   "height": 1.65
+  },
+  "Xerath": {
+   "height": 4.57,
+   "age": 3031
+  },
+  "XinZhao": {
+   "height": 1.72
+  },
+  "Yasuo": {
+   "height": 1.8,
+   "age": 33
+  },
+  "Yone": {
+   "height": 1.91,
+   "age": 35
+  },
+  "Yorick": {
+   "height": 1.85,
+   "age": 1061
+  },
+  "Yuumi": {
+   "height": 0.2
+  },
+  "Zed": {
+   "height": 1.78,
+   "age": 34
+  },
+  "Zeri": {
+   "age": 25
+  },
+  "Ziggs": {
+   "height": 0.76
+  },
+  "Zilean": {
+   "height": 1.85,
+   "age": 3583
+  },
+  "Zoe": {
+   "height": 1.44,
+   "age": 1473
+  },
+  "Zyra": {
+   "height": 1.8
+  }
+ }
+}

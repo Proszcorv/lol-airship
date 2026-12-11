@@ -27,6 +27,10 @@ describe('skin, skin line and region templates', () => {
     expect(v('skin-line', 'Star Guardian')).toBeGreaterThan(10);
     expect(v('skin-line', 'Legacy')).toBeUndefined();
     expect(v('region-size', 'Ionia')).toBeGreaterThan(15);
+    expect(v('lore-height', 'Jinx')).toBe(160);
+    expect(v('lore-height', 'Galio')).toBeUndefined();
+    expect(v('lore-age', 'Annie')).toBe(9);
+    expect(v('lore-age', 'Kalista')).toBeUndefined();
   });
 
   it('are never picked for name rounds', () => {

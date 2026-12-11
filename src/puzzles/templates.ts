@@ -1,4 +1,4 @@
-import { champions, items, skins, type Champion, type Item } from '../data';
+import { champions, items, lore, skins, type Champion, type Item } from '../data';
 
 const num = new Intl.NumberFormat('en-US');
 
@@ -50,6 +50,15 @@ function lazy(make: () => Valued[]): () => readonly Valued[] {
 /** Wiki 'sets' that are not real skin lines. */
 const NOT_A_LINE = new Set(['Legacy']);
 const SKIN_NOTE = 'Skin data from the League of Legends Wiki.';
+const LORE_NOTE = 'Fan estimate from community lore charts; Riot has no official list.';
+
+/** Champions with a fan-compiled lore number (see scripts/build-lore.ts). */
+function loreSubjects(key: 'height' | 'age', keep: (v: number) => boolean, map = (v: number) => v): Valued[] {
+  return champions.flatMap((c) => {
+    const v = lore.champions[c.id]?.[key];
+    return v !== undefined && keep(v) ? [{ id: `${key}:${c.id}`, name: c.name, value: map(v) }] : [];
+  });
+}
 const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 const gold = (v: number) => `${num.format(v)} gold`;
@@ -184,6 +193,32 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
     }),
     format: (v) => count(v, 'champion'),
     note: 'Home regions as listed on Universe of League of Legends.',
+  },
+  {
+    id: 'lore-height',
+    pool: 'fixed',
+    title: 'Height',
+    question: '',
+    ask: (n) => `How tall is ${n} (in cm)?`,
+    unit: 'cm',
+    scale: 6,
+    // giants (Galio, Malphite…) would break the cm scale
+    subjects: lazy(() => loreSubjects('height', (m) => m <= 3, (m) => Math.round(m * 100))),
+    format: (v) => `${num.format(v)} cm`,
+    note: LORE_NOTE,
+  },
+  {
+    id: 'lore-age',
+    pool: 'fixed',
+    title: 'Age',
+    question: '',
+    ask: (n) => `How old is ${n}?`,
+    unit: 'years',
+    scale: 3,
+    // ancient beings are too vague and too far off this scale
+    subjects: lazy(() => loreSubjects('age', (y) => y <= 150)),
+    format: (v) => count(v, 'year'),
+    note: LORE_NOTE,
   },
 ];
 
