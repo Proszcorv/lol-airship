@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest';
+import { champions, items, meta } from './index';
+
+describe('champion snapshot', () => {
+  it('has the whole roster with unique ids and names', () => {
+    expect(champions.length).toBeGreaterThan(160);
+    expect(new Set(champions.map((c) => c.id)).size).toBe(champions.length);
+    expect(new Set(champions.map((c) => c.name)).size).toBe(champions.length);
+  });
+
+  it('has every hand-joined field filled', () => {
+    for (const c of champions) {
+      expect(c.releaseDate, c.name).toMatch(/^20[0-2]\d-\d\d-\d\d$/);
+      expect(c.region, c.name).not.toBe('');
+      expect(c.stats.attackRange, c.name).toBeGreaterThan(0);
+      expect(c.stats.moveSpeed, c.name).toBeGreaterThan(250);
+      expect(c.skins, c.name).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  it('matches a few known values', () => {
+    const caitlyn = champions.find((c) => c.name === 'Caitlyn');
+    expect(caitlyn?.region).toBe('Piltover');
+    expect(caitlyn?.stats.attackRange).toBe(650);
+    expect(champions.find((c) => c.name === 'Jinx')?.region).toBe('Zaun');
+  });
+});
+
+describe('item snapshot', () => {
+  it('has unique names and positive prices', () => {
+    expect(items.length).toBeGreaterThan(100);
+    expect(new Set(items.map((i) => i.name)).size).toBe(items.length);
+    for (const i of items) expect(i.gold, i.name).toBeGreaterThan(0);
+  });
+
+  it('only has Summoner\'s Rift items', () => {
+    expect(items.find((i) => i.name === 'Infinity Edge')?.gold).toBe(3500);
+    for (const i of items) expect(i.id.length, i.name).toBeLessThanOrEqual(4);
+    expect(items.some((i) => i.name.startsWith("Guardian's "))).toBe(false);
+  });
+
+  it('records the patch and sources', () => {
+    expect(meta.patch).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(meta.sources.leagueWiki.license).toBe('CC BY-SA 3.0');
+  });
+});

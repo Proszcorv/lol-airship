@@ -1,0 +1,4457 @@
+[
+ {
+  "id": "Aatrox",
+  "name": "Aatrox",
+  "title": "the Darkin Blade",
+  "tags": [
+   "Fighter"
+  ],
+  "resource": "Blood Well",
+  "region": "Runeterra",
+  "releaseDate": "2013-06-13",
+  "skins": 12,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 650,
+   "hpPerLevel": 114,
+   "mana": 0,
+   "armor": 38,
+   "magicResist": 32,
+   "attackDamage": 60,
+   "attackSpeed": 0.651,
+   "attackRange": 175,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Ahri",
+  "name": "Ahri",
+  "title": "the Nine-Tailed Fox",
+  "tags": [
+   "Mage",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Ionia",
+  "releaseDate": "2011-12-14",
+  "skins": 22,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 590,
+   "hpPerLevel": 104,
+   "mana": 418,
+   "armor": 21,
+   "magicResist": 30,
+   "attackDamage": 53,
+   "attackSpeed": 0.668,
+   "attackRange": 550,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Akali",
+  "name": "Akali",
+  "title": "the Rogue Assassin",
+  "tags": [
+   "Assassin"
+  ],
+  "resource": "Energy",
+  "region": "Ionia",
+  "releaseDate": "2010-05-11",
+  "skins": 23,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 600,
+   "hpPerLevel": 119,
+   "mana": 200,
+   "armor": 23,
+   "magicResist": 37,
+   "attackDamage": 62,
+   "attackSpeed": 0.625,
+   "attackRange": 125,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Akshan",
+  "name": "Akshan",
+  "title": "the Rogue Sentinel",
+  "tags": [
+   "Marksman",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Shurima",
+  "releaseDate": "2021-07-22",
+  "skins": 4,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 610,
+   "hpPerLevel": 107,
+   "mana": 350,
+   "armor": 26,
+   "magicResist": 33,
+   "attackDamage": 52,
+   "attackSpeed": 0.638,
+   "attackRange": 500,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Alistar",
+  "name": "Alistar",
+  "title": "the Minotaur",
+  "tags": [
+   "Tank",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2009-02-21",
+  "skins": 16,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 685,
+   "hpPerLevel": 120,
+   "mana": 350,
+   "armor": 40,
+   "magicResist": 32,
+   "attackDamage": 62,
+   "attackSpeed": 0.625,
+   "attackRange": 125,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Ambessa",
+  "name": "Ambessa",
+  "title": "Matriarch of War",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "Energy",
+  "region": "Noxus",
+  "releaseDate": "2024-11-06",
+  "skins": 2,
+  "blueEssence": 3150,
+  "rp": 975,
+  "stats": {
+   "hp": 630,
+   "hpPerLevel": 110,
+   "mana": 200,
+   "armor": 35,
+   "magicResist": 32,
+   "attackDamage": 63,
+   "attackSpeed": 0.625,
+   "attackRange": 125,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Amumu",
+  "name": "Amumu",
+  "title": "the Sad Mummy",
+  "tags": [
+   "Tank",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Shurima",
+  "releaseDate": "2009-06-26",
+  "skins": 14,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 685,
+   "hpPerLevel": 94,
+   "mana": 285,
+   "armor": 33,
+   "magicResist": 32,
+   "attackDamage": 57,
+   "attackSpeed": 0.736,
+   "attackRange": 125,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Anivia",
+  "name": "Anivia",
+  "title": "the Cryophoenix",
+  "tags": [
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "The Freljord",
+  "releaseDate": "2009-07-10",
+  "skins": 13,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 550,
+   "hpPerLevel": 92,
+   "mana": 495,
+   "armor": 19,
+   "magicResist": 30,
+   "attackDamage": 51,
+   "attackSpeed": 0.658,
+   "attackRange": 600,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "Annie",
+  "name": "Annie",
+  "title": "the Dark Child",
+  "tags": [
+   "Mage",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2009-02-21",
+  "skins": 19,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 560,
+   "hpPerLevel": 96,
+   "mana": 418,
+   "armor": 23,
+   "magicResist": 30,
+   "attackDamage": 50,
+   "attackSpeed": 0.61,
+   "attackRange": 625,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Aphelios",
+  "name": "Aphelios",
+  "title": "the Weapon of the Faithful",
+  "tags": [
+   "Marksman"
+  ],
+  "resource": "Mana",
+  "region": "Targon",
+  "releaseDate": "2019-12-11",
+  "skins": 7,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 600,
+   "hpPerLevel": 102,
+   "mana": 348,
+   "armor": 26,
+   "magicResist": 33,
+   "attackDamage": 55,
+   "attackSpeed": 0.665,
+   "attackRange": 550,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "Ashe",
+  "name": "Ashe",
+  "title": "the Frost Archer",
+  "tags": [
+   "Marksman",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "The Freljord",
+  "releaseDate": "2009-02-21",
+  "skins": 20,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 610,
+   "hpPerLevel": 101,
+   "mana": 280,
+   "armor": 26,
+   "magicResist": 33,
+   "attackDamage": 59,
+   "attackSpeed": 0.658,
+   "attackRange": 600,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "AurelionSol",
+  "name": "Aurelion Sol",
+  "title": "The Star Forger",
+  "tags": [
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2016-03-24",
+  "skins": 6,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 600,
+   "hpPerLevel": 90,
+   "mana": 530,
+   "armor": 22,
+   "magicResist": 30,
+   "attackDamage": 58,
+   "attackSpeed": 0.625,
+   "attackRange": 550,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Aurora",
+  "name": "Aurora",
+  "title": "the Witch Between Worlds",
+  "tags": [
+   "Mage",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "The Freljord",
+  "releaseDate": "2024-07-17",
+  "skins": 3,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 607,
+   "hpPerLevel": 110,
+   "mana": 475,
+   "armor": 23,
+   "magicResist": 32,
+   "attackDamage": 53,
+   "attackSpeed": 0.668,
+   "attackRange": 550,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Azir",
+  "name": "Azir",
+  "title": "the Emperor of the Sands",
+  "tags": [
+   "Mage",
+   "Marksman"
+  ],
+  "resource": "Mana",
+  "region": "Shurima",
+  "releaseDate": "2014-09-16",
+  "skins": 7,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 575,
+   "hpPerLevel": 108,
+   "mana": 320,
+   "armor": 25,
+   "magicResist": 30,
+   "attackDamage": 56,
+   "attackSpeed": 0.625,
+   "attackRange": 550,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Bard",
+  "name": "Bard",
+  "title": "the Wandering Caretaker",
+  "tags": [
+   "Support",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2015-03-12",
+  "skins": 8,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 630,
+   "hpPerLevel": 103,
+   "mana": 350,
+   "armor": 32,
+   "magicResist": 30,
+   "attackDamage": 52,
+   "attackSpeed": 0.658,
+   "attackRange": 500,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Belveth",
+  "name": "Bel'Veth",
+  "title": "the Empress of the Void",
+  "tags": [
+   "Fighter"
+  ],
+  "resource": "",
+  "region": "The Void",
+  "releaseDate": "2022-06-09",
+  "skins": 4,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 580,
+   "hpPerLevel": 105,
+   "mana": 45,
+   "armor": 28,
+   "magicResist": 32,
+   "attackDamage": 55,
+   "attackSpeed": 0.67,
+   "attackRange": 150,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Blitzcrank",
+  "name": "Blitzcrank",
+  "title": "the Great Steam Golem",
+  "tags": [
+   "Tank",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Zaun",
+  "releaseDate": "2009-09-02",
+  "skins": 18,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 600,
+   "hpPerLevel": 109,
+   "mana": 267,
+   "armor": 37,
+   "magicResist": 32,
+   "attackDamage": 62,
+   "attackSpeed": 0.625,
+   "attackRange": 125,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "Brand",
+  "name": "Brand",
+  "title": "the Burning Vengeance",
+  "tags": [
+   "Mage",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2011-04-12",
+  "skins": 13,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 570,
+   "hpPerLevel": 105,
+   "mana": 469,
+   "armor": 24,
+   "magicResist": 30,
+   "attackDamage": 57,
+   "attackSpeed": 0.681,
+   "attackRange": 550,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Braum",
+  "name": "Braum",
+  "title": "the Heart of the Freljord",
+  "tags": [
+   "Tank",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "The Freljord",
+  "releaseDate": "2014-05-12",
+  "skins": 9,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 610,
+   "hpPerLevel": 112,
+   "mana": 311,
+   "armor": 35,
+   "magicResist": 32,
+   "attackDamage": 55,
+   "attackSpeed": 0.644,
+   "attackRange": 125,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Briar",
+  "name": "Briar",
+  "title": "the Restrained Hunger",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "Fury",
+  "region": "Noxus",
+  "releaseDate": "2023-09-14",
+  "skins": 3,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 625,
+   "hpPerLevel": 95,
+   "mana": 0,
+   "armor": 30,
+   "magicResist": 32,
+   "attackDamage": 60,
+   "attackSpeed": 0.644,
+   "attackRange": 125,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Caitlyn",
+  "name": "Caitlyn",
+  "title": "the Sheriff of Piltover",
+  "tags": [
+   "Marksman"
+  ],
+  "resource": "Mana",
+  "region": "Piltover",
+  "releaseDate": "2011-01-04",
+  "skins": 20,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 580,
+   "hpPerLevel": 107,
+   "mana": 315,
+   "armor": 27,
+   "magicResist": 33,
+   "attackDamage": 62,
+   "attackSpeed": 0.681,
+   "attackRange": 650,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "Camille",
+  "name": "Camille",
+  "title": "the Steel Shadow",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Piltover",
+  "releaseDate": "2016-12-07",
+  "skins": 8,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 650,
+   "hpPerLevel": 99,
+   "mana": 375,
+   "armor": 35,
+   "magicResist": 32,
+   "attackDamage": 68,
+   "attackSpeed": 0.644,
+   "attackRange": 125,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Cassiopeia",
+  "name": "Cassiopeia",
+  "title": "the Serpent's Embrace",
+  "tags": [
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Noxus",
+  "releaseDate": "2010-12-14",
+  "skins": 9,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 610,
+   "hpPerLevel": 98,
+   "mana": 450,
+   "armor": 18,
+   "magicResist": 32,
+   "attackDamage": 53,
+   "attackSpeed": 0.647,
+   "attackRange": 550,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Chogath",
+  "name": "Cho'Gath",
+  "title": "the Terror of the Void",
+  "tags": [
+   "Tank",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "The Void",
+  "releaseDate": "2009-06-26",
+  "skins": 11,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 644,
+   "hpPerLevel": 94,
+   "mana": 270,
+   "armor": 38,
+   "magicResist": 32,
+   "attackDamage": 69,
+   "attackSpeed": 0.658,
+   "attackRange": 125,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Corki",
+  "name": "Corki",
+  "title": "the Daring Bombardier",
+  "tags": [
+   "Marksman",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Bandle City",
+  "releaseDate": "2009-09-19",
+  "skins": 11,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 610,
+   "hpPerLevel": 100,
+   "mana": 350,
+   "armor": 27,
+   "magicResist": 33,
+   "attackDamage": 52,
+   "attackSpeed": 0.644,
+   "attackRange": 550,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "Darius",
+  "name": "Darius",
+  "title": "the Hand of Noxus",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "Noxus",
+  "releaseDate": "2012-05-23",
+  "skins": 15,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 652,
+   "hpPerLevel": 114,
+   "mana": 263,
+   "armor": 37,
+   "magicResist": 32,
+   "attackDamage": 64,
+   "attackSpeed": 0.625,
+   "attackRange": 175,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Diana",
+  "name": "Diana",
+  "title": "Scorn of the Moon",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Targon",
+  "releaseDate": "2012-08-07",
+  "skins": 16,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 640,
+   "hpPerLevel": 109,
+   "mana": 375,
+   "armor": 31,
+   "magicResist": 32,
+   "attackDamage": 57,
+   "attackSpeed": 0.625,
+   "attackRange": 150,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "DrMundo",
+  "name": "Dr. Mundo",
+  "title": "the Madman of Zaun",
+  "tags": [
+   "Tank",
+   "Fighter"
+  ],
+  "resource": "None",
+  "region": "Zaun",
+  "releaseDate": "2009-09-02",
+  "skins": 11,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 640,
+   "hpPerLevel": 103,
+   "mana": 0,
+   "armor": 32,
+   "magicResist": 29,
+   "attackDamage": 61,
+   "attackSpeed": 0.67,
+   "attackRange": 125,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Draven",
+  "name": "Draven",
+  "title": "the Glorious Executioner",
+  "tags": [
+   "Marksman"
+  ],
+  "resource": "Mana",
+  "region": "Noxus",
+  "releaseDate": "2012-06-06",
+  "skins": 14,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 675,
+   "hpPerLevel": 104,
+   "mana": 361,
+   "armor": 29,
+   "magicResist": 33,
+   "attackDamage": 64,
+   "attackSpeed": 0.679,
+   "attackRange": 550,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Ekko",
+  "name": "Ekko",
+  "title": "the Boy Who Shattered Time",
+  "tags": [
+   "Assassin",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Zaun",
+  "releaseDate": "2015-05-29",
+  "skins": 13,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 655,
+   "hpPerLevel": 99,
+   "mana": 280,
+   "armor": 32,
+   "magicResist": 32,
+   "attackDamage": 58,
+   "attackSpeed": 0.688,
+   "attackRange": 125,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Elise",
+  "name": "Elise",
+  "title": "the Spider Queen",
+  "tags": [
+   "Assassin",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Shadow Isles",
+  "releaseDate": "2012-10-26",
+  "skins": 9,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 620,
+   "hpPerLevel": 109,
+   "mana": 324,
+   "armor": 30,
+   "magicResist": 30,
+   "attackDamage": 55,
+   "attackSpeed": 0.625,
+   "attackRange": 550,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Evelynn",
+  "name": "Evelynn",
+  "title": "Agony's Embrace",
+  "tags": [
+   "Assassin",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2009-05-01",
+  "skins": 18,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 642,
+   "hpPerLevel": 98,
+   "mana": 315,
+   "armor": 37,
+   "magicResist": 32,
+   "attackDamage": 61,
+   "attackSpeed": 0.667,
+   "attackRange": 125,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Ezreal",
+  "name": "Ezreal",
+  "title": "the Prodigal Explorer",
+  "tags": [
+   "Marksman",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Piltover",
+  "releaseDate": "2010-03-16",
+  "skins": 22,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 600,
+   "hpPerLevel": 102,
+   "mana": 375,
+   "armor": 24,
+   "magicResist": 33,
+   "attackDamage": 60,
+   "attackSpeed": 0.625,
+   "attackRange": 550,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "Fiddlesticks",
+  "name": "Fiddlesticks",
+  "title": "the Ancient Fear",
+  "tags": [
+   "Mage",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2009-02-21",
+  "skins": 12,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 650,
+   "hpPerLevel": 106,
+   "mana": 500,
+   "armor": 34,
+   "magicResist": 30,
+   "attackDamage": 55,
+   "attackSpeed": 0.625,
+   "attackRange": 480,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Fiora",
+  "name": "Fiora",
+  "title": "the Grand Duelist",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Demacia",
+  "releaseDate": "2012-02-29",
+  "skins": 16,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 620,
+   "hpPerLevel": 105,
+   "mana": 300,
+   "armor": 33,
+   "magicResist": 32,
+   "attackDamage": 66,
+   "attackSpeed": 0.69,
+   "attackRange": 150,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Fizz",
+  "name": "Fizz",
+  "title": "the Tidal Trickster",
+  "tags": [
+   "Assassin",
+   "Fighter"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2011-11-15",
+  "skins": 13,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 640,
+   "hpPerLevel": 106,
+   "mana": 317,
+   "armor": 26,
+   "magicResist": 32,
+   "attackDamage": 58,
+   "attackSpeed": 0.658,
+   "attackRange": 175,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Galio",
+  "name": "Galio",
+  "title": "the Colossus",
+  "tags": [
+   "Tank",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Demacia",
+  "releaseDate": "2010-08-10",
+  "skins": 11,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 600,
+   "hpPerLevel": 126,
+   "mana": 410,
+   "armor": 24,
+   "magicResist": 32,
+   "attackDamage": 59,
+   "attackSpeed": 0.625,
+   "attackRange": 150,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Gangplank",
+  "name": "Gangplank",
+  "title": "the Saltwater Scourge",
+  "tags": [
+   "Fighter"
+  ],
+  "resource": "Mana",
+  "region": "Bilgewater",
+  "releaseDate": "2009-08-19",
+  "skins": 12,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 630,
+   "hpPerLevel": 114,
+   "mana": 280,
+   "armor": 31,
+   "magicResist": 32,
+   "attackDamage": 64,
+   "attackSpeed": 0.658,
+   "attackRange": 125,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Garen",
+  "name": "Garen",
+  "title": "The Might of Demacia",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "None",
+  "region": "Demacia",
+  "releaseDate": "2010-04-27",
+  "skins": 16,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 690,
+   "hpPerLevel": 98,
+   "mana": 0,
+   "armor": 38,
+   "magicResist": 32,
+   "attackDamage": 69,
+   "attackSpeed": 0.625,
+   "attackRange": 175,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Gnar",
+  "name": "Gnar",
+  "title": "the Missing Link",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Rage",
+  "region": "The Freljord",
+  "releaseDate": "2014-08-14",
+  "skins": 10,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 540,
+   "hpPerLevel": 79,
+   "mana": 100,
+   "armor": 32,
+   "magicResist": 30,
+   "attackDamage": 60,
+   "attackSpeed": 0.625,
+   "attackRange": 175,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Gragas",
+  "name": "Gragas",
+  "title": "the Rabble Rouser",
+  "tags": [
+   "Fighter",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "The Freljord",
+  "releaseDate": "2010-02-02",
+  "skins": 14,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 640,
+   "hpPerLevel": 115,
+   "mana": 400,
+   "armor": 38,
+   "magicResist": 32,
+   "attackDamage": 64,
+   "attackSpeed": 0.675,
+   "attackRange": 125,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Graves",
+  "name": "Graves",
+  "title": "the Outlaw",
+  "tags": [
+   "Marksman"
+  ],
+  "resource": "Mana",
+  "region": "Bilgewater",
+  "releaseDate": "2011-10-19",
+  "skins": 13,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 625,
+   "hpPerLevel": 106,
+   "mana": 325,
+   "armor": 33,
+   "magicResist": 33,
+   "attackDamage": 66,
+   "attackSpeed": 0.475,
+   "attackRange": 425,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Gwen",
+  "name": "Gwen",
+  "title": "The Hallowed Seamstress",
+  "tags": [
+   "Fighter"
+  ],
+  "resource": "Mana",
+  "region": "Shadow Isles",
+  "releaseDate": "2021-04-15",
+  "skins": 6,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 620,
+   "hpPerLevel": 115,
+   "mana": 330,
+   "armor": 39,
+   "magicResist": 32,
+   "attackDamage": 63,
+   "attackSpeed": 0.69,
+   "attackRange": 150,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Hecarim",
+  "name": "Hecarim",
+  "title": "the Shadow of War",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "Shadow Isles",
+  "releaseDate": "2012-04-18",
+  "skins": 12,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 625,
+   "hpPerLevel": 106,
+   "mana": 280,
+   "armor": 32,
+   "magicResist": 32,
+   "attackDamage": 66,
+   "attackSpeed": 0.67,
+   "attackRange": 175,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Heimerdinger",
+  "name": "Heimerdinger",
+  "title": "the Revered Inventor",
+  "tags": [
+   "Mage",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Piltover",
+  "releaseDate": "2009-10-10",
+  "skins": 9,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 558,
+   "hpPerLevel": 105,
+   "mana": 385,
+   "armor": 19,
+   "magicResist": 30,
+   "attackDamage": 56,
+   "attackSpeed": 0.658,
+   "attackRange": 550,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Hwei",
+  "name": "Hwei",
+  "title": "the Visionary",
+  "tags": [
+   "Mage",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Ionia",
+  "releaseDate": "2023-12-05",
+  "skins": 3,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 580,
+   "hpPerLevel": 109,
+   "mana": 480,
+   "armor": 21,
+   "magicResist": 30,
+   "attackDamage": 54,
+   "attackSpeed": 0.69,
+   "attackRange": 550,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Illaoi",
+  "name": "Illaoi",
+  "title": "the Kraken Priestess",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "Bilgewater",
+  "releaseDate": "2015-11-24",
+  "skins": 6,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 656,
+   "hpPerLevel": 115,
+   "mana": 350,
+   "armor": 35,
+   "magicResist": 32,
+   "attackDamage": 65,
+   "attackSpeed": 0.625,
+   "attackRange": 125,
+   "moveSpeed": 350
+  }
+ },
+ {
+  "id": "Irelia",
+  "name": "Irelia",
+  "title": "the Blade Dancer",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Ionia",
+  "releaseDate": "2010-11-16",
+  "skins": 16,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 630,
+   "hpPerLevel": 115,
+   "mana": 350,
+   "armor": 36,
+   "magicResist": 30,
+   "attackDamage": 65,
+   "attackSpeed": 0.656,
+   "attackRange": 200,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Ivern",
+  "name": "Ivern",
+  "title": "the Green Father",
+  "tags": [
+   "Support",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Ionia",
+  "releaseDate": "2016-10-05",
+  "skins": 6,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 630,
+   "hpPerLevel": 99,
+   "mana": 450,
+   "armor": 27,
+   "magicResist": 30,
+   "attackDamage": 50,
+   "attackSpeed": 0.644,
+   "attackRange": 475,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Janna",
+  "name": "Janna",
+  "title": "the Storm's Fury",
+  "tags": [
+   "Support",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Zaun",
+  "releaseDate": "2009-09-02",
+  "skins": 17,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 570,
+   "hpPerLevel": 90,
+   "mana": 360,
+   "armor": 28,
+   "magicResist": 30,
+   "attackDamage": 47,
+   "attackSpeed": 0.625,
+   "attackRange": 550,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "JarvanIV",
+  "name": "Jarvan IV",
+  "title": "the Exemplar of Demacia",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "Demacia",
+  "releaseDate": "2011-03-01",
+  "skins": 15,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 640,
+   "hpPerLevel": 104,
+   "mana": 300,
+   "armor": 36,
+   "magicResist": 32,
+   "attackDamage": 64,
+   "attackSpeed": 0.658,
+   "attackRange": 175,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Jax",
+  "name": "Jax",
+  "title": "Grandmaster at Arms",
+  "tags": [
+   "Fighter"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2009-02-21",
+  "skins": 17,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 650,
+   "hpPerLevel": 103,
+   "mana": 339,
+   "armor": 36,
+   "magicResist": 32,
+   "attackDamage": 68,
+   "attackSpeed": 0.638,
+   "attackRange": 125,
+   "moveSpeed": 350
+  }
+ },
+ {
+  "id": "Jayce",
+  "name": "Jayce",
+  "title": "the Defender of Tomorrow",
+  "tags": [
+   "Fighter",
+   "Marksman"
+  ],
+  "resource": "Mana",
+  "region": "Piltover",
+  "releaseDate": "2012-07-07",
+  "skins": 12,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 590,
+   "hpPerLevel": 109,
+   "mana": 375,
+   "armor": 22,
+   "magicResist": 30,
+   "attackDamage": 59,
+   "attackSpeed": 0.658,
+   "attackRange": 125,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Jhin",
+  "name": "Jhin",
+  "title": "the Virtuoso",
+  "tags": [
+   "Marksman",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Ionia",
+  "releaseDate": "2016-02-01",
+  "skins": 13,
+  "blueEssence": 1234,
+  "rp": 880,
+  "stats": {
+   "hp": 655,
+   "hpPerLevel": 107,
+   "mana": 300,
+   "armor": 24,
+   "magicResist": 33,
+   "attackDamage": 61,
+   "attackSpeed": 0.625,
+   "attackRange": 550,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Jinx",
+  "name": "Jinx",
+  "title": "the Loose Cannon",
+  "tags": [
+   "Marksman"
+  ],
+  "resource": "Mana",
+  "region": "Zaun",
+  "releaseDate": "2013-10-10",
+  "skins": 15,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 610,
+   "hpPerLevel": 105,
+   "mana": 260,
+   "armor": 26,
+   "magicResist": 33,
+   "attackDamage": 59,
+   "attackSpeed": 0.625,
+   "attackRange": 525,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "KSante",
+  "name": "K'Sante",
+  "title": "the Pride of Nazumah",
+  "tags": [
+   "Tank",
+   "Fighter"
+  ],
+  "resource": "Mana",
+  "region": "Shurima",
+  "releaseDate": "2022-11-02",
+  "skins": 4,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 625,
+   "hpPerLevel": 120,
+   "mana": 320,
+   "armor": 36,
+   "magicResist": 30,
+   "attackDamage": 64,
+   "attackSpeed": 0.688,
+   "attackRange": 150,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Kaisa",
+  "name": "Kai'Sa",
+  "title": "Daughter of the Void",
+  "tags": [
+   "Marksman",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "The Void",
+  "releaseDate": "2018-03-07",
+  "skins": 16,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 640,
+   "hpPerLevel": 102,
+   "mana": 345,
+   "armor": 25,
+   "magicResist": 33,
+   "attackDamage": 59,
+   "attackSpeed": 0.644,
+   "attackRange": 525,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Kalista",
+  "name": "Kalista",
+  "title": "the Spear of Vengeance",
+  "tags": [
+   "Marksman"
+  ],
+  "resource": "Mana",
+  "region": "Shadow Isles",
+  "releaseDate": "2014-11-20",
+  "skins": 6,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 560,
+   "hpPerLevel": 114,
+   "mana": 300,
+   "armor": 24,
+   "magicResist": 33,
+   "attackDamage": 57,
+   "attackSpeed": 0.694,
+   "attackRange": 525,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Karma",
+  "name": "Karma",
+  "title": "the Enlightened One",
+  "tags": [
+   "Mage",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Ionia",
+  "releaseDate": "2011-02-01",
+  "skins": 15,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 630,
+   "hpPerLevel": 109,
+   "mana": 374,
+   "armor": 28,
+   "magicResist": 30,
+   "attackDamage": 49,
+   "attackSpeed": 0.625,
+   "attackRange": 525,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Karthus",
+  "name": "Karthus",
+  "title": "the Deathsinger",
+  "tags": [
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Shadow Isles",
+  "releaseDate": "2009-06-12",
+  "skins": 10,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 620,
+   "hpPerLevel": 110,
+   "mana": 467,
+   "armor": 21,
+   "magicResist": 30,
+   "attackDamage": 46,
+   "attackSpeed": 0.625,
+   "attackRange": 450,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Kassadin",
+  "name": "Kassadin",
+  "title": "the Void Walker",
+  "tags": [
+   "Assassin",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "The Void",
+  "releaseDate": "2009-08-07",
+  "skins": 9,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 646,
+   "hpPerLevel": 113,
+   "mana": 400,
+   "armor": 21,
+   "magicResist": 30,
+   "attackDamage": 59,
+   "attackSpeed": 0.64,
+   "attackRange": 150,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Katarina",
+  "name": "Katarina",
+  "title": "the Sinister Blade",
+  "tags": [
+   "Assassin",
+   "Mage"
+  ],
+  "resource": "None",
+  "region": "Noxus",
+  "releaseDate": "2009-09-19",
+  "skins": 19,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 672,
+   "hpPerLevel": 108,
+   "mana": 0,
+   "armor": 32,
+   "magicResist": 32,
+   "attackDamage": 58,
+   "attackSpeed": 0.658,
+   "attackRange": 125,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Kayle",
+  "name": "Kayle",
+  "title": "the Righteous",
+  "tags": [
+   "Marksman",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Demacia",
+  "releaseDate": "2009-02-21",
+  "skins": 18,
+  "blueEssence": 2400,
+  "rp": 260,
+  "stats": {
+   "hp": 670,
+   "hpPerLevel": 92,
+   "mana": 330,
+   "armor": 26,
+   "magicResist": 22,
+   "attackDamage": 50,
+   "attackSpeed": 0.625,
+   "attackRange": 175,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Kayn",
+  "name": "Kayn",
+  "title": "the Shadow Reaper",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Ionia",
+  "releaseDate": "2017-07-12",
+  "skins": 8,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 655,
+   "hpPerLevel": 103,
+   "mana": 410,
+   "armor": 38,
+   "magicResist": 32,
+   "attackDamage": 68,
+   "attackSpeed": 0.669,
+   "attackRange": 175,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Kennen",
+  "name": "Kennen",
+  "title": "the Heart of the Tempest",
+  "tags": [
+   "Mage"
+  ],
+  "resource": "Energy",
+  "region": "Ionia",
+  "releaseDate": "2010-04-08",
+  "skins": 10,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 580,
+   "hpPerLevel": 98,
+   "mana": 200,
+   "armor": 29,
+   "magicResist": 30,
+   "attackDamage": 48,
+   "attackSpeed": 0.625,
+   "attackRange": 550,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Khazix",
+  "name": "Kha'Zix",
+  "title": "the Voidreaver",
+  "tags": [
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "The Void",
+  "releaseDate": "2012-09-27",
+  "skins": 8,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 643,
+   "hpPerLevel": 99,
+   "mana": 327,
+   "armor": 32,
+   "magicResist": 32,
+   "attackDamage": 60,
+   "attackSpeed": 0.668,
+   "attackRange": 125,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Kindred",
+  "name": "Kindred",
+  "title": "The Eternal Hunters",
+  "tags": [
+   "Marksman"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2015-10-14",
+  "skins": 9,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 595,
+   "hpPerLevel": 104,
+   "mana": 300,
+   "armor": 29,
+   "magicResist": 33,
+   "attackDamage": 65,
+   "attackSpeed": 0.625,
+   "attackRange": 500,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "Kled",
+  "name": "Kled",
+  "title": "the Cantankerous Cavalier",
+  "tags": [
+   "Fighter"
+  ],
+  "resource": "Courage",
+  "region": "Noxus",
+  "releaseDate": "2016-08-10",
+  "skins": 4,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 410,
+   "hpPerLevel": 84,
+   "mana": 100,
+   "armor": 35,
+   "magicResist": 28,
+   "attackDamage": 65,
+   "attackSpeed": 0.625,
+   "attackRange": 125,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "KogMaw",
+  "name": "Kog'Maw",
+  "title": "the Mouth of the Abyss",
+  "tags": [
+   "Marksman",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "The Void",
+  "releaseDate": "2010-06-24",
+  "skins": 16,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 635,
+   "hpPerLevel": 99,
+   "mana": 325,
+   "armor": 24,
+   "magicResist": 33,
+   "attackDamage": 61,
+   "attackSpeed": 0.665,
+   "attackRange": 500,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Leblanc",
+  "name": "LeBlanc",
+  "title": "the Deceiver",
+  "tags": [
+   "Assassin",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Noxus",
+  "releaseDate": "2010-11-02",
+  "skins": 14,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 598,
+   "hpPerLevel": 108,
+   "mana": 400,
+   "armor": 22,
+   "magicResist": 30,
+   "attackDamage": 55,
+   "attackSpeed": 0.658,
+   "attackRange": 525,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "LeeSin",
+  "name": "Lee Sin",
+  "title": "the Blind Monk",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "Energy",
+  "region": "Ionia",
+  "releaseDate": "2011-04-01",
+  "skins": 19,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 645,
+   "hpPerLevel": 108,
+   "mana": 200,
+   "armor": 36,
+   "magicResist": 32,
+   "attackDamage": 66,
+   "attackSpeed": 0.651,
+   "attackRange": 125,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Leona",
+  "name": "Leona",
+  "title": "the Radiant Dawn",
+  "tags": [
+   "Tank",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Targon",
+  "releaseDate": "2011-07-13",
+  "skins": 18,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 646,
+   "hpPerLevel": 101,
+   "mana": 302,
+   "armor": 38,
+   "magicResist": 32,
+   "attackDamage": 60,
+   "attackSpeed": 0.625,
+   "attackRange": 125,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Lillia",
+  "name": "Lillia",
+  "title": "the Bashful Bloom",
+  "tags": [
+   "Fighter",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Ionia",
+  "releaseDate": "2020-07-22",
+  "skins": 6,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 605,
+   "hpPerLevel": 105,
+   "mana": 410,
+   "armor": 24,
+   "magicResist": 32,
+   "attackDamage": 61,
+   "attackSpeed": 0.625,
+   "attackRange": 325,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Lissandra",
+  "name": "Lissandra",
+  "title": "the Ice Witch",
+  "tags": [
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "The Freljord",
+  "releaseDate": "2013-04-30",
+  "skins": 9,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 620,
+   "hpPerLevel": 110,
+   "mana": 475,
+   "armor": 22,
+   "magicResist": 30,
+   "attackDamage": 55,
+   "attackSpeed": 0.656,
+   "attackRange": 550,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "Locke",
+  "name": "Locke",
+  "title": "the Ashen Exorcist",
+  "tags": [
+   "Assassin",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Demacia",
+  "releaseDate": "2026-06-24",
+  "skins": 1,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 620,
+   "hpPerLevel": 109,
+   "mana": 280,
+   "armor": 32,
+   "magicResist": 32,
+   "attackDamage": 58,
+   "attackSpeed": 0.688,
+   "attackRange": 125,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Lucian",
+  "name": "Lucian",
+  "title": "the Purifier",
+  "tags": [
+   "Marksman",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2013-08-22",
+  "skins": 14,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 641,
+   "hpPerLevel": 100,
+   "mana": 320,
+   "armor": 28,
+   "magicResist": 33,
+   "attackDamage": 60,
+   "attackSpeed": 0.638,
+   "attackRange": 500,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Lulu",
+  "name": "Lulu",
+  "title": "the Fae Sorceress",
+  "tags": [
+   "Support",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Bandle City",
+  "releaseDate": "2012-03-20",
+  "skins": 14,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 565,
+   "hpPerLevel": 92,
+   "mana": 350,
+   "armor": 26,
+   "magicResist": 30,
+   "attackDamage": 47,
+   "attackSpeed": 0.625,
+   "attackRange": 550,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Lux",
+  "name": "Lux",
+  "title": "the Lady of Luminosity",
+  "tags": [
+   "Mage",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Demacia",
+  "releaseDate": "2010-10-19",
+  "skins": 22,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 580,
+   "hpPerLevel": 99,
+   "mana": 440,
+   "armor": 21,
+   "magicResist": 30,
+   "attackDamage": 54,
+   "attackSpeed": 0.669,
+   "attackRange": 550,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Malphite",
+  "name": "Malphite",
+  "title": "Shard of the Monolith",
+  "tags": [
+   "Tank",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Ixtal",
+  "releaseDate": "2009-09-02",
+  "skins": 14,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 665,
+   "hpPerLevel": 104,
+   "mana": 280,
+   "armor": 40,
+   "magicResist": 28,
+   "attackDamage": 62,
+   "attackSpeed": 0.736,
+   "attackRange": 125,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Malzahar",
+  "name": "Malzahar",
+  "title": "the Prophet of the Void",
+  "tags": [
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "The Void",
+  "releaseDate": "2010-06-01",
+  "skins": 13,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 580,
+   "hpPerLevel": 101,
+   "mana": 375,
+   "armor": 18,
+   "magicResist": 30,
+   "attackDamage": 55,
+   "attackSpeed": 0.625,
+   "attackRange": 500,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Maokai",
+  "name": "Maokai",
+  "title": "the Twisted Treant",
+  "tags": [
+   "Tank",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Shadow Isles",
+  "releaseDate": "2011-02-16",
+  "skins": 11,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 665,
+   "hpPerLevel": 109,
+   "mana": 375,
+   "armor": 35,
+   "magicResist": 32,
+   "attackDamage": 64,
+   "attackSpeed": 0.8,
+   "attackRange": 125,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "MasterYi",
+  "name": "Master Yi",
+  "title": "the Wuju Bladesman",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Ionia",
+  "releaseDate": "2009-02-21",
+  "skins": 18,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 640,
+   "hpPerLevel": 105,
+   "mana": 251,
+   "armor": 33,
+   "magicResist": 32,
+   "attackDamage": 65,
+   "attackSpeed": 0.679,
+   "attackRange": 175,
+   "moveSpeed": 355
+  }
+ },
+ {
+  "id": "Mel",
+  "name": "Mel",
+  "title": "the Soul's Reflection",
+  "tags": [
+   "Mage",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Noxus",
+  "releaseDate": "2025-01-23",
+  "skins": 3,
+  "blueEssence": 3150,
+  "rp": 975,
+  "stats": {
+   "hp": 590,
+   "hpPerLevel": 107,
+   "mana": 455,
+   "armor": 21,
+   "magicResist": 30,
+   "attackDamage": 52,
+   "attackSpeed": 0.625,
+   "attackRange": 550,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Milio",
+  "name": "Milio",
+  "title": "The Gentle Flame",
+  "tags": [
+   "Support",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Ixtal",
+  "releaseDate": "2023-03-23",
+  "skins": 3,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 560,
+   "hpPerLevel": 88,
+   "mana": 365,
+   "armor": 26,
+   "magicResist": 30,
+   "attackDamage": 48,
+   "attackSpeed": 0.625,
+   "attackRange": 525,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "MissFortune",
+  "name": "Miss Fortune",
+  "title": "the Bounty Hunter",
+  "tags": [
+   "Marksman",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Bilgewater",
+  "releaseDate": "2010-09-08",
+  "skins": 23,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 625,
+   "hpPerLevel": 100,
+   "mana": 300,
+   "armor": 25,
+   "magicResist": 33,
+   "attackDamage": 55,
+   "attackSpeed": 0.656,
+   "attackRange": 550,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "Mordekaiser",
+  "name": "Mordekaiser",
+  "title": "the Iron Revenant",
+  "tags": [
+   "Fighter",
+   "Mage"
+  ],
+  "resource": "Shield",
+  "region": "Noxus",
+  "releaseDate": "2010-02-24",
+  "skins": 13,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 645,
+   "hpPerLevel": 104,
+   "mana": 100,
+   "armor": 37,
+   "magicResist": 32,
+   "attackDamage": 61,
+   "attackSpeed": 0.625,
+   "attackRange": 175,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Morgana",
+  "name": "Morgana",
+  "title": "the Fallen",
+  "tags": [
+   "Support",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Demacia",
+  "releaseDate": "2009-02-21",
+  "skins": 17,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 630,
+   "hpPerLevel": 104,
+   "mana": 340,
+   "armor": 25,
+   "magicResist": 30,
+   "attackDamage": 56,
+   "attackSpeed": 0.625,
+   "attackRange": 450,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Naafiri",
+  "name": "Naafiri",
+  "title": "the Hound of a Hundred Bites",
+  "tags": [
+   "Assassin",
+   "Fighter"
+  ],
+  "resource": "Mana",
+  "region": "Shurima",
+  "releaseDate": "2023-07-19",
+  "skins": 4,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 610,
+   "hpPerLevel": 105,
+   "mana": 400,
+   "armor": 28,
+   "magicResist": 32,
+   "attackDamage": 55,
+   "attackSpeed": 0.663,
+   "attackRange": 125,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Nami",
+  "name": "Nami",
+  "title": "the Tidecaller",
+  "tags": [
+   "Support",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2012-12-07",
+  "skins": 15,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 560,
+   "hpPerLevel": 88,
+   "mana": 365,
+   "armor": 29,
+   "magicResist": 30,
+   "attackDamage": 54,
+   "attackSpeed": 0.644,
+   "attackRange": 550,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Nasus",
+  "name": "Nasus",
+  "title": "the Curator of the Sands",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "Shurima",
+  "releaseDate": "2009-10-01",
+  "skins": 13,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 650,
+   "hpPerLevel": 104,
+   "mana": 326,
+   "armor": 34,
+   "magicResist": 32,
+   "attackDamage": 67,
+   "attackSpeed": 0.638,
+   "attackRange": 125,
+   "moveSpeed": 350
+  }
+ },
+ {
+  "id": "Nautilus",
+  "name": "Nautilus",
+  "title": "the Titan of the Depths",
+  "tags": [
+   "Tank",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Bilgewater",
+  "releaseDate": "2012-02-14",
+  "skins": 11,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 646,
+   "hpPerLevel": 100,
+   "mana": 400,
+   "armor": 39,
+   "magicResist": 32,
+   "attackDamage": 58,
+   "attackSpeed": 0.706,
+   "attackRange": 175,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "Neeko",
+  "name": "Neeko",
+  "title": "the Curious Chameleon",
+  "tags": [
+   "Mage",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Ixtal",
+  "releaseDate": "2018-12-05",
+  "skins": 10,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 610,
+   "hpPerLevel": 104,
+   "mana": 450,
+   "armor": 21,
+   "magicResist": 30,
+   "attackDamage": 48,
+   "attackSpeed": 0.625,
+   "attackRange": 550,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Nidalee",
+  "name": "Nidalee",
+  "title": "the Bestial Huntress",
+  "tags": [
+   "Assassin",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Ixtal",
+  "releaseDate": "2009-12-17",
+  "skins": 16,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 610,
+   "hpPerLevel": 109,
+   "mana": 295,
+   "armor": 32,
+   "magicResist": 30,
+   "attackDamage": 58,
+   "attackSpeed": 0.638,
+   "attackRange": 525,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Nilah",
+  "name": "Nilah",
+  "title": "the Joy Unbound",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Bilgewater",
+  "releaseDate": "2022-07-13",
+  "skins": 3,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 570,
+   "hpPerLevel": 101,
+   "mana": 350,
+   "armor": 27,
+   "magicResist": 32,
+   "attackDamage": 58,
+   "attackSpeed": 0.697,
+   "attackRange": 225,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Nocturne",
+  "name": "Nocturne",
+  "title": "the Eternal Nightmare",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2011-03-15",
+  "skins": 10,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 640,
+   "hpPerLevel": 109,
+   "mana": 275,
+   "armor": 36,
+   "magicResist": 32,
+   "attackDamage": 62,
+   "attackSpeed": 0.721,
+   "attackRange": 125,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Nunu",
+  "name": "Nunu & Willump",
+  "title": "the Boy and His Yeti",
+  "tags": [
+   "Tank",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "The Freljord",
+  "releaseDate": "2009-02-21",
+  "skins": 12,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 610,
+   "hpPerLevel": 90,
+   "mana": 280,
+   "armor": 29,
+   "magicResist": 32,
+   "attackDamage": 61,
+   "attackSpeed": 0.625,
+   "attackRange": 125,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Olaf",
+  "name": "Olaf",
+  "title": "the Berserker",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "The Freljord",
+  "releaseDate": "2010-06-09",
+  "skins": 11,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 645,
+   "hpPerLevel": 119,
+   "mana": 316,
+   "armor": 35,
+   "magicResist": 32,
+   "attackDamage": 68,
+   "attackSpeed": 0.72,
+   "attackRange": 125,
+   "moveSpeed": 350
+  }
+ },
+ {
+  "id": "Orianna",
+  "name": "Orianna",
+  "title": "the Lady of Clockwork",
+  "tags": [
+   "Mage",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Piltover",
+  "releaseDate": "2011-06-01",
+  "skins": 13,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 565,
+   "hpPerLevel": 110,
+   "mana": 418,
+   "armor": 20,
+   "magicResist": 26,
+   "attackDamage": 44,
+   "attackSpeed": 0.658,
+   "attackRange": 525,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "Ornn",
+  "name": "Ornn",
+  "title": "The Fire below the Mountain",
+  "tags": [
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "The Freljord",
+  "releaseDate": "2017-08-23",
+  "skins": 5,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 660,
+   "hpPerLevel": 109,
+   "mana": 341,
+   "armor": 33,
+   "magicResist": 32,
+   "attackDamage": 69,
+   "attackSpeed": 0.625,
+   "attackRange": 175,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Pantheon",
+  "name": "Pantheon",
+  "title": "the Unbreakable Spear",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Targon",
+  "releaseDate": "2010-02-02",
+  "skins": 13,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 650,
+   "hpPerLevel": 109,
+   "mana": 317,
+   "armor": 40,
+   "magicResist": 28,
+   "attackDamage": 64,
+   "attackSpeed": 0.658,
+   "attackRange": 175,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Poppy",
+  "name": "Poppy",
+  "title": "Keeper of the Hammer",
+  "tags": [
+   "Tank",
+   "Fighter"
+  ],
+  "resource": "Mana",
+  "region": "Demacia",
+  "releaseDate": "2010-01-13",
+  "skins": 13,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 610,
+   "hpPerLevel": 110,
+   "mana": 300,
+   "armor": 35,
+   "magicResist": 32,
+   "attackDamage": 56,
+   "attackSpeed": 0.658,
+   "attackRange": 125,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Pyke",
+  "name": "Pyke",
+  "title": "the Bloodharbor Ripper",
+  "tags": [
+   "Support",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Bilgewater",
+  "releaseDate": "2018-05-31",
+  "skins": 12,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 670,
+   "hpPerLevel": 110,
+   "mana": 415,
+   "armor": 37,
+   "magicResist": 32,
+   "attackDamage": 62,
+   "attackSpeed": 0.667,
+   "attackRange": 150,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Qiyana",
+  "name": "Qiyana",
+  "title": "Empress of the Elements",
+  "tags": [
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Ixtal",
+  "releaseDate": "2019-06-28",
+  "skins": 10,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 590,
+   "hpPerLevel": 115,
+   "mana": 375,
+   "armor": 31,
+   "magicResist": 32,
+   "attackDamage": 64,
+   "attackSpeed": 0.688,
+   "attackRange": 150,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Quinn",
+  "name": "Quinn",
+  "title": "Demacia's Wings",
+  "tags": [
+   "Marksman",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Demacia",
+  "releaseDate": "2013-03-01",
+  "skins": 7,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 565,
+   "hpPerLevel": 107,
+   "mana": 269,
+   "armor": 28,
+   "magicResist": 33,
+   "attackDamage": 59,
+   "attackSpeed": 0.668,
+   "attackRange": 525,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Rakan",
+  "name": "Rakan",
+  "title": "The Charmer",
+  "tags": [
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Ionia",
+  "releaseDate": "2017-04-19",
+  "skins": 12,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 610,
+   "hpPerLevel": 99,
+   "mana": 315,
+   "armor": 30,
+   "magicResist": 32,
+   "attackDamage": 62,
+   "attackSpeed": 0.635,
+   "attackRange": 300,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Rammus",
+  "name": "Rammus",
+  "title": "the Armordillo",
+  "tags": [
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "Shurima",
+  "releaseDate": "2009-07-10",
+  "skins": 12,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 645,
+   "hpPerLevel": 100,
+   "mana": 310,
+   "armor": 35,
+   "magicResist": 32,
+   "attackDamage": 65,
+   "attackSpeed": 0.7,
+   "attackRange": 125,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "RekSai",
+  "name": "Rek'Sai",
+  "title": "the Void Burrower",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Rage",
+  "region": "The Void",
+  "releaseDate": "2014-12-11",
+  "skins": 5,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 600,
+   "hpPerLevel": 99,
+   "mana": 100,
+   "armor": 35,
+   "magicResist": 32,
+   "attackDamage": 62,
+   "attackSpeed": 0.667,
+   "attackRange": 175,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Rell",
+  "name": "Rell",
+  "title": "the Iron Maiden",
+  "tags": [
+   "Tank",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Noxus",
+  "releaseDate": "2020-12-10",
+  "skins": 4,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 620,
+   "hpPerLevel": 104,
+   "mana": 320,
+   "armor": 30,
+   "magicResist": 28,
+   "attackDamage": 55,
+   "attackSpeed": 0.625,
+   "attackRange": 175,
+   "moveSpeed": 315
+  }
+ },
+ {
+  "id": "Renata",
+  "name": "Renata Glasc",
+  "title": "the Chem-Baroness",
+  "tags": [
+   "Support",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Zaun",
+  "releaseDate": "2022-02-17",
+  "skins": 5,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 545,
+   "hpPerLevel": 94,
+   "mana": 350,
+   "armor": 27,
+   "magicResist": 30,
+   "attackDamage": 49,
+   "attackSpeed": 0.625,
+   "attackRange": 550,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Renekton",
+  "name": "Renekton",
+  "title": "the Butcher of the Sands",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Fury",
+  "region": "Shurima",
+  "releaseDate": "2011-01-18",
+  "skins": 15,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 660,
+   "hpPerLevel": 111,
+   "mana": 100,
+   "armor": 35,
+   "magicResist": 28,
+   "attackDamage": 69,
+   "attackSpeed": 0.665,
+   "attackRange": 125,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Rengar",
+  "name": "Rengar",
+  "title": "the Pridestalker",
+  "tags": [
+   "Assassin",
+   "Fighter"
+  ],
+  "resource": "Ferocity",
+  "region": "Ixtal",
+  "releaseDate": "2012-08-21",
+  "skins": 9,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 590,
+   "hpPerLevel": 104,
+   "mana": 4,
+   "armor": 34,
+   "magicResist": 32,
+   "attackDamage": 68,
+   "attackSpeed": 0.667,
+   "attackRange": 125,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Riven",
+  "name": "Riven",
+  "title": "the Exile",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "None",
+  "region": "Noxus",
+  "releaseDate": "2011-09-14",
+  "skins": 18,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 630,
+   "hpPerLevel": 100,
+   "mana": 0,
+   "armor": 33,
+   "magicResist": 32,
+   "attackDamage": 64,
+   "attackSpeed": 0.625,
+   "attackRange": 125,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Rumble",
+  "name": "Rumble",
+  "title": "the Mechanized Menace",
+  "tags": [
+   "Fighter",
+   "Mage"
+  ],
+  "resource": "Heat",
+  "region": "Bandle City",
+  "releaseDate": "2011-04-26",
+  "skins": 6,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 640,
+   "hpPerLevel": 105,
+   "mana": 150,
+   "armor": 36,
+   "magicResist": 28,
+   "attackDamage": 64,
+   "attackSpeed": 0.644,
+   "attackRange": 125,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Ryze",
+  "name": "Ryze",
+  "title": "the Rune Mage",
+  "tags": [
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2009-02-21",
+  "skins": 14,
+  "blueEssence": 2400,
+  "rp": 260,
+  "stats": {
+   "hp": 620,
+   "hpPerLevel": 124,
+   "mana": 300,
+   "armor": 22,
+   "magicResist": 32,
+   "attackDamage": 55,
+   "attackSpeed": 0.658,
+   "attackRange": 550,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Samira",
+  "name": "Samira",
+  "title": "the Desert Rose",
+  "tags": [
+   "Marksman",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Noxus",
+  "releaseDate": "2020-09-21",
+  "skins": 6,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 630,
+   "hpPerLevel": 108,
+   "mana": 349,
+   "armor": 26,
+   "magicResist": 33,
+   "attackDamage": 57,
+   "attackSpeed": 0.658,
+   "attackRange": 500,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Sejuani",
+  "name": "Sejuani",
+  "title": "Fury of the North",
+  "tags": [
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "The Freljord",
+  "releaseDate": "2012-01-17",
+  "skins": 13,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 630,
+   "hpPerLevel": 114,
+   "mana": 400,
+   "armor": 34,
+   "magicResist": 32,
+   "attackDamage": 66,
+   "attackSpeed": 0.688,
+   "attackRange": 150,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Senna",
+  "name": "Senna",
+  "title": "the Redeemer",
+  "tags": [
+   "Support",
+   "Marksman"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2019-11-10",
+  "skins": 12,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 530,
+   "hpPerLevel": 89,
+   "mana": 350,
+   "armor": 25,
+   "magicResist": 33,
+   "attackDamage": 50,
+   "attackSpeed": 0.625,
+   "attackRange": 600,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Seraphine",
+  "name": "Seraphine",
+  "title": "the Starry-Eyed Songstress",
+  "tags": [
+   "Support",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Piltover",
+  "releaseDate": "2020-10-29",
+  "skins": 13,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 570,
+   "hpPerLevel": 95,
+   "mana": 360,
+   "armor": 26,
+   "magicResist": 30,
+   "attackDamage": 50,
+   "attackSpeed": 0.669,
+   "attackRange": 525,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Sett",
+  "name": "Sett",
+  "title": "the Boss",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Grit",
+  "region": "Ionia",
+  "releaseDate": "2020-01-14",
+  "skins": 11,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 670,
+   "hpPerLevel": 114,
+   "mana": 0,
+   "armor": 33,
+   "magicResist": 28,
+   "attackDamage": 60,
+   "attackSpeed": 0.625,
+   "attackRange": 125,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Shaco",
+  "name": "Shaco",
+  "title": "the Demon Jester",
+  "tags": [
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2009-10-10",
+  "skins": 16,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 630,
+   "hpPerLevel": 99,
+   "mana": 297,
+   "armor": 30,
+   "magicResist": 32,
+   "attackDamage": 63,
+   "attackSpeed": 0.694,
+   "attackRange": 125,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Shen",
+  "name": "Shen",
+  "title": "the Eye of Twilight",
+  "tags": [
+   "Tank"
+  ],
+  "resource": "Energy",
+  "region": "Ionia",
+  "releaseDate": "2010-03-24",
+  "skins": 13,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 610,
+   "hpPerLevel": 99,
+   "mana": 400,
+   "armor": 34,
+   "magicResist": 32,
+   "attackDamage": 64,
+   "attackSpeed": 0.751,
+   "attackRange": 125,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Shyvana",
+  "name": "Shyvana",
+  "title": "the Half-Dragon",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Fury",
+  "region": "Demacia",
+  "releaseDate": "2011-11-01",
+  "skins": 8,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 625,
+   "hpPerLevel": 95,
+   "mana": 100,
+   "armor": 35,
+   "magicResist": 32,
+   "attackDamage": 62,
+   "attackSpeed": 0.638,
+   "attackRange": 150,
+   "moveSpeed": 350
+  }
+ },
+ {
+  "id": "Singed",
+  "name": "Singed",
+  "title": "the Mad Chemist",
+  "tags": [
+   "Tank",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Zaun",
+  "releaseDate": "2009-04-18",
+  "skins": 12,
+  "blueEssence": 2400,
+  "rp": 260,
+  "stats": {
+   "hp": 650,
+   "hpPerLevel": 96,
+   "mana": 330,
+   "armor": 34,
+   "magicResist": 32,
+   "attackDamage": 63,
+   "attackSpeed": 0.7,
+   "attackRange": 125,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Sion",
+  "name": "Sion",
+  "title": "The Undead Juggernaut",
+  "tags": [
+   "Tank",
+   "Fighter"
+  ],
+  "resource": "Mana",
+  "region": "Noxus",
+  "releaseDate": "2009-02-21",
+  "skins": 11,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 655,
+   "hpPerLevel": 95,
+   "mana": 400,
+   "armor": 36,
+   "magicResist": 32,
+   "attackDamage": 68,
+   "attackSpeed": 0.679,
+   "attackRange": 175,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Sivir",
+  "name": "Sivir",
+  "title": "the Battle Mistress",
+  "tags": [
+   "Marksman"
+  ],
+  "resource": "Mana",
+  "region": "Shurima",
+  "releaseDate": "2009-02-21",
+  "skins": 19,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 600,
+   "hpPerLevel": 104,
+   "mana": 340,
+   "armor": 30,
+   "magicResist": 33,
+   "attackDamage": 60,
+   "attackSpeed": 0.625,
+   "attackRange": 500,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Skarner",
+  "name": "Skarner",
+  "title": "the Primordial Sovereign",
+  "tags": [
+   "Tank",
+   "Fighter"
+  ],
+  "resource": "Mana",
+  "region": "Ixtal",
+  "releaseDate": "2011-08-09",
+  "skins": 6,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 630,
+   "hpPerLevel": 110,
+   "mana": 320,
+   "armor": 33,
+   "magicResist": 32,
+   "attackDamage": 63,
+   "attackSpeed": 0.625,
+   "attackRange": 150,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Smolder",
+  "name": "Smolder",
+  "title": "the Fiery Fledgling",
+  "tags": [
+   "Marksman",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2024-01-31",
+  "skins": 2,
+  "blueEssence": 3150,
+  "rp": 975,
+  "stats": {
+   "hp": 575,
+   "hpPerLevel": 100,
+   "mana": 300,
+   "armor": 24,
+   "magicResist": 33,
+   "attackDamage": 58,
+   "attackSpeed": 0.638,
+   "attackRange": 550,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Sona",
+  "name": "Sona",
+  "title": "Maven of the Strings",
+  "tags": [
+   "Support",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Demacia",
+  "releaseDate": "2010-09-21",
+  "skins": 17,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 550,
+   "hpPerLevel": 91,
+   "mana": 340,
+   "armor": 26,
+   "magicResist": 30,
+   "attackDamage": 49,
+   "attackSpeed": 0.644,
+   "attackRange": 550,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "Soraka",
+  "name": "Soraka",
+  "title": "the Starchild",
+  "tags": [
+   "Support",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Targon",
+  "releaseDate": "2009-02-21",
+  "skins": 18,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 605,
+   "hpPerLevel": 88,
+   "mana": 425,
+   "armor": 32,
+   "magicResist": 30,
+   "attackDamage": 50,
+   "attackSpeed": 0.625,
+   "attackRange": 550,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "Swain",
+  "name": "Swain",
+  "title": "the Noxian Grand General",
+  "tags": [
+   "Mage",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Noxus",
+  "releaseDate": "2010-10-05",
+  "skins": 10,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 595,
+   "hpPerLevel": 99,
+   "mana": 400,
+   "armor": 23,
+   "magicResist": 34,
+   "attackDamage": 58,
+   "attackSpeed": 0.625,
+   "attackRange": 525,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Sylas",
+  "name": "Sylas",
+  "title": "the Unshackled",
+  "tags": [
+   "Mage",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Demacia",
+  "releaseDate": "2019-01-25",
+  "skins": 9,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 600,
+   "hpPerLevel": 122,
+   "mana": 400,
+   "armor": 29,
+   "magicResist": 32,
+   "attackDamage": 61,
+   "attackSpeed": 0.645,
+   "attackRange": 175,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Syndra",
+  "name": "Syndra",
+  "title": "the Dark Sovereign",
+  "tags": [
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Ionia",
+  "releaseDate": "2012-09-13",
+  "skins": 13,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 583,
+   "hpPerLevel": 100,
+   "mana": 480,
+   "armor": 25,
+   "magicResist": 30,
+   "attackDamage": 54,
+   "attackSpeed": 0.658,
+   "attackRange": 550,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "TahmKench",
+  "name": "Tahm Kench",
+  "title": "The River King",
+  "tags": [
+   "Tank",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2015-07-09",
+  "skins": 7,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 640,
+   "hpPerLevel": 103,
+   "mana": 325,
+   "armor": 39,
+   "magicResist": 32,
+   "attackDamage": 56,
+   "attackSpeed": 0.658,
+   "attackRange": 175,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Taliyah",
+  "name": "Taliyah",
+  "title": "the Stoneweaver",
+  "tags": [
+   "Mage",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Shurima",
+  "releaseDate": "2016-05-18",
+  "skins": 6,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 550,
+   "hpPerLevel": 104,
+   "mana": 470,
+   "armor": 18,
+   "magicResist": 28,
+   "attackDamage": 58,
+   "attackSpeed": 0.658,
+   "attackRange": 525,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Talon",
+  "name": "Talon",
+  "title": "the Blade's Shadow",
+  "tags": [
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Noxus",
+  "releaseDate": "2011-08-24",
+  "skins": 12,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 658,
+   "hpPerLevel": 109,
+   "mana": 400,
+   "armor": 30,
+   "magicResist": 36,
+   "attackDamage": 68,
+   "attackSpeed": 0.625,
+   "attackRange": 125,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Taric",
+  "name": "Taric",
+  "title": "the Shield of Valoran",
+  "tags": [
+   "Support",
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "Targon",
+  "releaseDate": "2009-08-19",
+  "skins": 7,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 645,
+   "hpPerLevel": 99,
+   "mana": 300,
+   "armor": 40,
+   "magicResist": 28,
+   "attackDamage": 55,
+   "attackSpeed": 0.625,
+   "attackRange": 150,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Teemo",
+  "name": "Teemo",
+  "title": "the Swift Scout",
+  "tags": [
+   "Marksman",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Bandle City",
+  "releaseDate": "2009-02-21",
+  "skins": 15,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 615,
+   "hpPerLevel": 104,
+   "mana": 334,
+   "armor": 24,
+   "magicResist": 30,
+   "attackDamage": 54,
+   "attackSpeed": 0.69,
+   "attackRange": 500,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Thresh",
+  "name": "Thresh",
+  "title": "the Chain Warden",
+  "tags": [
+   "Support",
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "Shadow Isles",
+  "releaseDate": "2013-01-23",
+  "skins": 16,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 620,
+   "hpPerLevel": 120,
+   "mana": 274,
+   "armor": 33,
+   "magicResist": 30,
+   "attackDamage": 54,
+   "attackSpeed": 0.625,
+   "attackRange": 450,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Tristana",
+  "name": "Tristana",
+  "title": "the Yordle Gunner",
+  "tags": [
+   "Marksman",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Bandle City",
+  "releaseDate": "2009-02-21",
+  "skins": 18,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 640,
+   "hpPerLevel": 102,
+   "mana": 300,
+   "armor": 30,
+   "magicResist": 33,
+   "attackDamage": 60,
+   "attackSpeed": 0.656,
+   "attackRange": 550,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "Trundle",
+  "name": "Trundle",
+  "title": "the Troll King",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "The Freljord",
+  "releaseDate": "2010-12-01",
+  "skins": 8,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 650,
+   "hpPerLevel": 110,
+   "mana": 340,
+   "armor": 37,
+   "magicResist": 32,
+   "attackDamage": 68,
+   "attackSpeed": 0.67,
+   "attackRange": 175,
+   "moveSpeed": 350
+  }
+ },
+ {
+  "id": "Tryndamere",
+  "name": "Tryndamere",
+  "title": "the Barbarian King",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "Fury",
+  "region": "The Freljord",
+  "releaseDate": "2009-05-01",
+  "skins": 13,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 696,
+   "hpPerLevel": 108,
+   "mana": 100,
+   "armor": 33,
+   "magicResist": 32,
+   "attackDamage": 66,
+   "attackSpeed": 0.67,
+   "attackRange": 175,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "TwistedFate",
+  "name": "Twisted Fate",
+  "title": "the Card Master",
+  "tags": [
+   "Mage",
+   "Marksman"
+  ],
+  "resource": "Mana",
+  "region": "Bilgewater",
+  "releaseDate": "2009-02-21",
+  "skins": 16,
+  "blueEssence": 2400,
+  "rp": 585,
+  "stats": {
+   "hp": 604,
+   "hpPerLevel": 108,
+   "mana": 333,
+   "armor": 24,
+   "magicResist": 30,
+   "attackDamage": 52,
+   "attackSpeed": 0.625,
+   "attackRange": 525,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Twitch",
+  "name": "Twitch",
+  "title": "the Plague Rat",
+  "tags": [
+   "Marksman",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Zaun",
+  "releaseDate": "2009-05-01",
+  "skins": 14,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 630,
+   "hpPerLevel": 98,
+   "mana": 300,
+   "armor": 27,
+   "magicResist": 33,
+   "attackDamage": 59,
+   "attackSpeed": 0.679,
+   "attackRange": 550,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Udyr",
+  "name": "Udyr",
+  "title": "the Spirit Walker",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "The Freljord",
+  "releaseDate": "2009-12-02",
+  "skins": 6,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 664,
+   "hpPerLevel": 92,
+   "mana": 271,
+   "armor": 31,
+   "magicResist": 32,
+   "attackDamage": 62,
+   "attackSpeed": 0.65,
+   "attackRange": 125,
+   "moveSpeed": 350
+  }
+ },
+ {
+  "id": "Urgot",
+  "name": "Urgot",
+  "title": "the Dreadnought",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "Zaun",
+  "releaseDate": "2010-08-24",
+  "skins": 8,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 655,
+   "hpPerLevel": 102,
+   "mana": 340,
+   "armor": 36,
+   "magicResist": 32,
+   "attackDamage": 63,
+   "attackSpeed": 0.625,
+   "attackRange": 350,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Varus",
+  "name": "Varus",
+  "title": "the Arrow of Retribution",
+  "tags": [
+   "Marksman",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Ionia",
+  "releaseDate": "2012-05-08",
+  "skins": 15,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 600,
+   "hpPerLevel": 105,
+   "mana": 320,
+   "armor": 24,
+   "magicResist": 33,
+   "attackDamage": 59,
+   "attackSpeed": 0.658,
+   "attackRange": 575,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Vayne",
+  "name": "Vayne",
+  "title": "the Night Hunter",
+  "tags": [
+   "Marksman",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Demacia",
+  "releaseDate": "2011-05-10",
+  "skins": 19,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 580,
+   "hpPerLevel": 98,
+   "mana": 232,
+   "armor": 23,
+   "magicResist": 33,
+   "attackDamage": 60,
+   "attackSpeed": 0.658,
+   "attackRange": 550,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Veigar",
+  "name": "Veigar",
+  "title": "the Tiny Master of Evil",
+  "tags": [
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Bandle City",
+  "releaseDate": "2009-07-24",
+  "skins": 16,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 580,
+   "hpPerLevel": 108,
+   "mana": 490,
+   "armor": 18,
+   "magicResist": 32,
+   "attackDamage": 52,
+   "attackSpeed": 0.625,
+   "attackRange": 550,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Velkoz",
+  "name": "Vel'Koz",
+  "title": "the Eye of the Void",
+  "tags": [
+   "Mage",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "The Void",
+  "releaseDate": "2014-02-27",
+  "skins": 7,
+  "blueEssence": 1618,
+  "rp": 880,
+  "stats": {
+   "hp": 590,
+   "hpPerLevel": 102,
+   "mana": 469,
+   "armor": 22,
+   "magicResist": 30,
+   "attackDamage": 55,
+   "attackSpeed": 0.643,
+   "attackRange": 525,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Vex",
+  "name": "Vex",
+  "title": "the Gloomist",
+  "tags": [
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Shadow Isles",
+  "releaseDate": "2021-09-23",
+  "skins": 4,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 590,
+   "hpPerLevel": 104,
+   "mana": 490,
+   "armor": 23,
+   "magicResist": 28,
+   "attackDamage": 54,
+   "attackSpeed": 0.669,
+   "attackRange": 550,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Vi",
+  "name": "Vi",
+  "title": "the Piltover Enforcer",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "Mana",
+  "region": "Piltover",
+  "releaseDate": "2012-12-19",
+  "skins": 13,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 655,
+   "hpPerLevel": 105,
+   "mana": 295,
+   "armor": 30,
+   "magicResist": 32,
+   "attackDamage": 61,
+   "attackSpeed": 0.644,
+   "attackRange": 125,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Viego",
+  "name": "Viego",
+  "title": "The Ruined King",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "None",
+  "region": "Shadow Isles",
+  "releaseDate": "2021-01-21",
+  "skins": 7,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 630,
+   "hpPerLevel": 109,
+   "mana": 10000,
+   "armor": 34,
+   "magicResist": 32,
+   "attackDamage": 57,
+   "attackSpeed": 0.658,
+   "attackRange": 200,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Viktor",
+  "name": "Viktor",
+  "title": "the Herald of the Arcane",
+  "tags": [
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Zaun",
+  "releaseDate": "2011-12-29",
+  "skins": 8,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 600,
+   "hpPerLevel": 105,
+   "mana": 405,
+   "armor": 23,
+   "magicResist": 30,
+   "attackDamage": 53,
+   "attackSpeed": 0.658,
+   "attackRange": 525,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Vladimir",
+  "name": "Vladimir",
+  "title": "the Crimson Reaper",
+  "tags": [
+   "Mage",
+   "Fighter"
+  ],
+  "resource": "Crimson Rush",
+  "region": "Noxus",
+  "releaseDate": "2010-07-27",
+  "skins": 14,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 600,
+   "hpPerLevel": 110,
+   "mana": 2,
+   "armor": 24,
+   "magicResist": 30,
+   "attackDamage": 55,
+   "attackSpeed": 0.658,
+   "attackRange": 450,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Volibear",
+  "name": "Volibear",
+  "title": "the Relentless Storm",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "The Freljord",
+  "releaseDate": "2011-11-29",
+  "skins": 11,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 650,
+   "hpPerLevel": 104,
+   "mana": 350,
+   "armor": 35,
+   "magicResist": 32,
+   "attackDamage": 65,
+   "attackSpeed": 0.625,
+   "attackRange": 150,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Warwick",
+  "name": "Warwick",
+  "title": "the Uncaged Wrath of Zaun",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "Zaun",
+  "releaseDate": "2009-02-21",
+  "skins": 16,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 620,
+   "hpPerLevel": 99,
+   "mana": 280,
+   "armor": 33,
+   "magicResist": 32,
+   "attackDamage": 65,
+   "attackSpeed": 0.638,
+   "attackRange": 125,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "MonkeyKing",
+  "name": "Wukong",
+  "title": "the Monkey King",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "Ionia",
+  "releaseDate": "2011-07-26",
+  "skins": 9,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 610,
+   "hpPerLevel": 99,
+   "mana": 330,
+   "armor": 31,
+   "magicResist": 28,
+   "attackDamage": 66,
+   "attackSpeed": 0.69,
+   "attackRange": 175,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Xayah",
+  "name": "Xayah",
+  "title": "the Rebel",
+  "tags": [
+   "Marksman"
+  ],
+  "resource": "Mana",
+  "region": "Ionia",
+  "releaseDate": "2017-04-19",
+  "skins": 12,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 630,
+   "hpPerLevel": 107,
+   "mana": 340,
+   "armor": 25,
+   "magicResist": 33,
+   "attackDamage": 60,
+   "attackSpeed": 0.658,
+   "attackRange": 525,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Xerath",
+  "name": "Xerath",
+  "title": "the Magus Ascendant",
+  "tags": [
+   "Mage",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Shurima",
+  "releaseDate": "2011-10-05",
+  "skins": 9,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 575,
+   "hpPerLevel": 106,
+   "mana": 400,
+   "armor": 22,
+   "magicResist": 30,
+   "attackDamage": 55,
+   "attackSpeed": 0.658,
+   "attackRange": 525,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "XinZhao",
+  "name": "Xin Zhao",
+  "title": "the Seneschal of Demacia",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "Demacia",
+  "releaseDate": "2010-07-13",
+  "skins": 12,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 620,
+   "hpPerLevel": 106,
+   "mana": 274,
+   "armor": 35,
+   "magicResist": 32,
+   "attackDamage": 63,
+   "attackSpeed": 0.645,
+   "attackRange": 175,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Yasuo",
+  "name": "Yasuo",
+  "title": "the Unforgiven",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "Flow",
+  "region": "Ionia",
+  "releaseDate": "2013-12-13",
+  "skins": 19,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 590,
+   "hpPerLevel": 110,
+   "mana": 100,
+   "armor": 32,
+   "magicResist": 32,
+   "attackDamage": 60,
+   "attackSpeed": 0.697,
+   "attackRange": 175,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Yone",
+  "name": "Yone",
+  "title": "the Unforgotten",
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ],
+  "resource": "Flow",
+  "region": "Ionia",
+  "releaseDate": "2020-08-06",
+  "skins": 12,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 620,
+   "hpPerLevel": 105,
+   "mana": 500,
+   "armor": 33,
+   "magicResist": 32,
+   "attackDamage": 62,
+   "attackSpeed": 0.625,
+   "attackRange": 175,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Yorick",
+  "name": "Yorick",
+  "title": "Shepherd of Souls",
+  "tags": [
+   "Fighter",
+   "Tank"
+  ],
+  "resource": "Mana",
+  "region": "Shadow Isles",
+  "releaseDate": "2011-06-22",
+  "skins": 10,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 650,
+   "hpPerLevel": 114,
+   "mana": 300,
+   "armor": 36,
+   "magicResist": 32,
+   "attackDamage": 62,
+   "attackSpeed": 0.625,
+   "attackRange": 175,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Yunara",
+  "name": "Yunara",
+  "title": "the Unbroken Faith",
+  "tags": [
+   "Marksman"
+  ],
+  "resource": "Mana",
+  "region": "Ionia",
+  "releaseDate": "2025-07-16",
+  "skins": 2,
+  "blueEssence": 3150,
+  "rp": 975,
+  "stats": {
+   "hp": 590,
+   "hpPerLevel": 110,
+   "mana": 275,
+   "armor": 25,
+   "magicResist": 33,
+   "attackDamage": 55,
+   "attackSpeed": 0.65,
+   "attackRange": 575,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "Yuumi",
+  "name": "Yuumi",
+  "title": "the Magical Cat",
+  "tags": [
+   "Support",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Bandle City",
+  "releaseDate": "2019-05-14",
+  "skins": 10,
+  "blueEssence": 225,
+  "rp": 260,
+  "stats": {
+   "hp": 500,
+   "hpPerLevel": 69,
+   "mana": 440,
+   "armor": 25,
+   "magicResist": 25,
+   "attackDamage": 49,
+   "attackSpeed": 0.625,
+   "attackRange": 425,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Zaahen",
+  "name": "Zaahen",
+  "title": "The Unsundered",
+  "tags": [
+   "Fighter"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2025-11-19",
+  "skins": 1,
+  "blueEssence": 3150,
+  "rp": 975,
+  "stats": {
+   "hp": 640,
+   "hpPerLevel": 114,
+   "mana": 350,
+   "armor": 36,
+   "magicResist": 32,
+   "attackDamage": 63,
+   "attackSpeed": 0.625,
+   "attackRange": 175,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Zac",
+  "name": "Zac",
+  "title": "the Secret Weapon",
+  "tags": [
+   "Tank",
+   "Fighter"
+  ],
+  "resource": "None",
+  "region": "Zaun",
+  "releaseDate": "2013-03-29",
+  "skins": 7,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 685,
+   "hpPerLevel": 109,
+   "mana": 0,
+   "armor": 33,
+   "magicResist": 32,
+   "attackDamage": 60,
+   "attackSpeed": 0.736,
+   "attackRange": 175,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Zed",
+  "name": "Zed",
+  "title": "the Master of Shadows",
+  "tags": [
+   "Assassin"
+  ],
+  "resource": "Energy",
+  "region": "Ionia",
+  "releaseDate": "2012-11-13",
+  "skins": 14,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 654,
+   "hpPerLevel": 99,
+   "mana": 200,
+   "armor": 32,
+   "magicResist": 29,
+   "attackDamage": 63,
+   "attackSpeed": 0.651,
+   "attackRange": 125,
+   "moveSpeed": 345
+  }
+ },
+ {
+  "id": "Zeri",
+  "name": "Zeri",
+  "title": "The Spark of Zaun",
+  "tags": [
+   "Marksman"
+  ],
+  "resource": "Mana",
+  "region": "Zaun",
+  "releaseDate": "2022-01-20",
+  "skins": 6,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 600,
+   "hpPerLevel": 110,
+   "mana": 250,
+   "armor": 24,
+   "magicResist": 33,
+   "attackDamage": 56,
+   "attackSpeed": 0.658,
+   "attackRange": 550,
+   "moveSpeed": 330
+  }
+ },
+ {
+  "id": "Ziggs",
+  "name": "Ziggs",
+  "title": "the Hexplosives Expert",
+  "tags": [
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Zaun",
+  "releaseDate": "2012-02-01",
+  "skins": 12,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 606,
+   "hpPerLevel": 106,
+   "mana": 420,
+   "armor": 21,
+   "magicResist": 30,
+   "attackDamage": 55,
+   "attackSpeed": 0.656,
+   "attackRange": 550,
+   "moveSpeed": 325
+  }
+ },
+ {
+  "id": "Zilean",
+  "name": "Zilean",
+  "title": "the Chronokeeper",
+  "tags": [
+   "Support",
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Runeterra",
+  "releaseDate": "2009-04-18",
+  "skins": 8,
+  "blueEssence": 675,
+  "rp": 585,
+  "stats": {
+   "hp": 574,
+   "hpPerLevel": 96,
+   "mana": 452,
+   "armor": 24,
+   "magicResist": 30,
+   "attackDamage": 52,
+   "attackSpeed": 0.658,
+   "attackRange": 550,
+   "moveSpeed": 335
+  }
+ },
+ {
+  "id": "Zoe",
+  "name": "Zoe",
+  "title": "the Aspect of Twilight",
+  "tags": [
+   "Mage"
+  ],
+  "resource": "Mana",
+  "region": "Targon",
+  "releaseDate": "2017-11-21",
+  "skins": 10,
+  "blueEssence": 2400,
+  "rp": 880,
+  "stats": {
+   "hp": 630,
+   "hpPerLevel": 106,
+   "mana": 425,
+   "armor": 21,
+   "magicResist": 30,
+   "attackDamage": 58,
+   "attackSpeed": 0.658,
+   "attackRange": 550,
+   "moveSpeed": 340
+  }
+ },
+ {
+  "id": "Zyra",
+  "name": "Zyra",
+  "title": "Rise of the Thorns",
+  "tags": [
+   "Mage",
+   "Support"
+  ],
+  "resource": "Mana",
+  "region": "Ixtal",
+  "releaseDate": "2012-07-24",
+  "skins": 12,
+  "blueEssence": 1575,
+  "rp": 790,
+  "stats": {
+   "hp": 574,
+   "hpPerLevel": 93,
+   "mana": 418,
+   "armor": 29,
+   "magicResist": 30,
+   "attackDamage": 53,
+   "attackSpeed": 0.681,
+   "attackRange": 575,
+   "moveSpeed": 340
+  }
+ }
+]

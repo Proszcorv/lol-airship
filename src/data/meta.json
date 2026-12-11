@@ -1,0 +1,34 @@
+{
+ "patch": "16.24.1",
+ "fetchedAt": "2026-12-11",
+ "counts": {
+  "champions": 173,
+  "items": 199
+ },
+ "sources": {
+  "dataDragon": {
+   "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/",
+   "fields": [
+    "champion name, title, tags, resource, stats, skins",
+    "item name, gold, tags, recipe, stats"
+   ],
+   "note": "Riot Games. Not endorsed by Riot Games."
+  },
+  "leagueWiki": {
+   "url": "https://wiki.leagueoflegends.com/en-us/Module:ChampionData/data",
+   "fields": [
+    "champion releaseDate",
+    "champion blueEssence",
+    "champion rp"
+   ],
+   "license": "CC BY-SA 3.0"
+  },
+  "riotUniverse": {
+   "url": "https://universe-meeps.leagueoflegends.com/v1/en_us/search/index.json",
+   "fields": [
+    "champion region"
+   ],
+   "note": "'Unaffiliated' champions are stored as 'Runeterra'."
+  }
+ }
+}
