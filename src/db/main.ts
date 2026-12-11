@@ -6,6 +6,8 @@
 import './db.css';
 import { champions, items, lore, meta, type Champion, type Item } from '../data';
 import { normalize } from '../game/search';
+import { CATEGORY_BLOCK } from '../game/state';
+import { canName, CATEGORIES, CLOSEST_TEMPLATES, scaleOf, valuesOf } from '../puzzles/templates';
 import { el } from '../ui/dom';
 
 const CDN = `https://ddragon.leagueoflegends.com/cdn/${meta.patch}/img`;
@@ -93,6 +95,7 @@ const ITEM_COLS: Column<Item>[] = [
       return d;
     },
   },
+  { key: 'mode', label: 'Mód', value: (i) => i.mode },
   { key: 'gold', label: 'Ár', value: (i) => i.gold, render: (i) => num.format(i.gold), num: true },
   { key: 'base', label: 'Kombinálás', value: (i) => i.goldBase, render: (i) => num.format(i.goldBase), num: true },
   { key: 'sell', label: 'Eladás', value: (i) => i.sell, render: (i) => num.format(i.sell), num: true },
@@ -102,15 +105,16 @@ const ITEM_COLS: Column<Item>[] = [
 
 // ------------------------------------------------------------------ state
 
-type Tab = 'champions' | 'items';
+type Tab = 'champions' | 'items' | 'questions';
 const state = {
   tab: 'champions' as Tab,
   q: '',
   region: '',
   role: '',
   tag: '',
+  mode: '',
   hideConsumables: true,
-  sort: { champions: { key: 'name', dir: 1 }, items: { key: 'gold', dir: -1 } } as Record<Tab, { key: string; dir: number }>,
+  sort: { champions: { key: 'name', dir: 1 }, items: { key: 'gold', dir: -1 }, questions: { key: '', dir: 1 } } as Record<Tab, { key: string; dir: number }>,
   selected: null as string | null,
 };
 
@@ -137,6 +141,11 @@ function select(label: string, options: string[], value: string, onChange: (v: s
 }
 
 function renderTools(): void {
+  if (state.tab === 'questions') {
+    tools.replaceChildren(el('p', 'hint',
+      `${CATEGORIES.length} kategória, ${CLOSEST_TEMPLATES.length} kérdéstípus. Egy napi kör (${CATEGORY_BLOCK} kérdés) minden kérdése más kategóriából jön; a „Nevezd meg” és a „Mennyi?” körök váltakoznak.`));
+    return;
+  }
   const search = el('input', 'search');
   search.type = 'search';
   search.placeholder = state.tab === 'champions' ? 'Keresés név vagy cím szerint…' : 'Keresés név szerint…';
@@ -158,6 +167,7 @@ function renderTools(): void {
     box.checked = state.hideConsumables;
     box.addEventListener('change', () => { state.hideConsumables = box.checked; renderTable(); });
     cb.append(box, el('span', '', 'Fogyóeszközök elrejtése'));
+    parts.push(select('Mód', ['SR', 'ARAM', 'Arena'], state.mode, (v) => { state.mode = v; renderTable(); }));
     parts.push(select('Kategória', uniq(items.flatMap((i) => i.tags)), state.tag, (v) => { state.tag = v; renderTable(); }), cb);
   }
   parts.push(el('span', 'count', ''));
@@ -175,10 +185,41 @@ function rows(): (Champion | Item)[] {
   return items.filter((i) =>
     (!q || normalize(i.name).includes(q)) &&
     (!state.tag || i.tags.includes(state.tag)) &&
+    (!state.mode || i.mode === state.mode) &&
     (!state.hideConsumables || !i.consumable));
 }
 
+/** The question catalogue: every category and template, with a sample question. */
+function renderQuestions(): void {
+  const head = el('tr');
+  for (const h of ['Kategória', 'Típus', '„Nevezd meg” kérdés', '„Mennyi?” példa', 'Alanyok', 'Pontozási skála', 'Megjegyzés']) head.append(el('th', '', h));
+  const thead = el('thead');
+  thead.append(head);
+  const tbody = el('tbody');
+  for (const cat of CATEGORIES) {
+    for (const t of CLOSEST_TEMPLATES.filter((x) => x.category === cat)) {
+      const subjects = valuesOf(t, true);
+      const sample = subjects[Math.floor(subjects.length / 2)];
+      const tr = el('tr');
+      const scale = t.scaleFor ? `arányos (pl. ${dec.format(scaleOf(t, sample.value))} ${t.unit} ennél: ${t.format(sample.value)})` : `${dec.format(t.scale)} ${t.unit}`;
+      for (const cell of [
+        cat,
+        canName(t) ? 'Nevezd meg + Mennyi?' : 'csak Mennyi?',
+        canName(t) ? t.question : '–',
+        `${t.ask(sample.name)} → ${t.format(sample.value)}`,
+        num.format(subjects.length),
+        scale,
+        t.note ?? '',
+      ]) tr.append(el('td', '', cell));
+      tbody.append(tr);
+    }
+  }
+  table.replaceChildren(thead, tbody);
+  detail.hidden = true;
+}
+
 function renderTable(): void {
+  if (state.tab === 'questions') return renderQuestions();
   const cols = (state.tab === 'champions' ? CHAMP_COLS : ITEM_COLS) as Column<Champion | Item>[];
   const sort = state.sort[state.tab];
   const col = cols.find((c) => c.key === sort.key) ?? cols[0];
@@ -303,6 +344,7 @@ function showDetail(r: Champion | Item): void {
       ['Teljes ár', `${num.format(i.gold)} gold`],
       ['Kombinálás', `${num.format(i.goldBase)} gold`],
       ['Eladás', `${num.format(i.sell)} gold`],
+      ['Mód', i.mode === 'SR' ? "Summoner's Rift" : i.mode],
       ['Kategóriák', i.tags.join(', ') || '–'],
       ['Fogyóeszköz', i.consumable ? 'igen' : 'nem'],
     ])];

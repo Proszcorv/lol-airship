@@ -30,6 +30,8 @@ export interface Champion {
 export interface Item {
   id: string;
   name: string;
+  /** Where it is bought: Summoner's Rift, or (for mode-only items) ARAM / Arena. */
+  mode: 'SR' | 'ARAM' | 'Arena';
   /** Total cost in gold. */
   gold: number;
   /** Combine cost on top of the components. */

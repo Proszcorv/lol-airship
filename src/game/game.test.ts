@@ -5,7 +5,7 @@ import { canName, CLOSEST_TEMPLATES, valuesOf, type NameableTemplate } from '../
 import { mulberry32 } from '../render/random';
 import { bandFor, climbFor, CLIMB, nextCombo } from './scoring';
 import { NameIndex, normalize } from './search';
-import { DAILY_ROUNDS, ENDLESS_START, Game, RoundSource, SINK, sinkRate } from './state';
+import { CATEGORY_BLOCK, DAILY_ROUNDS, ENDLESS_START, Game, RoundSource, SINK, sinkRate } from './state';
 
 const tpl = (id: string) => CLOSEST_TEMPLATES.find((t) => t.id === id)!;
 const nameable = (id: string) => tpl(id) as NameableTemplate;
@@ -213,5 +213,24 @@ describe('Game', () => {
       n++;
     }
     expect(n).toBe(Math.ceil(ENDLESS_START / -CLIMB.miss));
+  });
+});
+
+describe('categories', () => {
+  it('a daily never repeats a category, and move speed is never a name round', () => {
+    for (let seed = 1; seed <= 60; seed++) {
+      const src = new RoundSource(mulberry32(seed));
+      const rounds = Array.from({ length: CATEGORY_BLOCK }, (_, i) => src.get(i));
+      const cats = rounds.map((r) => r.template.category);
+      expect(new Set(cats).size, cats.join()).toBe(CATEGORY_BLOCK);
+      for (const r of rounds) if (r.kind === 'name') expect(r.template.id).not.toBe('champ-ms');
+    }
+  });
+
+  it('item stats count a missing stat as 0', () => {
+    const armor = valuesOf(tpl('item-armor'));
+    expect(armor.find((s) => s.name === 'Thornmail')?.value).toBeGreaterThan(0);
+    expect(armor.find((s) => s.name === 'Infinity Edge')?.value).toBe(0);
+    expect(valuesOf(tpl('item-armor'), true).every((s) => s.value > 0)).toBe(true);
   });
 });

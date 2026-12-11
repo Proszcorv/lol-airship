@@ -2,6 +2,7 @@
  {
   "id": "8020",
   "name": "Abyssal Mask",
+  "mode": "SR",
   "gold": 2650,
   "goldBase": 1000,
   "sell": 1855,
@@ -26,6 +27,7 @@
  {
   "id": "2522",
   "name": "Actualizer",
+  "mode": "SR",
   "gold": 2800,
   "goldBase": 750,
   "sell": 1960,
@@ -48,6 +50,7 @@
  {
   "id": "3113",
   "name": "Aether Wisp",
+  "mode": "SR",
   "gold": 900,
   "goldBase": 500,
   "sell": 630,
@@ -68,6 +71,7 @@
  {
   "id": "1052",
   "name": "Amplifying Tome",
+  "mode": "SR",
   "gold": 400,
   "goldBase": 400,
   "sell": 280,
@@ -82,8 +86,29 @@
   }
  },
  {
+  "id": "228001",
+  "name": "Anathema's Chains",
+  "mode": "Arena",
+  "gold": 2500,
+  "goldBase": 2500,
+  "sell": 1250,
+  "tags": [
+   "Health",
+   "Active",
+   "CooldownReduction",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 650
+  }
+ },
+ {
   "id": "3003",
   "name": "Archangel's Staff",
+  "mode": "SR",
   "gold": 2900,
   "goldBase": 450,
   "sell": 2030,
@@ -107,6 +132,7 @@
  {
   "id": "3504",
   "name": "Ardent Censer",
+  "mode": "SR",
   "gold": 2200,
   "goldBase": 700,
   "sell": 1540,
@@ -130,6 +156,7 @@
  {
   "id": "3174",
   "name": "Armored Advance",
+  "mode": "SR",
   "gold": 1200,
   "goldBase": 0,
   "sell": 840,
@@ -148,8 +175,29 @@
   }
  },
  {
+  "id": "223039",
+  "name": "Atma's Reckoning",
+  "mode": "Arena",
+  "gold": 2500,
+  "goldBase": 2500,
+  "sell": 1250,
+  "tags": [
+   "Health",
+   "CriticalStrike",
+   "Lane"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 700,
+   "FlatCritChanceMod": 0.2
+  }
+ },
+ {
   "id": "6696",
   "name": "Axiom Arc",
+  "mode": "SR",
   "gold": 2750,
   "goldBase": 363,
   "sell": 1925,
@@ -171,6 +219,7 @@
  {
   "id": "1038",
   "name": "B. F. Sword",
+  "mode": "SR",
   "gold": 1300,
   "goldBase": 1300,
   "sell": 910,
@@ -187,6 +236,7 @@
  {
   "id": "6660",
   "name": "Bami's Cinder",
+  "mode": "SR",
   "gold": 900,
   "goldBase": 250,
   "sell": 630,
@@ -207,6 +257,7 @@
  {
   "id": "4642",
   "name": "Bandleglass Mirror",
+  "mode": "SR",
   "gold": 900,
   "goldBase": 50,
   "sell": 630,
@@ -230,6 +281,7 @@
  {
   "id": "2524",
   "name": "Bandlepipes",
+  "mode": "SR",
   "gold": 2300,
   "goldBase": 800,
   "sell": 1610,
@@ -257,6 +309,7 @@
  {
   "id": "3102",
   "name": "Banshee's Veil",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 200,
   "sell": 2100,
@@ -278,6 +331,7 @@
  {
   "id": "2520",
   "name": "Bastionbreaker",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 663,
   "sell": 2100,
@@ -299,6 +353,7 @@
  {
   "id": "3006",
   "name": "Berserker's Greaves",
+  "mode": "SR",
   "gold": 1100,
   "goldBase": 300,
   "sell": 770,
@@ -321,6 +376,7 @@
  {
   "id": "3071",
   "name": "Black Cleaver",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 225,
   "sell": 2100,
@@ -346,8 +402,29 @@
   }
  },
  {
+  "id": "447122",
+  "name": "Black Hole Gauntlet",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "SpellBlock",
+   "AttackSpeed",
+   "OnHit",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 900
+  }
+ },
+ {
   "id": "2503",
   "name": "Blackfire Torch",
+  "mode": "SR",
   "gold": 2800,
   "goldBase": 700,
   "sell": 1960,
@@ -371,6 +448,7 @@
  {
   "id": "3153",
   "name": "Blade of The Ruined King",
+  "mode": "SR",
   "gold": 3200,
   "goldBase": 725,
   "sell": 2240,
@@ -397,6 +475,7 @@
  {
   "id": "1026",
   "name": "Blasting Wand",
+  "mode": "SR",
   "gold": 850,
   "goldBase": 850,
   "sell": 595,
@@ -413,6 +492,7 @@
  {
   "id": "4630",
   "name": "Blighting Jewel",
+  "mode": "SR",
   "gold": 1100,
   "goldBase": 700,
   "sell": 770,
@@ -432,6 +512,7 @@
  {
   "id": "8010",
   "name": "Bloodletter's Curse",
+  "mode": "SR",
   "gold": 2900,
   "goldBase": 750,
   "sell": 2030,
@@ -455,6 +536,7 @@
  {
   "id": "3072",
   "name": "Bloodthirster",
+  "mode": "SR",
   "gold": 3400,
   "goldBase": 325,
   "sell": 2380,
@@ -477,6 +559,7 @@
  {
   "id": "1001",
   "name": "Boots",
+  "mode": "SR",
   "gold": 300,
   "goldBase": 300,
   "sell": 210,
@@ -493,6 +576,7 @@
  {
   "id": "3009",
   "name": "Boots of Swiftness",
+  "mode": "SR",
   "gold": 1000,
   "goldBase": 700,
   "sell": 700,
@@ -511,6 +595,7 @@
  {
   "id": "3076",
   "name": "Bramble Vest",
+  "mode": "SR",
   "gold": 800,
   "goldBase": 200,
   "sell": 560,
@@ -530,6 +615,7 @@
  {
   "id": "2141",
   "name": "Cappa Juice",
+  "mode": "SR",
   "gold": 300,
   "goldBase": 300,
   "sell": 300,
@@ -545,6 +631,7 @@
  {
   "id": "3803",
   "name": "Catalyst of Aeons",
+  "mode": "SR",
   "gold": 1300,
   "goldBase": 200,
   "sell": 910,
@@ -569,6 +656,7 @@
  {
   "id": "3133",
   "name": "Caulfield's Warhammer",
+  "mode": "SR",
   "gold": 1050,
   "goldBase": 100,
   "sell": 735,
@@ -591,6 +679,7 @@
  {
   "id": "1031",
   "name": "Chain Vest",
+  "mode": "SR",
   "gold": 800,
   "goldBase": 500,
   "sell": 560,
@@ -609,6 +698,7 @@
  {
   "id": "3173",
   "name": "Chainlaced Crushers",
+  "mode": "SR",
   "gold": 1250,
   "goldBase": 0,
   "sell": 875,
@@ -631,6 +721,7 @@
  {
   "id": "6609",
   "name": "Chempunk Chainsword",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 250,
   "sell": 2100,
@@ -655,6 +746,7 @@
  {
   "id": "1018",
   "name": "Cloak of Agility",
+  "mode": "SR",
   "gold": 600,
   "goldBase": 600,
   "sell": 420,
@@ -669,8 +761,28 @@
   }
  },
  {
+  "id": "443059",
+  "name": "Cloak of Starry Night",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "SpellBlock"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatSpellBlockMod": 100,
+   "FlatHPPoolMod": 300
+  }
+ },
+ {
   "id": "1029",
   "name": "Cloth Armor",
+  "mode": "SR",
   "gold": 300,
   "goldBase": 300,
   "sell": 210,
@@ -687,6 +799,7 @@
  {
   "id": "2055",
   "name": "Control Ward",
+  "mode": "SR",
   "gold": 75,
   "goldBase": 75,
   "sell": 30,
@@ -704,6 +817,7 @@
  {
   "id": "4629",
   "name": "Cosmic Drive",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 450,
   "sell": 2100,
@@ -729,6 +843,7 @@
  {
   "id": "3171",
   "name": "Crimson Lucidity",
+  "mode": "SR",
   "gold": 900,
   "goldBase": 0,
   "sell": 630,
@@ -746,8 +861,52 @@
   }
  },
  {
+  "id": "444644",
+  "name": "Crown of the Shattered Queen",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "SpellDamage",
+   "Mana",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatMPPoolMod": 600,
+   "FlatHPPoolMod": 350,
+   "FlatMagicDamageMod": 85
+  }
+ },
+ {
+  "id": "447109",
+  "name": "Cruelty",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Armor",
+   "SpellDamage",
+   "MagicResist"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatSpellBlockMod": 30,
+   "FlatMagicDamageMod": 80,
+   "FlatArmorMod": 30
+  }
+ },
+ {
   "id": "3137",
   "name": "Cryptbloom",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 200,
   "sell": 2100,
@@ -770,6 +929,7 @@
  {
   "id": "3801",
   "name": "Crystalline Bracer",
+  "mode": "SR",
   "gold": 800,
   "goldBase": 100,
   "sell": 560,
@@ -790,6 +950,7 @@
  {
   "id": "1083",
   "name": "Cull",
+  "mode": "SR",
   "gold": 450,
   "goldBase": 450,
   "sell": 180,
@@ -808,6 +969,7 @@
  {
   "id": "1042",
   "name": "Dagger",
+  "mode": "SR",
   "gold": 250,
   "goldBase": 250,
   "sell": 175,
@@ -824,6 +986,7 @@
  {
   "id": "1082",
   "name": "Dark Seal",
+  "mode": "SR",
   "gold": 350,
   "goldBase": 350,
   "sell": 140,
@@ -841,8 +1004,30 @@
   }
  },
  {
+  "id": "443054",
+  "name": "Darksteel Talons",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Armor",
+   "AttackSpeed",
+   "NonbootsMovement"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatArmorMod": 55,
+   "PercentAttackSpeedMod": 0.5,
+   "PercentMovementSpeedMod": 0.05
+  }
+ },
+ {
   "id": "6621",
   "name": "Dawncore",
+  "mode": "SR",
   "gold": 2500,
   "goldBase": 450,
   "sell": 1750,
@@ -864,6 +1049,7 @@
  {
   "id": "3742",
   "name": "Dead Man's Plate",
+  "mode": "SR",
   "gold": 2900,
   "goldBase": 900,
   "sell": 2030,
@@ -889,6 +1075,7 @@
  {
   "id": "6333",
   "name": "Death's Dance",
+  "mode": "SR",
   "gold": 3300,
   "goldBase": 275,
   "sell": 2310,
@@ -910,8 +1097,132 @@
   }
  },
  {
+  "id": "447107",
+  "name": "Decapitator",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Damage",
+   "AttackSpeed",
+   "SpellDamage",
+   "NonbootsMovement"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "PercentAttackSpeedMod": 0.5,
+   "PercentMovementSpeedMod": 0.08
+  }
+ },
+ {
+  "id": "443056",
+  "name": "Demon King's Crown",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "Armor",
+   "Damage",
+   "AttackSpeed",
+   "SpellDamage",
+   "MagicResist",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {}
+ },
+ {
+  "id": "444637",
+  "name": "Demonic Embrace",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "SpellDamage"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 700,
+   "FlatMagicDamageMod": 80
+  }
+ },
+ {
+  "id": "447113",
+  "name": "Detonation Orb",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "SpellDamage",
+   "Mana",
+   "MagicPenetration"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatMPPoolMod": 600,
+   "FlatMagicDamageMod": 90
+  }
+ },
+ {
+  "id": "447120",
+  "name": "Diamond-Tipped Spear",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Damage",
+   "AttackSpeed"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "PercentAttackSpeedMod": 0.4
+  }
+ },
+ {
+  "id": "446632",
+  "name": "Divine Sunderer",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "Damage",
+   "CooldownReduction",
+   "OnHit",
+   "MagicPenetration",
+   "ArmorPenetration",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 350,
+   "FlatPhysicalDamageMod": 55
+  }
+ },
+ {
   "id": "1055",
   "name": "Doran's Blade",
+  "mode": "SR",
   "gold": 450,
   "goldBase": 450,
   "sell": 180,
@@ -933,6 +1244,7 @@
  {
   "id": "1086",
   "name": "Doran's Bow",
+  "mode": "SR",
   "gold": 400,
   "goldBase": 400,
   "sell": 160,
@@ -953,6 +1265,7 @@
  {
   "id": "1120",
   "name": "Doran's Helm",
+  "mode": "SR",
   "gold": 450,
   "goldBase": 450,
   "sell": 180,
@@ -974,6 +1287,7 @@
  {
   "id": "1056",
   "name": "Doran's Ring",
+  "mode": "SR",
   "gold": 400,
   "goldBase": 400,
   "sell": 160,
@@ -994,6 +1308,7 @@
  {
   "id": "1054",
   "name": "Doran's Shield",
+  "mode": "SR",
   "gold": 450,
   "goldBase": 450,
   "sell": 180,
@@ -1011,8 +1326,30 @@
   }
  },
  {
+  "id": "447106",
+  "name": "Dragonheart",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "HealthRegen",
+   "Armor",
+   "Damage",
+   "AttackSpeed",
+   "MagicResist",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {}
+ },
+ {
   "id": "2510",
   "name": "Dusk and Dawn",
+  "mode": "SR",
   "gold": 3100,
   "goldBase": 300,
   "sell": 2170,
@@ -1038,8 +1375,31 @@
   }
  },
  {
+  "id": "446691",
+  "name": "Duskblade of Draktharr",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Damage",
+   "Stealth",
+   "CooldownReduction",
+   "Slow",
+   "ArmorPenetration",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatPhysicalDamageMod": 50
+  }
+ },
+ {
   "id": "6620",
   "name": "Echoes of Helia",
+  "mode": "SR",
   "gold": 2200,
   "goldBase": 500,
   "sell": 1540,
@@ -1064,6 +1424,7 @@
  {
   "id": "6692",
   "name": "Eclipse",
+  "mode": "SR",
   "gold": 2900,
   "goldBase": 625,
   "sell": 2030,
@@ -1086,6 +1447,7 @@
  {
   "id": "3814",
   "name": "Edge of Night",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 850,
   "sell": 2100,
@@ -1106,8 +1468,29 @@
   }
  },
  {
+  "id": "443063",
+  "name": "Eleisa's Miracle",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "SpellBlock",
+   "Armor",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatSpellBlockMod": 50,
+   "FlatArmorMod": 50
+  }
+ },
+ {
   "id": "2138",
   "name": "Elixir of Iron",
+  "mode": "SR",
   "gold": 500,
   "goldBase": 500,
   "sell": 200,
@@ -1125,6 +1508,7 @@
  {
   "id": "2139",
   "name": "Elixir of Sorcery",
+  "mode": "SR",
   "gold": 500,
   "goldBase": 500,
   "sell": 200,
@@ -1141,6 +1525,7 @@
  {
   "id": "2140",
   "name": "Elixir of Wrath",
+  "mode": "SR",
   "gold": 500,
   "goldBase": 500,
   "sell": 200,
@@ -1156,8 +1541,28 @@
   "stats": {}
  },
  {
+  "id": "447105",
+  "name": "Empyrean Promise",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "SpellDamage",
+   "ManaRegen",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatMagicDamageMod": 70
+  }
+ },
+ {
   "id": "2517",
   "name": "Endless Hunger",
+  "mode": "SR",
   "gold": 3100,
   "goldBase": 825,
   "sell": 2170,
@@ -1182,6 +1587,7 @@
  {
   "id": "3508",
   "name": "Essence Reaver",
+  "mode": "SR",
   "gold": 3050,
   "goldBase": 500,
   "sell": 2135,
@@ -1206,8 +1612,34 @@
   }
  },
  {
+  "id": "446656",
+  "name": "Everfrost",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "SpellDamage",
+   "Mana",
+   "Active",
+   "CooldownReduction",
+   "Slow",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatMPPoolMod": 600,
+   "FlatHPPoolMod": 250,
+   "FlatMagicDamageMod": 100
+  }
+ },
+ {
   "id": "3123",
   "name": "Executioner's Calling",
+  "mode": "SR",
   "gold": 800,
   "goldBase": 450,
   "sell": 560,
@@ -1226,6 +1658,7 @@
  {
   "id": "3073",
   "name": "Experimental Hexplate",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 500,
   "sell": 2100,
@@ -1253,6 +1686,7 @@
  {
   "id": "1004",
   "name": "Faerie Charm",
+  "mode": "SR",
   "gold": 200,
   "goldBase": 200,
   "sell": 140,
@@ -1267,6 +1701,7 @@
  {
   "id": "2508",
   "name": "Fated Ashes",
+  "mode": "SR",
   "gold": 900,
   "goldBase": 500,
   "sell": 630,
@@ -1285,6 +1720,7 @@
  {
   "id": "2512",
   "name": "Fiendhunter Bolts",
+  "mode": "SR",
   "gold": 2650,
   "goldBase": 850,
   "sell": 1855,
@@ -1309,6 +1745,7 @@
  {
   "id": "3108",
   "name": "Fiendish Codex",
+  "mode": "SR",
   "gold": 850,
   "goldBase": 200,
   "sell": 595,
@@ -1328,8 +1765,29 @@
   }
  },
  {
+  "id": "447112",
+  "name": "Flesheater",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Damage",
+   "SpellDamage",
+   "MagicPenetration",
+   "ArmorPenetration"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 500
+  }
+ },
+ {
   "id": "3114",
   "name": "Forbidden Idol",
+  "mode": "SR",
   "gold": 600,
   "goldBase": 400,
   "sell": 420,
@@ -1344,8 +1802,30 @@
   "stats": {}
  },
  {
+  "id": "443061",
+  "name": "Force Of Entropy",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "SpellBlock",
+   "Armor",
+   "CriticalStrike"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 900,
+   "FlatCritChanceMod": 0.25
+  }
+ },
+ {
   "id": "4401",
   "name": "Force of Nature",
+  "mode": "SR",
   "gold": 2800,
   "goldBase": 750,
   "sell": 1960,
@@ -1370,6 +1850,7 @@
  {
   "id": "3110",
   "name": "Frozen Heart",
+  "mode": "SR",
   "gold": 2500,
   "goldBase": 600,
   "sell": 1750,
@@ -1392,8 +1873,114 @@
   }
  },
  {
+  "id": "443055",
+  "name": "Fulmination",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Damage",
+   "AttackSpeed",
+   "NonbootsMovement"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatPhysicalDamageMod": 55,
+   "PercentAttackSpeedMod": 0.45,
+   "PercentMovementSpeedMod": 0.15
+  }
+ },
+ {
+  "id": "446671",
+  "name": "Galeforce",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Damage",
+   "CriticalStrike",
+   "AttackSpeed",
+   "Active",
+   "NonbootsMovement"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatCritChanceMod": 0.25,
+   "FlatPhysicalDamageMod": 65,
+   "PercentAttackSpeedMod": 0.3,
+   "PercentMovementSpeedMod": 0.06
+  }
+ },
+ {
+  "id": "447101",
+  "name": "Gambler's Blade",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "AttackSpeed",
+   "NonbootsMovement",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "PercentAttackSpeedMod": 0.7,
+   "PercentMovementSpeedMod": 0.08
+  }
+ },
+ {
+  "id": "443193",
+  "name": "Gargoyle Stoneplate",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "SpellBlock",
+   "Armor",
+   "Active",
+   "CooldownReduction",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatSpellBlockMod": 65,
+   "FlatArmorMod": 65,
+   "PercentMovementSpeedMod": 0.1
+  }
+ },
+ {
+  "id": "223005",
+  "name": "Ghostcrawlers",
+  "mode": "Arena",
+  "gold": 500,
+  "goldBase": 500,
+  "sell": 350,
+  "tags": [
+   "Boots"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatMovementSpeedMod": 70
+  }
+ },
+ {
   "id": "1011",
   "name": "Giant's Belt",
+  "mode": "SR",
   "gold": 900,
   "goldBase": 500,
   "sell": 630,
@@ -1412,6 +1999,7 @@
  {
   "id": "3024",
   "name": "Glacial Buckler",
+  "mode": "SR",
   "gold": 900,
   "goldBase": 50,
   "sell": 630,
@@ -1436,6 +2024,7 @@
  {
   "id": "2022",
   "name": "Glowing Mote",
+  "mode": "SR",
   "gold": 250,
   "goldBase": 250,
   "sell": 175,
@@ -1450,6 +2039,7 @@
  {
   "id": "3008",
   "name": "Gluttonous Greaves",
+  "mode": "SR",
   "gold": 1100,
   "goldBase": 800,
   "sell": 770,
@@ -1468,8 +2058,31 @@
   }
  },
  {
+  "id": "226630",
+  "name": "Goredrinker",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "Damage",
+   "Active",
+   "CooldownReduction",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 400,
+   "FlatPhysicalDamageMod": 55
+  }
+ },
+ {
   "id": "3026",
   "name": "Guardian Angel",
+  "mode": "SR",
   "gold": 3200,
   "goldBase": 800,
   "sell": 1280,
@@ -1491,6 +2104,7 @@
  {
   "id": "3124",
   "name": "Guinsoo's Rageblade",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 1025,
   "sell": 2100,
@@ -1516,6 +2130,7 @@
  {
   "id": "3172",
   "name": "Gunmetal Greaves",
+  "mode": "SR",
   "gold": 1100,
   "goldBase": 0,
   "sell": 770,
@@ -1538,6 +2153,7 @@
  {
   "id": "1102",
   "name": "Gustwalker Hatchling",
+  "mode": "SR",
   "gold": 450,
   "goldBase": 450,
   "sell": 0,
@@ -1550,8 +2166,30 @@
   "stats": {}
  },
  {
+  "id": "443069",
+  "name": "Hamstringer",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Damage",
+   "CriticalStrike",
+   "AttackSpeed"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatCritChanceMod": 0.25,
+   "FlatPhysicalDamageMod": 45,
+   "PercentAttackSpeedMod": 0.4
+  }
+ },
+ {
   "id": "3147",
   "name": "Haunting Guise",
+  "mode": "SR",
   "gold": 1300,
   "goldBase": 500,
   "sell": 910,
@@ -1573,6 +2211,7 @@
  {
   "id": "2003",
   "name": "Health Potion",
+  "mode": "SR",
   "gold": 50,
   "goldBase": 50,
   "sell": 20,
@@ -1590,6 +2229,7 @@
  {
   "id": "3051",
   "name": "Hearthbound Axe",
+  "mode": "SR",
   "gold": 1200,
   "goldBase": 250,
   "sell": 840,
@@ -1612,6 +2252,7 @@
  {
   "id": "3084",
   "name": "Heartsteel",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 400,
   "sell": 2100,
@@ -1631,8 +2272,67 @@
   }
  },
  {
+  "id": "4017",
+  "name": "Hellfire Hatchet",
+  "mode": "Arena",
+  "gold": 2500,
+  "goldBase": 2500,
+  "sell": 1250,
+  "tags": [
+   "Damage",
+   "ArmorPenetration"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatPhysicalDamageMod": 40
+  }
+ },
+ {
+  "id": "447103",
+  "name": "Hemomancer's Helm",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Damage",
+   "SpellVamp",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatPhysicalDamageMod": 70
+  }
+ },
+ {
+  "id": "443081",
+  "name": "Hexbolt Companion",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "AttackSpeed",
+   "NonbootsMovement"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatPhysicalDamageMod": 70,
+   "PercentAttackSpeedMod": 0.5,
+   "PercentMovementSpeedMod": 0.06
+  }
+ },
+ {
   "id": "3155",
   "name": "Hexdrinker",
+  "mode": "SR",
   "gold": 1300,
   "goldBase": 200,
   "sell": 910,
@@ -1655,6 +2355,7 @@
  {
   "id": "2523",
   "name": "Hexoptics C44",
+  "mode": "SR",
   "gold": 2800,
   "goldBase": 275,
   "sell": 1960,
@@ -1677,6 +2378,7 @@
  {
   "id": "3145",
   "name": "Hextech Alternator",
+  "mode": "SR",
   "gold": 1100,
   "goldBase": 300,
   "sell": 770,
@@ -1696,6 +2398,7 @@
  {
   "id": "3146",
   "name": "Hextech Gunblade",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 600,
   "sell": 2100,
@@ -1721,6 +2424,7 @@
  {
   "id": "3152",
   "name": "Hextech Rocketbelt",
+  "mode": "SR",
   "gold": 2650,
   "goldBase": 350,
   "sell": 1855,
@@ -1747,6 +2451,7 @@
  {
   "id": "6664",
   "name": "Hollow Radiance",
+  "mode": "SR",
   "gold": 2800,
   "goldBase": 650,
   "sell": 1960,
@@ -1772,6 +2477,7 @@
  {
   "id": "4628",
   "name": "Horizon Focus",
+  "mode": "SR",
   "gold": 2700,
   "goldBase": 600,
   "sell": 1890,
@@ -1793,6 +2499,7 @@
  {
   "id": "6697",
   "name": "Hubris",
+  "mode": "SR",
   "gold": 2800,
   "goldBase": 750,
   "sell": 1960,
@@ -1816,6 +2523,7 @@
  {
   "id": "3181",
   "name": "Hullbreaker",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 175,
   "sell": 2100,
@@ -1840,6 +2548,7 @@
  {
   "id": "6662",
   "name": "Iceborn Gauntlet",
+  "mode": "SR",
   "gold": 2900,
   "goldBase": 800,
   "sell": 2030,
@@ -1866,6 +2575,7 @@
  {
   "id": "3168",
   "name": "Immortal Path",
+  "mode": "SR",
   "gold": 1100,
   "goldBase": 0,
   "sell": 770,
@@ -1886,6 +2596,7 @@
  {
   "id": "6673",
   "name": "Immortal Shieldbow",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 825,
   "sell": 2100,
@@ -1907,6 +2618,7 @@
  {
   "id": "4005",
   "name": "Imperial Mandate",
+  "mode": "SR",
   "gold": 2400,
   "goldBase": 700,
   "sell": 1680,
@@ -1930,6 +2642,7 @@
  {
   "id": "3031",
   "name": "Infinity Edge",
+  "mode": "SR",
   "gold": 3500,
   "goldBase": 725,
   "sell": 2450,
@@ -1950,8 +2663,29 @@
   }
  },
  {
+  "id": "447104",
+  "name": "Innervating Locket",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "SpellDamage",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 200,
+   "FlatMagicDamageMod": 70
+  }
+ },
+ {
   "id": "3158",
   "name": "Ionian Boots of Lucidity",
+  "mode": "SR",
   "gold": 900,
   "goldBase": 350,
   "sell": 630,
@@ -1972,6 +2706,7 @@
  {
   "id": "6665",
   "name": "Jak'Sho, The Protean",
+  "mode": "SR",
   "gold": 3200,
   "goldBase": 650,
   "sell": 2240,
@@ -1997,6 +2732,7 @@
  {
   "id": "2504",
   "name": "Kaenic Rookern",
+  "mode": "SR",
   "gold": 2900,
   "goldBase": 800,
   "sell": 2030,
@@ -2019,6 +2755,7 @@
  {
   "id": "3067",
   "name": "Kindlegem",
+  "mode": "SR",
   "gold": 800,
   "goldBase": 150,
   "sell": 560,
@@ -2038,8 +2775,29 @@
   }
  },
  {
+  "id": "447116",
+  "name": "Kinkou Jitte",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "Damage",
+   "SpellDamage",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 400
+  }
+ },
+ {
   "id": "3109",
   "name": "Knight's Vow",
+  "mode": "SR",
   "gold": 2300,
   "goldBase": 400,
   "sell": 1610,
@@ -2067,6 +2825,7 @@
  {
   "id": "6672",
   "name": "Kraken Slayer",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 325,
   "sell": 2100,
@@ -2092,6 +2851,7 @@
  {
   "id": "3035",
   "name": "Last Whisper",
+  "mode": "SR",
   "gold": 1450,
   "goldBase": 750,
   "sell": 1015,
@@ -2110,8 +2870,28 @@
   }
  },
  {
+  "id": "226653",
+  "name": "Liandry's Anguish",
+  "mode": "Arena",
+  "gold": 2500,
+  "goldBase": 2500,
+  "sell": 1250,
+  "tags": [
+   "Health",
+   "SpellDamage"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 250,
+   "FlatMagicDamageMod": 50
+  }
+ },
+ {
   "id": "6653",
   "name": "Liandry's Torment",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 800,
   "sell": 2100,
@@ -2133,6 +2913,7 @@
  {
   "id": "3100",
   "name": "Lich Bane",
+  "mode": "SR",
   "gold": 2900,
   "goldBase": 250,
   "sell": 2030,
@@ -2155,8 +2936,29 @@
   }
  },
  {
+  "id": "447119",
+  "name": "Lightning Rod",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Damage",
+   "AttackSpeed"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatSpellBlockMod": 30,
+   "FlatHPPoolMod": 500,
+   "FlatArmorMod": 30
+  }
+ },
+ {
   "id": "3190",
   "name": "Locket of the Iron Solari",
+  "mode": "SR",
   "gold": 2200,
   "goldBase": 700,
   "sell": 1540,
@@ -2185,6 +2987,7 @@
  {
   "id": "1036",
   "name": "Long Sword",
+  "mode": "SR",
   "gold": 350,
   "goldBase": 350,
   "sell": 245,
@@ -2202,6 +3005,7 @@
  {
   "id": "3036",
   "name": "Lord Dominik's Regards",
+  "mode": "SR",
   "gold": 3300,
   "goldBase": 550,
   "sell": 2310,
@@ -2224,6 +3028,7 @@
  {
   "id": "3802",
   "name": "Lost Chapter",
+  "mode": "SR",
   "gold": 1200,
   "goldBase": 250,
   "sell": 840,
@@ -2249,6 +3054,7 @@
  {
   "id": "6655",
   "name": "Luden's Echo",
+  "mode": "SR",
   "gold": 2750,
   "goldBase": 450,
   "sell": 1925,
@@ -2272,6 +3078,7 @@
  {
   "id": "3118",
   "name": "Malignance",
+  "mode": "SR",
   "gold": 2700,
   "goldBase": 650,
   "sell": 1890,
@@ -2294,6 +3101,7 @@
  {
   "id": "3004",
   "name": "Manamune",
+  "mode": "SR",
   "gold": 2900,
   "goldBase": 1100,
   "sell": 2030,
@@ -2319,6 +3127,7 @@
  {
   "id": "3156",
   "name": "Maw of Malmortius",
+  "mode": "SR",
   "gold": 3100,
   "goldBase": 750,
   "sell": 2170,
@@ -2343,6 +3152,7 @@
  {
   "id": "3041",
   "name": "Mejai's Soulstealer",
+  "mode": "SR",
   "gold": 1500,
   "goldBase": 1150,
   "sell": 1050,
@@ -2364,6 +3174,7 @@
  {
   "id": "3139",
   "name": "Mercurial Scimitar",
+  "mode": "SR",
   "gold": 3200,
   "goldBase": 125,
   "sell": 2240,
@@ -2391,6 +3202,7 @@
  {
   "id": "3111",
   "name": "Mercury's Treads",
+  "mode": "SR",
   "gold": 1250,
   "goldBase": 550,
   "sell": 875,
@@ -2413,6 +3225,7 @@
  {
   "id": "3222",
   "name": "Mikael's Blessing",
+  "mode": "SR",
   "gold": 2300,
   "goldBase": 900,
   "sell": 1610,
@@ -2435,8 +3248,51 @@
   }
  },
  {
+  "id": "447100",
+  "name": "Mirage Blade",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Damage",
+   "AttackSpeed",
+   "SpellDamage",
+   "NonbootsMovement",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "PercentAttackSpeedMod": 0.6,
+   "PercentMovementSpeedMod": 0.06
+  }
+ },
+ {
+  "id": "447110",
+  "name": "Moonflair Spellblade",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "SpellDamage",
+   "Tenacity"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 400,
+   "FlatMagicDamageMod": 85
+  }
+ },
+ {
   "id": "6617",
   "name": "Moonstone Renewer",
+  "mode": "SR",
   "gold": 2200,
   "goldBase": 500,
   "sell": 1540,
@@ -2461,6 +3317,7 @@
  {
   "id": "3165",
   "name": "Morellonomicon",
+  "mode": "SR",
   "gold": 2850,
   "goldBase": 400,
   "sell": 1995,
@@ -2485,6 +3342,7 @@
  {
   "id": "3033",
   "name": "Mortal Reminder",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 150,
   "sell": 2100,
@@ -2508,6 +3366,7 @@
  {
   "id": "1103",
   "name": "Mosstomper Seedling",
+  "mode": "SR",
   "gold": 450,
   "goldBase": 450,
   "sell": 0,
@@ -2522,6 +3381,7 @@
  {
   "id": "3115",
   "name": "Nashor's Tooth",
+  "mode": "SR",
   "gold": 2900,
   "goldBase": 500,
   "sell": 2030,
@@ -2546,6 +3406,7 @@
  {
   "id": "6675",
   "name": "Navori Flickerblade",
+  "mode": "SR",
   "gold": 2650,
   "goldBase": 950,
   "sell": 1855,
@@ -2568,8 +3429,30 @@
   }
  },
  {
+  "id": "226675",
+  "name": "Navori Flickerblades",
+  "mode": "Arena",
+  "gold": 2500,
+  "goldBase": 2500,
+  "sell": 1250,
+  "tags": [
+   "CriticalStrike",
+   "AttackSpeed",
+   "NonbootsMovement"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatCritChanceMod": 0.25,
+   "PercentAttackSpeedMod": 0.4,
+   "PercentMovementSpeedMod": 0.04
+  }
+ },
+ {
   "id": "1058",
   "name": "Needlessly Large Rod",
+  "mode": "SR",
   "gold": 1200,
   "goldBase": 1200,
   "sell": 840,
@@ -2586,6 +3469,7 @@
  {
   "id": "1057",
   "name": "Negatron Cloak",
+  "mode": "SR",
   "gold": 850,
   "goldBase": 450,
   "sell": 595,
@@ -2602,8 +3486,31 @@
   }
  },
  {
+  "id": "444636",
+  "name": "Night Harvester",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "SpellDamage",
+   "CooldownReduction",
+   "NonbootsMovement",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 300,
+   "FlatMagicDamageMod": 90
+  }
+ },
+ {
   "id": "6670",
   "name": "Noonquiver",
+  "mode": "SR",
   "gold": 1300,
   "goldBase": 350,
   "sell": 910,
@@ -2625,6 +3532,7 @@
  {
   "id": "1033",
   "name": "Null-Magic Mantle",
+  "mode": "SR",
   "gold": 400,
   "goldBase": 400,
   "sell": 280,
@@ -2641,6 +3549,7 @@
  {
   "id": "3916",
   "name": "Oblivion Orb",
+  "mode": "SR",
   "gold": 800,
   "goldBase": 400,
   "sell": 560,
@@ -2657,8 +3566,29 @@
   }
  },
  {
+  "id": "226701",
+  "name": "Opportunity",
+  "mode": "Arena",
+  "gold": 2500,
+  "goldBase": 2500,
+  "sell": 1250,
+  "tags": [
+   "Damage",
+   "Active",
+   "NonbootsMovement",
+   "ArmorPenetration"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatPhysicalDamageMod": 50
+  }
+ },
+ {
   "id": "2501",
   "name": "Overlord's Bloodmail",
+  "mode": "SR",
   "gold": 3300,
   "goldBase": 1000,
   "sell": 2310,
@@ -2678,8 +3608,32 @@
   }
  },
  {
+  "id": "4015",
+  "name": "Perplexity",
+  "mode": "Arena",
+  "gold": 2500,
+  "goldBase": 2500,
+  "sell": 1250,
+  "tags": [
+   "SpellDamage",
+   "CooldownReduction",
+   "NonbootsMovement",
+   "MagicPenetration",
+   "ArmorPenetration",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatMagicDamageMod": 60,
+   "PercentMovementSpeedMod": 0.05
+  }
+ },
+ {
   "id": "3044",
   "name": "Phage",
+  "mode": "SR",
   "gold": 1100,
   "goldBase": 350,
   "sell": 770,
@@ -2702,6 +3656,7 @@
  {
   "id": "3046",
   "name": "Phantom Dancer",
+  "mode": "SR",
   "gold": 2650,
   "goldBase": 950,
   "sell": 1855,
@@ -2726,6 +3681,7 @@
  {
   "id": "1037",
   "name": "Pickaxe",
+  "mode": "SR",
   "gold": 875,
   "goldBase": 875,
   "sell": 613,
@@ -2742,6 +3698,7 @@
  {
   "id": "3047",
   "name": "Plated Steelcaps",
+  "mode": "SR",
   "gold": 1200,
   "goldBase": 600,
   "sell": 840,
@@ -2763,6 +3720,7 @@
  {
   "id": "6698",
   "name": "Profane Hydra",
+  "mode": "SR",
   "gold": 2850,
   "goldBase": 313,
   "sell": 1995,
@@ -2786,6 +3744,7 @@
  {
   "id": "2525",
   "name": "Protoplasm Harness",
+  "mode": "SR",
   "gold": 2600,
   "goldBase": 900,
   "sell": 1820,
@@ -2806,8 +3765,68 @@
   }
  },
  {
+  "id": "226693",
+  "name": "Prowler's Claw",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Damage",
+   "CooldownReduction",
+   "ArmorPenetration",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatPhysicalDamageMod": 55
+  }
+ },
+ {
+  "id": "447123",
+  "name": "Puppeteer",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "SpellDamage",
+   "ManaRegen",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "PercentAttackSpeedMod": 0.3
+  }
+ },
+ {
+  "id": "447118",
+  "name": "Pyromancer's Cloak",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "Damage",
+   "SpellDamage",
+   "SpellVamp"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 400
+  }
+ },
+ {
   "id": "3140",
   "name": "Quicksilver Sash",
+  "mode": "SR",
   "gold": 1300,
   "goldBase": 900,
   "sell": 910,
@@ -2827,6 +3846,7 @@
  {
   "id": "3089",
   "name": "Rabadon's Deathcap",
+  "mode": "SR",
   "gold": 3500,
   "goldBase": 1100,
   "sell": 2450,
@@ -2844,8 +3864,33 @@
   }
  },
  {
+  "id": "446667",
+  "name": "Radiant Virtue",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "SpellBlock",
+   "Armor",
+   "Aura",
+   "CooldownReduction",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatSpellBlockMod": 35,
+   "FlatHPPoolMod": 400,
+   "FlatArmorMod": 35
+  }
+ },
+ {
   "id": "3143",
   "name": "Randuin's Omen",
+  "mode": "SR",
   "gold": 2700,
   "goldBase": 800,
   "sell": 1890,
@@ -2869,6 +3914,7 @@
  {
   "id": "3094",
   "name": "Rapid Firecannon",
+  "mode": "SR",
   "gold": 2650,
   "goldBase": 850,
   "sell": 1855,
@@ -2892,6 +3938,7 @@
  {
   "id": "3074",
   "name": "Ravenous Hydra",
+  "mode": "SR",
   "gold": 3300,
   "goldBase": 150,
   "sell": 2310,
@@ -2915,8 +3962,52 @@
   }
  },
  {
+  "id": "447102",
+  "name": "Reality Fracture",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "AttackSpeed",
+   "SpellDamage"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 300,
+   "FlatMagicDamageMod": 80,
+   "PercentAttackSpeedMod": 0.4
+  }
+ },
+ {
+  "id": "443090",
+  "name": "Reaper's Toll",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Damage",
+   "AttackSpeed",
+   "SpellDamage",
+   "OnHit",
+   "NonbootsMovement"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "PercentAttackSpeedMod": 0.5,
+   "PercentMovementSpeedMod": 0.05
+  }
+ },
+ {
   "id": "6690",
   "name": "Rectrix",
+  "mode": "SR",
   "gold": 775,
   "goldBase": 425,
   "sell": 543,
@@ -2937,6 +4028,7 @@
  {
   "id": "1043",
   "name": "Recurve Bow",
+  "mode": "SR",
   "gold": 700,
   "goldBase": 450,
   "sell": 490,
@@ -2956,6 +4048,7 @@
  {
   "id": "3107",
   "name": "Redemption",
+  "mode": "SR",
   "gold": 2300,
   "goldBase": 850,
   "sell": 1610,
@@ -2978,6 +4071,7 @@
  {
   "id": "2031",
   "name": "Refillable Potion",
+  "mode": "SR",
   "gold": 150,
   "goldBase": 150,
   "sell": 60,
@@ -2994,8 +4088,29 @@
   "stats": {}
  },
  {
+  "id": "447115",
+  "name": "Regicide",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Damage",
+   "NonbootsMovement",
+   "ArmorPenetration"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatPhysicalDamageMod": 60,
+   "PercentMovementSpeedMod": 0.08
+  }
+ },
+ {
   "id": "1006",
   "name": "Rejuvenation Bead",
+  "mode": "SR",
   "gold": 300,
   "goldBase": 300,
   "sell": 120,
@@ -3008,8 +4123,32 @@
   "stats": {}
  },
  {
+  "id": "447114",
+  "name": "Reverberation",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "Armor",
+   "AttackSpeed",
+   "OnHit",
+   "MagicResist"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatSpellBlockMod": 35,
+   "FlatArmorMod": 35,
+   "PercentAttackSpeedMod": 0.4
+  }
+ },
+ {
   "id": "4633",
   "name": "Riftmaker",
+  "mode": "SR",
   "gold": 3100,
   "goldBase": 950,
   "sell": 2170,
@@ -3031,8 +4170,35 @@
   }
  },
  {
+  "id": "123430",
+  "name": "Rite of Ruin",
+  "mode": "ARAM",
+  "gold": 3000,
+  "goldBase": 650,
+  "sell": 2100,
+  "tags": [
+   "CriticalStrike",
+   "SpellDamage",
+   "CooldownReduction",
+   "NonbootsMovement"
+  ],
+  "from": [
+   "1018",
+   "3113",
+   "3108"
+  ],
+  "depth": 3,
+  "consumable": false,
+  "stats": {
+   "FlatMagicDamageMod": 55,
+   "FlatCritChanceMod": 0.25,
+   "PercentMovementSpeedMod": 0.04
+  }
+ },
+ {
   "id": "6657",
   "name": "Rod of Ages",
+  "mode": "SR",
   "gold": 2600,
   "goldBase": 450,
   "sell": 1820,
@@ -3058,6 +4224,7 @@
  {
   "id": "1028",
   "name": "Ruby Crystal",
+  "mode": "SR",
   "gold": 400,
   "goldBase": 400,
   "sell": 280,
@@ -3074,6 +4241,7 @@
  {
   "id": "3085",
   "name": "Runaan's Hurricane",
+  "mode": "SR",
   "gold": 2650,
   "goldBase": 850,
   "sell": 1855,
@@ -3096,8 +4264,28 @@
   }
  },
  {
+  "id": "447108",
+  "name": "Runecarver",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "SpellDamage",
+   "NonbootsMovement"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatMagicDamageMod": 80,
+   "PercentMovementSpeedMod": 0.04
+  }
+ },
+ {
   "id": "3116",
   "name": "Rylai's Crystal Scepter",
+  "mode": "SR",
   "gold": 2600,
   "goldBase": 450,
   "sell": 1820,
@@ -3119,8 +4307,28 @@
   }
  },
  {
+  "id": "443062",
+  "name": "Sanguine Gift",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "SpellDamage",
+   "SpellVamp",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatMagicDamageMod": 80
+  }
+ },
+ {
   "id": "1027",
   "name": "Sapphire Crystal",
+  "mode": "SR",
   "gold": 300,
   "goldBase": 300,
   "sell": 210,
@@ -3137,6 +4345,7 @@
  {
   "id": "1101",
   "name": "Scorchclaw Pup",
+  "mode": "SR",
   "gold": 450,
   "goldBase": 450,
   "sell": 0,
@@ -3151,6 +4360,7 @@
  {
   "id": "3144",
   "name": "Scout's Slingshot",
+  "mode": "SR",
   "gold": 600,
   "goldBase": 100,
   "sell": 420,
@@ -3170,6 +4380,7 @@
  {
   "id": "2420",
   "name": "Seeker's Armguard",
+  "mode": "SR",
   "gold": 1600,
   "goldBase": 500,
   "sell": 640,
@@ -3193,6 +4404,7 @@
  {
   "id": "6695",
   "name": "Serpent's Fang",
+  "mode": "SR",
   "gold": 2500,
   "goldBase": 625,
   "sell": 1750,
@@ -3213,6 +4425,7 @@
  {
   "id": "3134",
   "name": "Serrated Dirk",
+  "mode": "SR",
   "gold": 1000,
   "goldBase": 300,
   "sell": 700,
@@ -3233,6 +4446,7 @@
  {
   "id": "6694",
   "name": "Serylda's Grudge",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 500,
   "sell": 2100,
@@ -3255,6 +4469,7 @@
  {
   "id": "4645",
   "name": "Shadowflame",
+  "mode": "SR",
   "gold": 3200,
   "goldBase": 900,
   "sell": 2240,
@@ -3275,6 +4490,7 @@
  {
   "id": "3057",
   "name": "Sheen",
+  "mode": "SR",
   "gold": 900,
   "goldBase": 650,
   "sell": 630,
@@ -3290,8 +4506,28 @@
   "stats": {}
  },
  {
+  "id": "443058",
+  "name": "Shield of Molten Stone",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "Armor"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 300,
+   "FlatArmorMod": 100
+  }
+ },
+ {
   "id": "2065",
   "name": "Shurelya's Battlesong",
+  "mode": "SR",
   "gold": 2200,
   "goldBase": 400,
   "sell": 1540,
@@ -3317,6 +4553,7 @@
  {
   "id": "3020",
   "name": "Sorcerer's Shoes",
+  "mode": "SR",
   "gold": 1100,
   "goldBase": 800,
   "sell": 770,
@@ -3336,6 +4573,7 @@
  {
   "id": "3161",
   "name": "Spear of Shojin",
+  "mode": "SR",
   "gold": 3100,
   "goldBase": 675,
   "sell": 2170,
@@ -3357,8 +4595,27 @@
   }
  },
  {
+  "id": "224004",
+  "name": "Spectral Cutlass",
+  "mode": "Arena",
+  "gold": 2500,
+  "goldBase": 2500,
+  "sell": 1250,
+  "tags": [
+   "Damage",
+   "ArmorPenetration"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatPhysicalDamageMod": 60
+  }
+ },
+ {
   "id": "3211",
   "name": "Spectre's Cowl",
+  "mode": "SR",
   "gold": 1250,
   "goldBase": 150,
   "sell": 875,
@@ -3382,6 +4639,7 @@
  {
   "id": "3175",
   "name": "Spellslinger's Shoes",
+  "mode": "SR",
   "gold": 1100,
   "goldBase": 0,
   "sell": 770,
@@ -3401,6 +4659,7 @@
  {
   "id": "3065",
   "name": "Spirit Visage",
+  "mode": "SR",
   "gold": 2700,
   "goldBase": 650,
   "sell": 1890,
@@ -3425,6 +4684,7 @@
  {
   "id": "6616",
   "name": "Staff of Flowing Water",
+  "mode": "SR",
   "gold": 2250,
   "goldBase": 800,
   "sell": 1575,
@@ -3447,6 +4707,7 @@
  {
   "id": "3087",
   "name": "Statikk Shiv",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 625,
   "sell": 2100,
@@ -3474,6 +4735,7 @@
  {
   "id": "2019",
   "name": "Steel Sigil",
+  "mode": "SR",
   "gold": 1100,
   "goldBase": 150,
   "sell": 770,
@@ -3496,6 +4758,7 @@
  {
   "id": "3053",
   "name": "Sterak's Gage",
+  "mode": "SR",
   "gold": 3200,
   "goldBase": 775,
   "sell": 2240,
@@ -3518,6 +4781,7 @@
  {
   "id": "3095",
   "name": "Stormrazor",
+  "mode": "SR",
   "gold": 3200,
   "goldBase": 700,
   "sell": 2240,
@@ -3543,6 +4807,7 @@
  {
   "id": "4646",
   "name": "Stormsurge",
+  "mode": "SR",
   "gold": 2800,
   "goldBase": 800,
   "sell": 1960,
@@ -3566,6 +4831,7 @@
  {
   "id": "6631",
   "name": "Stridebreaker",
+  "mode": "SR",
   "gold": 3300,
   "goldBase": 750,
   "sell": 2310,
@@ -3591,6 +4857,7 @@
  {
   "id": "6610",
   "name": "Sundered Sky",
+  "mode": "SR",
   "gold": 3100,
   "goldBase": 900,
   "sell": 2170,
@@ -3614,6 +4881,7 @@
  {
   "id": "3068",
   "name": "Sunfire Aegis",
+  "mode": "SR",
   "gold": 2800,
   "goldBase": 700,
   "sell": 1960,
@@ -3638,6 +4906,7 @@
  {
   "id": "3170",
   "name": "Swiftmarch",
+  "mode": "SR",
   "gold": 1000,
   "goldBase": 0,
   "sell": 700,
@@ -3654,8 +4923,87 @@
   }
  },
  {
+  "id": "124011",
+  "name": "Sword of Blossoming Dawn",
+  "mode": "ARAM",
+  "gold": 2350,
+  "goldBase": 550,
+  "sell": 1645,
+  "tags": [
+   "Health",
+   "SpellDamage",
+   "CooldownReduction",
+   "OnHit",
+   "AbilityHaste"
+  ],
+  "from": [
+   "3114",
+   "1052",
+   "3067"
+  ],
+  "depth": 3,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 200,
+   "FlatMagicDamageMod": 45
+  }
+ },
+ {
+  "id": "443060",
+  "name": "Sword of the Divine",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Damage",
+   "CriticalStrike",
+   "SpellDamage"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatCritChanceMod": 0.5
+  }
+ },
+ {
+  "id": "443064",
+  "name": "Talisman Of Ascension",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "SpellBlock",
+   "HealthRegen",
+   "Armor",
+   "Damage",
+   "CriticalStrike",
+   "AttackSpeed",
+   "LifeSteal",
+   "SpellDamage",
+   "Mana",
+   "ManaRegen",
+   "Active",
+   "CooldownReduction",
+   "SpellVamp",
+   "NonbootsMovement",
+   "MagicPenetration",
+   "ArmorPenetration",
+   "MagicResist",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {}
+ },
+ {
   "id": "3070",
   "name": "Tear of the Goddess",
+  "mode": "SR",
   "gold": 400,
   "goldBase": 400,
   "sell": 280,
@@ -3673,6 +5021,7 @@
  {
   "id": "3302",
   "name": "Terminus",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 1100,
   "sell": 2100,
@@ -3697,6 +5046,7 @@
  {
   "id": "2020",
   "name": "The Brutalizer",
+  "mode": "SR",
   "gold": 1337,
   "goldBase": 212,
   "sell": 936,
@@ -3718,6 +5068,7 @@
  {
   "id": "6676",
   "name": "The Collector",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 525,
   "sell": 2100,
@@ -3739,8 +5090,46 @@
   }
  },
  {
+  "id": "224403",
+  "name": "The Golden Spatula",
+  "mode": "Arena",
+  "gold": 2500,
+  "goldBase": 2500,
+  "sell": 1750,
+  "tags": [
+   "Health",
+   "SpellBlock",
+   "HealthRegen",
+   "Armor",
+   "Damage",
+   "CriticalStrike",
+   "AttackSpeed",
+   "LifeSteal",
+   "SpellDamage",
+   "Mana",
+   "ManaRegen",
+   "CooldownReduction",
+   "NonbootsMovement"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatSpellBlockMod": 30,
+   "FlatMPPoolMod": 250,
+   "FlatHPPoolMod": 250,
+   "FlatMagicDamageMod": 125,
+   "FlatArmorMod": 30,
+   "FlatCritChanceMod": 0.25,
+   "FlatPhysicalDamageMod": 90,
+   "PercentAttackSpeedMod": 0.6,
+   "PercentMovementSpeedMod": 0.1
+  }
+ },
+ {
   "id": "3075",
   "name": "Thornmail",
+  "mode": "SR",
   "gold": 2450,
   "goldBase": 450,
   "sell": 1715,
@@ -3763,6 +5152,7 @@
  {
   "id": "3077",
   "name": "Tiamat",
+  "mode": "SR",
   "gold": 1200,
   "goldBase": 500,
   "sell": 840,
@@ -3783,6 +5173,7 @@
  {
   "id": "3748",
   "name": "Titanic Hydra",
+  "mode": "SR",
   "gold": 3300,
   "goldBase": 50,
   "sell": 2310,
@@ -3807,6 +5198,7 @@
  {
   "id": "3078",
   "name": "Trinity Force",
+  "mode": "SR",
   "gold": 3333,
   "goldBase": 133,
   "sell": 2333,
@@ -3835,6 +5227,7 @@
  {
   "id": "2021",
   "name": "Tunneler",
+  "mode": "SR",
   "gold": 1150,
   "goldBase": 400,
   "sell": 805,
@@ -3854,8 +5247,52 @@
   }
  },
  {
+  "id": "443079",
+  "name": "Turbo Chemtank",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "Active",
+   "NonbootsMovement"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatHPPoolMod": 600
+  }
+ },
+ {
+  "id": "447121",
+  "name": "Twilight's Edge",
+  "mode": "Arena",
+  "gold": 2750,
+  "goldBase": 2750,
+  "sell": 1100,
+  "tags": [
+   "Health",
+   "Armor",
+   "Damage",
+   "AttackSpeed",
+   "SpellDamage",
+   "MagicResist",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatMagicDamageMod": 100,
+   "FlatPhysicalDamageMod": 70
+  }
+ },
+ {
   "id": "3179",
   "name": "Umbral Glaive",
+  "mode": "SR",
   "gold": 2800,
   "goldBase": 750,
   "sell": 1960,
@@ -3879,6 +5316,7 @@
  {
   "id": "2502",
   "name": "Unending Despair",
+  "mode": "SR",
   "gold": 2800,
   "goldBase": 800,
   "sell": 1960,
@@ -3903,6 +5341,7 @@
  {
   "id": "1053",
   "name": "Vampiric Scepter",
+  "mode": "SR",
   "gold": 900,
   "goldBase": 550,
   "sell": 630,
@@ -3923,6 +5362,7 @@
  {
   "id": "4632",
   "name": "Verdant Barrier",
+  "mode": "SR",
   "gold": 1600,
   "goldBase": 400,
   "sell": 1120,
@@ -3945,6 +5385,7 @@
  {
   "id": "3135",
   "name": "Void Staff",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 1050,
   "sell": 2100,
@@ -3965,6 +5406,7 @@
  {
   "id": "6699",
   "name": "Voltaic Cyclosword",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 963,
   "sell": 2100,
@@ -3989,6 +5431,7 @@
  {
   "id": "3082",
   "name": "Warden's Mail",
+  "mode": "SR",
   "gold": 1000,
   "goldBase": 400,
   "sell": 700,
@@ -4008,6 +5451,7 @@
  {
   "id": "3083",
   "name": "Warmog's Armor",
+  "mode": "SR",
   "gold": 3100,
   "goldBase": 500,
   "sell": 2170,
@@ -4029,6 +5473,7 @@
  {
   "id": "2526",
   "name": "Whispering Circlet",
+  "mode": "SR",
   "gold": 2250,
   "goldBase": 850,
   "sell": 1575,
@@ -4052,6 +5497,7 @@
  {
   "id": "3066",
   "name": "Winged Moonplate",
+  "mode": "SR",
   "gold": 800,
   "goldBase": 400,
   "sell": 560,
@@ -4072,6 +5518,7 @@
  {
   "id": "3119",
   "name": "Winter's Approach",
+  "mode": "SR",
   "gold": 2400,
   "goldBase": 300,
   "sell": 1680,
@@ -4095,6 +5542,7 @@
  {
   "id": "3091",
   "name": "Wit's End",
+  "mode": "SR",
   "gold": 2800,
   "goldBase": 550,
   "sell": 1960,
@@ -4117,8 +5565,28 @@
   }
  },
  {
+  "id": "4016",
+  "name": "Wordless Promise",
+  "mode": "Arena",
+  "gold": 2500,
+  "goldBase": 2500,
+  "sell": 1250,
+  "tags": [
+   "SpellDamage",
+   "CooldownReduction",
+   "AbilityHaste"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "FlatMagicDamageMod": 50
+  }
+ },
+ {
   "id": "3865",
   "name": "World Atlas",
+  "mode": "SR",
   "gold": 400,
   "goldBase": 400,
   "sell": 160,
@@ -4137,6 +5605,7 @@
  {
   "id": "3142",
   "name": "Youmuu's Ghostblade",
+  "mode": "SR",
   "gold": 2800,
   "goldBase": 675,
   "sell": 1960,
@@ -4161,6 +5630,7 @@
  {
   "id": "3032",
   "name": "Yun Tal Wildarrows",
+  "mode": "SR",
   "gold": 3000,
   "goldBase": 750,
   "sell": 2100,
@@ -4184,6 +5654,7 @@
  {
   "id": "3086",
   "name": "Zeal",
+  "mode": "SR",
   "gold": 1200,
   "goldBase": 350,
   "sell": 840,
@@ -4207,6 +5678,7 @@
  {
   "id": "3050",
   "name": "Zeke's Convergence",
+  "mode": "SR",
   "gold": 2200,
   "goldBase": 700,
   "sell": 1540,
@@ -4230,8 +5702,31 @@
   }
  },
  {
+  "id": "223172",
+  "name": "Zephyr",
+  "mode": "Arena",
+  "gold": 2500,
+  "goldBase": 2500,
+  "sell": 1250,
+  "tags": [
+   "AttackSpeed",
+   "CooldownReduction",
+   "OnHit",
+   "NonbootsMovement",
+   "Tenacity"
+  ],
+  "from": [],
+  "depth": 1,
+  "consumable": false,
+  "stats": {
+   "PercentAttackSpeedMod": 0.5,
+   "PercentMovementSpeedMod": 0.1
+  }
+ },
+ {
   "id": "3157",
   "name": "Zhonya's Hourglass",
+  "mode": "SR",
   "gold": 3250,
   "goldBase": 450,
   "sell": 2275,

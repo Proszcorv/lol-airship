@@ -19,6 +19,8 @@ const SKIN_MODULE = 'https://wiki.leagueoflegends.com/en-us/Module:SkinData/data
 const UNIVERSE = 'https://universe-meeps.leagueoflegends.com/v1/en_us/search/index.json';
 /** Summoner's Rift map id in Data Dragon. */
 const SR = '11';
+const ARAM = '12';
+const ARENA = '30';
 /**
  * ARAM-only starter items that Data Dragon still flags as Summoner's Rift.
  * Checked by hand against the wiki; revisit when items change.
@@ -279,25 +281,53 @@ async function main(): Promise<void> {
   const buyable = (id: string, it: DDItem): boolean =>
     id.length <= 4 && !NOT_ON_SR.has(id) && Boolean(it.maps[SR]) && it.gold.purchasable && it.gold.total > 0 &&
     it.inStore !== false && !it.hideFromAll && !it.requiredChampion && !it.requiredAlly;
+  // Items of the other current modes (ARAM / ARAM Mayhem, Arena), when the
+  // name is not an SR item already. Mode placeholders are not real items.
+  const PLACEHOLDER = /stat bonus|voucher|anvil|juice of|lucky dice|legendary .* item|prismatic item|^augment/i;
+  const modeOf = (id: string, it: DDItem): 'ARAM' | 'Arena' | null => {
+    if (!it.gold.purchasable || it.gold.total <= 0 || it.inStore === false || it.hideFromAll) return null;
+    if (it.requiredChampion || it.requiredAlly || PLACEHOLDER.test(it.name) || /^66/.test(id)) return null;
+    // map 12 still lists many removed items under 4-digit ids; the current
+    // ARAM copies have ids 12xxxx
+    if (it.maps[ARAM] && /^12\d{4}$/.test(id)) return 'ARAM';
+    return it.maps[ARENA] && !it.maps[ARAM] ? 'Arena' : null;
+  };
+  const toItem = (id: string, it: DDItem, mode: Item['mode']): Item => ({
+    id,
+    name: it.name,
+    mode,
+    gold: it.gold.total,
+    goldBase: it.gold.base,
+    sell: it.gold.sell,
+    tags: it.tags,
+    from: it.from ?? [],
+    depth: it.depth ?? 1,
+    consumable: Boolean(it.consumed),
+    stats: it.stats,
+  });
+  const entries = Object.entries(itemFile.data).sort(([a], [b]) => Number(a) - Number(b));
   const byName = new Map<string, Item>();
-  for (const [id, it] of Object.entries(itemFile.data).sort(([a], [b]) => Number(a) - Number(b))) {
+  for (const [id, it] of entries) {
     if (!buyable(id, it)) continue;
     // upgrades of items you cannot buy (support quest rewards) are not bought either
     if ((it.from ?? []).some((f) => !itemFile.data[f] || !buyable(f, itemFile.data[f]))) continue;
     if (byName.has(it.name)) continue;
-    byName.set(it.name, {
-      id,
-      name: it.name,
-      gold: it.gold.total,
-      goldBase: it.gold.base,
-      sell: it.gold.sell,
-      tags: it.tags,
-      from: it.from ?? [],
-      depth: it.depth ?? 1,
-      consumable: Boolean(it.consumed),
-      stats: it.stats,
-    });
+    byName.set(it.name, toItem(id, it, 'SR'));
   }
+  // ARAM before Arena: prefer the mode more players know
+  for (const want of ['ARAM', 'Arena'] as const) {
+    for (const [id, it] of entries) {
+      const known = [...byName.keys()].some((n) => n.toLowerCase() === it.name.toLowerCase());
+      if (known || modeOf(id, it) !== want) continue;
+      byName.set(it.name, toItem(id, it, want));
+    }
+  }
+  // recipes of mode items point at mode copies of SR items: use the kept ids
+  const keptId = (f: string): string | null => {
+    const n = itemFile.data[f]?.name;
+    return n ? (byName.get(n)?.id ?? null) : null;
+  };
+  for (const item of byName.values()) item.from = item.from.map(keptId).filter((f): f is string => f !== null);
   const items = [...byName.values()].sort((a, b) => a.name.localeCompare(b.name, 'en'));
 
   const meta = {

@@ -1,5 +1,5 @@
 import { evaluate, hasPerfect, makeGuessRound, makeNameRound, type Answer, type Outcome, type Round } from '../puzzles/rounds';
-import { canName, CLOSEST_TEMPLATES } from '../puzzles/templates';
+import { canName, CLOSEST_TEMPLATES, type ClosestTemplate } from '../puzzles/templates';
 import { climbFor, nextCombo } from './scoring';
 import type { Band } from './types';
 
@@ -10,12 +10,18 @@ export const ENDLESS_START = 400;
 /**
  * Streams rounds from one seeded generator, so the same seed always gives the
  * same sequence. Name and guess rounds alternate (name first); a template is
- * never used twice in a row, and the same subject is never asked twice.
+ * never used twice in a row, the same subject is never asked twice, and the
+ * rounds of one block (a daily) all come from different categories.
  */
+/** Within each block of this many rounds (a whole daily), no category repeats. */
+export const CATEGORY_BLOCK = 7;
+
 export class RoundSource {
   private readonly rounds: Round[] = [];
   private readonly asked = new Set<string>();
   private readonly recent: string[] = [];
+  /** Categories already used in the current block of CATEGORY_BLOCK rounds. */
+  private readonly usedCategories = new Set<string>();
 
   constructor(private readonly rng: () => number) {}
 
@@ -24,14 +30,36 @@ export class RoundSource {
     return this.rounds[i];
   }
 
+  private pick<T>(list: readonly T[]): T {
+    return list[Math.floor(this.rng() * list.length)];
+  }
+
   private make(i: number): Round {
+    if (i % CATEGORY_BLOCK === 0) this.usedCategories.clear();
+    const naming = i % 2 === 0;
+    const eligible = (t: ClosestTemplate) => !this.recent.includes(t.id) && (!naming || canName(t));
+    const nameable = new Set(CLOSEST_TEMPLATES.filter(canName).map((t) => t.category));
+    // name rounds still to come in this block, and categories left for them
+    const blockEnd = i - (i % CATEGORY_BLOCK) + CATEGORY_BLOCK;
+    let namesLeft = 0;
+    for (let j = i + 1; j < blockEnd; j++) if (j % 2 === 0) namesLeft++;
+    const freeNameable = [...nameable].filter((c) => !this.usedCategories.has(c)).length;
+
     for (;;) {
-      const naming = i % 2 === 0;
-      const options = CLOSEST_TEMPLATES.filter((t) => !this.recent.includes(t.id) && (!naming || canName(t)));
-      const t = options[Math.floor(this.rng() * options.length)];
+      let cats = [...new Set(CLOSEST_TEMPLATES.filter(eligible).map((t) => t.category))]
+        .filter((c) => !this.usedCategories.has(c));
+      // a guess round leaves enough nameable categories for the name rounds ahead
+      if (!naming && freeNameable <= namesLeft) {
+        const others = cats.filter((c) => !nameable.has(c));
+        if (others.length) cats = others;
+      }
+      if (!cats.length) cats = [...new Set(CLOSEST_TEMPLATES.filter(eligible).map((t) => t.category))];
+      const category = this.pick(cats);
+      const t = this.pick(CLOSEST_TEMPLATES.filter((x) => eligible(x) && x.category === category));
       const round = naming && canName(t) ? makeNameRound(t, this.rng) : makeGuessRound(t, this.rng, this.asked);
       if (!hasPerfect(round)) continue;
       if (round.kind === 'guess') this.asked.add(round.subject.id);
+      this.usedCategories.add(category);
       this.recent.push(t.id);
       if (this.recent.length > 2) this.recent.shift();
       return round;

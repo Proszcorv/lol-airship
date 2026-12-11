@@ -2,8 +2,15 @@ import { champions, items, lore, skins, type Champion, type Item } from '../data
 
 const num = new Intl.NumberFormat('en-US');
 
+/** Question categories; one daily never repeats a category. */
+export const CATEGORIES = ['Champion stats', 'Release', 'Skins', 'Item cost', 'Item stats', 'Regions', 'Height', 'Age'] as const;
+export type Category = (typeof CATEGORIES)[number];
+
 interface TemplateBase {
   id: string;
+  category: Category;
+  /** false: never asked as a 'name' round (too many champions share a value). */
+  nameable?: false;
   /** Short title shown above the question. */
   title: string;
   /** The 'name' question (game text is English). */
@@ -41,7 +48,7 @@ export type ClosestTemplate =
 
 /** Templates that can also be played as 'name' rounds (they have a name pool). */
 export type NameableTemplate = Exclude<ClosestTemplate, { pool: 'fixed' }>;
-export const canName = (t: ClosestTemplate): t is NameableTemplate => t.pool !== 'fixed';
+export const canName = (t: ClosestTemplate): t is NameableTemplate => t.pool !== 'fixed' && t.nameable !== false;
 
 /** Build a subject list once, on first use. */
 function lazy(make: () => Valued[]): () => readonly Valued[] {
@@ -51,6 +58,7 @@ function lazy(make: () => Valued[]): () => readonly Valued[] {
 
 /** Wiki 'sets' that are not real skin lines. */
 const NOT_A_LINE = new Set(['Legacy']);
+const ITEM_NOTE = "Summoner's Rift, ARAM and Arena items of the current patch count.";
 const SKIN_NOTE = 'Skin data from the League of Legends Wiki.';
 const LORE_NOTE = 'Fan estimate from community lore charts; Riot has no official list.';
 
@@ -65,9 +73,31 @@ const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 const gold = (v: number) => `${num.format(v)} gold`;
 
+/**
+ * "Which item gives closest to 30 Armor?" / "How much Armor does Thornmail
+ * give?". Items without the stat count as 0, so any item is a valid answer.
+ */
+function itemStat(id: string, key: string, stat: string, scale: number): ClosestTemplate[] {
+  return [{
+    id,
+    category: 'Item stats',
+    pool: 'item',
+    title: stat,
+    question: `Which item gives closest to this much ${stat}?`,
+    ask: (n) => `How much ${stat} does ${n} give?`,
+    unit: stat,
+    scale,
+    value: (i) => i.stats[key] ?? 0,
+    targetable: (i) => (i.stats[key] ?? 0) > 0,
+    format: (v) => `${num.format(v)} ${stat}`,
+    note: ITEM_NOTE,
+  }];
+}
+
 export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
   {
     id: 'item-gold',
+    category: 'Item cost',
     pool: 'item',
     title: 'Item cost',
     question: 'Which item costs closest to this?',
@@ -75,11 +105,18 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
     unit: 'gold',
     scale: 200,
     value: (i) => i.gold,
-    targetable: (i) => !i.consumable && i.gold >= 300,
+    // mode items cluster on a few prices (most Arena items cost 2750)
+    targetable: (i) => i.mode === 'SR' && !i.consumable && i.gold >= 300,
     format: gold,
   },
+  ...itemStat('item-armor', 'FlatArmorMod', 'Armor', 5),
+  ...itemStat('item-mr', 'FlatSpellBlockMod', 'Magic Resist', 5),
+  ...itemStat('item-ad', 'FlatPhysicalDamageMod', 'Attack Damage', 5),
+  ...itemStat('item-ap', 'FlatMagicDamageMod', 'Ability Power', 10),
+  ...itemStat('item-hp', 'FlatHPPoolMod', 'Health', 50),
   {
     id: 'champ-range',
+    category: 'Champion stats',
     pool: 'champion',
     title: 'Attack range',
     question: 'Which champion\'s attack range is closest to this?',
@@ -91,6 +128,9 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
   },
   {
     id: 'champ-ms',
+    category: 'Champion stats',
+    // dozens of champions share 345 or 340: only good as a 'how much?' round
+    nameable: false,
     pool: 'champion',
     title: 'Move speed',
     question: 'Which champion\'s base move speed is closest to this?',
@@ -102,6 +142,7 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
   },
   {
     id: 'champ-hp',
+    category: 'Champion stats',
     pool: 'champion',
     title: 'Base HP',
     question: 'Which champion\'s level 1 HP is closest to this?',
@@ -113,6 +154,7 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
   },
   {
     id: 'champ-year',
+    category: 'Release',
     pool: 'champion',
     title: 'Release year',
     question: 'Which champion was released in this year (or closest to it)?',
@@ -124,6 +166,7 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
   },
   {
     id: 'champ-skins',
+    category: 'Skins',
     pool: 'champion',
     title: 'Skins',
     question: 'Which champion has closest to this many skins (chromas not counted)?',
@@ -135,6 +178,7 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
   },
   {
     id: 'skin-year',
+    category: 'Skins',
     pool: 'fixed',
     title: 'Skin release',
     question: '',
@@ -147,6 +191,7 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
   },
   {
     id: 'skin-cost',
+    category: 'Skins',
     pool: 'fixed',
     title: 'Skin price',
     question: '',
@@ -170,6 +215,7 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
   },
   {
     id: 'skin-line',
+    category: 'Skins',
     pool: 'fixed',
     title: 'Skin line',
     question: '',
@@ -190,6 +236,7 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
   },
   {
     id: 'region-size',
+    category: 'Regions',
     pool: 'fixed',
     title: 'Region',
     question: '',
@@ -206,6 +253,7 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
   },
   {
     id: 'lore-height',
+    category: 'Height',
     pool: 'fixed',
     title: 'Height',
     question: '',
@@ -218,6 +266,7 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
   },
   {
     id: 'lore-giant',
+    category: 'Height',
     pool: 'fixed',
     title: 'Giant height',
     question: '',
@@ -232,6 +281,7 @@ export const CLOSEST_TEMPLATES: readonly ClosestTemplate[] = [
   },
   {
     id: 'lore-age',
+    category: 'Age',
     pool: 'fixed',
     title: 'Age',
     question: '',
@@ -255,6 +305,9 @@ export interface Valued {
   value: number;
 }
 
+/** An item's name, with its mode when it is not a Summoner's Rift item. */
+export const itemLabel = (i: Item): string => (i.mode === 'SR' ? i.name : `${i.name} (${i.mode})`);
+
 /** Every entity of the template's pool that has a value, with that value. */
 export function valuesOf(t: ClosestTemplate, onlyTargetable = false): Valued[] {
   const out: Valued[] = [];
@@ -267,7 +320,7 @@ export function valuesOf(t: ClosestTemplate, onlyTargetable = false): Valued[] {
   } else {
     for (const i of items) {
       const v = t.value(i);
-      if (v !== null && (!onlyTargetable || (t.targetable?.(i) ?? true))) out.push({ id: i.id, name: i.name, value: v });
+      if (v !== null && (!onlyTargetable || (t.targetable?.(i) ?? true))) out.push({ id: i.id, name: itemLabel(i), value: v });
     }
   }
   return out;

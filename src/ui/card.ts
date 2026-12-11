@@ -4,10 +4,12 @@ import type { Scored } from '../game/state';
 import { NameIndex, type Searchable } from '../game/search';
 import type { Band } from '../game/types';
 import type { Answer, Round } from '../puzzles/rounds';
+import { itemLabel } from '../puzzles/templates';
 import { el } from './dom';
 
 const champIndex = new NameIndex(champions);
-const itemIndex = new NameIndex(items);
+// mode items show their mode ("Sword of Blossoming Dawn (ARAM)"); search still matches the name
+const itemIndex = new NameIndex(items.map((i) => ({ id: i.id, name: itemLabel(i) })));
 const patch = meta.patch.split('.').slice(0, 2).join('.');
 
 const BAND_TEXT: Record<Band, string> = {
@@ -165,7 +167,7 @@ export class RoundCard {
     if (this.recap) r.prepend(this.recap);
     r.append(el('p', 'card-note',
       t.note ?? (t.pool === 'item'
-        ? `Only current-patch (${patch}) Summoner's Rift items count.`
+        ? `Summoner's Rift, ARAM and Arena items of patch ${patch} count.`
         : `Champions and stats as of patch ${patch}.`)));
 
     if (seconds !== null) {

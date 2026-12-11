@@ -44,10 +44,15 @@ describe('item snapshot', () => {
     for (const i of items) expect(i.gold, i.name).toBeGreaterThan(0);
   });
 
-  it('only has Summoner\'s Rift items', () => {
+  it('has Summoner\'s Rift items, plus current ARAM and Arena items', () => {
     expect(items.find((i) => i.name === 'Infinity Edge')?.gold).toBe(3500);
-    for (const i of items) expect(i.id.length, i.name).toBeLessThanOrEqual(4);
-    expect(items.some((i) => i.name.startsWith("Guardian's "))).toBe(false);
+    for (const i of items.filter((x) => x.mode === 'SR')) expect(i.id.length, i.name).toBeLessThanOrEqual(4);
+    expect(items.find((i) => i.name === 'Sword of Blossoming Dawn')?.mode).not.toBe('SR');
+    // removed items that Data Dragon still lists for ARAM stay out
+    for (const old of ["Guardian's Horn", 'Deathfire Grasp', "Madred's Bloodrazor", 'Ohmwrecker'])
+      expect(items.some((i) => i.name === old), old).toBe(false);
+    const names = items.map((i) => i.name.toLowerCase());
+    expect(new Set(names).size).toBe(names.length);
   });
 
   it('records the patch and sources', () => {
