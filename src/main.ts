@@ -8,9 +8,12 @@ const wrap = document.getElementById('wrap') as HTMLDivElement;
 const canvas = document.getElementById('scene') as HTMLCanvasElement;
 const hudAlt = document.getElementById('hud-alt') as HTMLElement;
 
-/** Scale the 180x320 stage by whole pixels when there is room for at least 2x. */
+/** Room kept under the stage for the dev panel. */
+const DEV_PANEL_H = import.meta.env.DEV ? 96 : 0;
+
+/** Scale the 320x180 stage by whole pixels when there is room for at least 2x. */
 function fit(): void {
-  const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+  const s = Math.min(window.innerWidth / W, (window.innerHeight - DEV_PANEL_H) / H);
   const scale = s >= 2 ? Math.floor(s) : s;
   wrap.style.width = `${Math.floor(W * scale)}px`;
   wrap.style.height = `${Math.floor(H * scale)}px`;
@@ -60,12 +63,10 @@ function mountDevPanel(startAlt: number): void {
       <button data-band="good">good</button>
       <button data-band="ok">ok</button>
       <button data-band="bad">bad</button>
-    </div>
-    <div class="row">
-      <button id="dev-ship" style="grid-column: span 2">Hajó: pixeles</button>
-      <button id="dev-reset" style="grid-column: span 2">Vissza le</button>
+      <button id="dev-ship">Hajó: pixelesített</button>
+      <button id="dev-reset">Vissza le</button>
     </div>`;
-  wrap.appendChild(panel);
+  document.body.appendChild(panel);
 
   const slider = panel.querySelector<HTMLInputElement>('#dev-alt')!;
   const zoneLabel = panel.querySelector<HTMLElement>('#dev-zone')!;
@@ -86,12 +87,12 @@ function mountDevPanel(startAlt: number): void {
     });
   });
 
-  let detailed = false;
+  let original = false;
   const shipBtn = panel.querySelector<HTMLButtonElement>('#dev-ship')!;
   shipBtn.addEventListener('click', () => {
-    detailed = !detailed;
-    scene.setShipStyle(detailed ? 'detailed' : 'px');
-    shipBtn.textContent = `Hajó: ${detailed ? 'részletes' : 'pixeles'}`;
+    original = !original;
+    scene.setShipStyle(original ? 'original' : 'pixel');
+    shipBtn.textContent = `Hajó: ${original ? 'eredeti' : 'pixelesített'}`;
   });
   panel.querySelector('#dev-reset')!.addEventListener('click', () => setAlt(0));
 }

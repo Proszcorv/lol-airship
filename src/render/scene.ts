@@ -1,17 +1,17 @@
 import type { Band } from '../game/types';
 import { City } from './city';
-import { altAt, screenY } from './draw';
+import { altAt, screenY, worldX, wrap, type Cam } from './draw';
 import { Particles } from './particles';
 import { mulberry32, range } from './random';
 import { Ship, type ShipStyle } from './ship';
 import { Sky } from './sky';
-import { H, W, ZONE } from './world';
+import { FORWARD_SPEED, H, W, ZONE } from './world';
 
 interface Mote {
   x: number;
   alt: number;
   size: number;
-  speed: number;
+  drift: number;
 }
 
 export interface SceneOptions {
@@ -20,8 +20,8 @@ export interface SceneOptions {
 }
 
 /**
- * The canvas scene: owns the camera altitude and draws the vertical city
- * around the ship, back to front.
+ * The canvas scene: owns the camera (distance flown and altitude) and draws
+ * the city around the ship, back to front.
  */
 export class Scene {
   private readonly ctx: CanvasRenderingContext2D;
@@ -32,7 +32,7 @@ export class Scene {
   private readonly motes: Mote[] = [];
   private readonly rand = Math.random;
 
-  private alt = 0;
+  private readonly cam: Cam = { x: 0, alt: 0 };
   private target = 0;
   private t = 0;
   private flash = 0;
@@ -49,13 +49,13 @@ export class Scene {
     this.ctx = ctx;
 
     const r = mulberry32(3);
-    for (let i = 0; i < 120; i++) {
-      this.motes.push({ x: r() * W, alt: range(r, -50, ZONE.bridge), size: 1 + Math.floor(r() * 2), speed: range(r, 3, 9) });
+    for (let i = 0; i < 160; i++) {
+      this.motes.push({ x: r() * (W + 8), alt: range(r, -60, ZONE.bridge), size: 1 + Math.floor(r() * 2), drift: range(r, 3, 9) });
     }
   }
 
   get altitude(): number {
-    return this.alt;
+    return this.cam.alt;
   }
 
   /** Smoothly climb (or sink) to `meters`. */
@@ -65,7 +65,7 @@ export class Scene {
 
   /** Jump without animation (e.g. restoring a finished day). */
   jumpTo(meters: number): void {
-    this.target = this.alt = Math.max(0, meters);
+    this.target = this.cam.alt = Math.max(0, meters);
   }
 
   setShipStyle(style: ShipStyle): void {
@@ -75,13 +75,13 @@ export class Scene {
   /** Visual feedback for an answer. Altitude change is set separately. */
   feedback(band: Band): void {
     const rm = this.opts.reducedMotion;
-    const cx = W / 2;
-    const ca = this.alt;
+    const cx = this.cam.x;
+    const ca = this.cam.alt;
     const burst = (n: number, rgb: string, spreadX: number, up: number, life: number) => {
       for (let i = 0; i < n; i++) {
         this.fx.add({
           x: cx + (this.rand() - 0.5) * spreadX, alt: ca,
-          vx: (this.rand() - 0.5) * 160, va: this.rand() * up, ga: -110,
+          vx: FORWARD_SPEED + (this.rand() - 0.5) * 160, va: this.rand() * up, ga: -110,
           life, size: 2, grow: 0, rgb, alpha: 1,
         });
       }
@@ -99,13 +99,13 @@ export class Scene {
         burst(6, '240,235,220', 30, 50, 0.5);
         break;
       case 'bad':
-        if (!rm) this.shake = 6;
+        if (!rm) this.shake = 5;
         this.ship.kick(rm ? 0.02 : 0.06);
         for (let i = 0; i < 18; i++) {
           this.fx.add({
-            x: cx - 30 + this.rand() * 60, alt: ca + (this.rand() - 0.5) * 10,
-            vx: (this.rand() - 0.5) * 50, va: 18 + this.rand() * 30, ga: 0,
-            life: 1.2, size: 3 + this.rand() * 3, grow: 2, rgb: '90,90,90', alpha: 0.8,
+            x: cx - 30 + this.rand() * 60, alt: ca + (this.rand() - 0.5) * 16,
+            vx: (this.rand() - 0.5) * 30, va: 18 + this.rand() * 30, ga: 0,
+            life: 1.3, size: 3 + this.rand() * 3, grow: 2, rgb: '90,90,90', alpha: 0.8,
           });
         }
         break;
@@ -123,15 +123,17 @@ export class Scene {
   }
 
   private frame(dt: number): void {
+    const { ctx, cam } = this;
     this.t += dt;
-    this.alt += (this.target - this.alt) * (1 - Math.exp(-dt * 2.2));
+    const t = this.t;
+    cam.x += FORWARD_SPEED * dt;
+    cam.alt += (this.target - cam.alt) * (1 - Math.exp(-dt * 2.2));
     this.shake *= Math.exp(-dt * 6.3);
+    this.city.update(cam);
     this.ship.update(dt);
     this.spawnAmbient(dt);
     this.fx.update(dt);
 
-    const { ctx, t } = this;
-    const cam = this.alt;
     const sx = (this.rand() - 0.5) * this.shake;
     const sy = (this.rand() - 0.5) * this.shake;
 
@@ -140,9 +142,9 @@ export class Scene {
     this.sky.drawHaze(ctx, cam);
     this.city.drawSewerBack(ctx, cam);
     this.city.drawNear(ctx, cam, t);
-    this.drawMotes(dt, cam);
+    this.drawMotes(cam, t);
     this.sky.drawSmog(ctx, cam);
-    this.sky.drawClouds(ctx, cam, dt);
+    this.sky.drawClouds(ctx, cam, t);
 
     const box = this.ship.draw(ctx, t, sx, sy);
     if (box) {
@@ -151,9 +153,9 @@ export class Scene {
         this.puffTimer = 0.12;
         // steam from the stern (left side, the ship faces right)
         this.fx.add({
-          x: box.x + 18, alt: altAt(box.y + box.h * 0.62, cam),
-          vx: -20 - this.rand() * 18, va: 9 + this.rand() * 12, ga: 0,
-          life: 1, size: 2 + this.rand() * 2, grow: 2.4, rgb: '240,240,235', alpha: 0.7,
+          x: worldX(box.x + 10, cam), alt: altAt(box.y + box.h * 0.6, cam),
+          vx: -8 - this.rand() * 10, va: 9 + this.rand() * 12, ga: 0,
+          life: 1.2, size: 2 + this.rand() * 2, grow: 2.4, rgb: '240,240,235', alpha: 0.7,
         });
       }
     }
@@ -166,42 +168,36 @@ export class Scene {
       if (this.flash < 0.02) this.flash = 0;
     }
 
-    this.opts.onAltitude?.(cam);
+    this.opts.onAltitude?.(cam.alt);
   }
 
-  private drawMotes(dt: number, cam: number): void {
+  /** Smog motes: they drift with the wind and stream past as the ship flies. */
+  private drawMotes(cam: Cam, t: number): void {
     for (const m of this.motes) {
-      m.x += m.speed * dt;
-      if (m.x > W + 4) m.x = -4;
       const y = screenY(m.alt, cam);
       if (y < 0 || y > H) continue;
+      const x = wrap(m.x - cam.x + t * m.drift, W + 8) - 4;
       const a = m.alt < ZONE.sewerTop ? 0.18 : 0.28;
       this.ctx.fillStyle = `rgba(120,220,140,${a})`;
-      this.ctx.fillRect(Math.round(m.x), Math.round(y), m.size * 2, m.size);
+      this.ctx.fillRect(Math.round(x), Math.round(y), m.size * 2, m.size);
     }
   }
 
   private spawnAmbient(dt: number): void {
-    const cam = this.alt;
-    // drips running down the sewer walls
-    if (cam < ZONE.sewerTop + 120 && this.rand() < dt * 4) {
-      const side = this.rand() < 0.5 ? 'L' : 'R';
-      const a = cam + range(this.rand, -40, 160);
-      const edge = this.city.wallEdge(side, a);
-      if (edge !== null) {
-        this.fx.add({
-          x: side === 'L' ? edge + 0.5 : edge - 1.5, alt: a, vx: 0, va: 0, ga: -260,
-          life: 1.4, size: 1, grow: 0, rgb: '150,230,170', alpha: 0.85,
-        });
-      }
+    const cam = this.cam;
+    // drips from the sewer vault
+    if (cam.alt < ZONE.sewerTop + 150 && this.rand() < dt * 5) {
+      this.fx.add({
+        x: worldX(this.rand() * W, cam), alt: ZONE.sewerTop - range(this.rand, 15, 45),
+        vx: 0, va: 0, ga: -260,
+        life: 1.6, size: 1, grow: 0, rgb: '150,230,170', alpha: 0.85,
+      });
     }
     // chimney smoke in Zaun
-    for (const c of this.city.chimneys) {
-      const y = screenY(c.alt, cam);
-      if (y < -30 || y > H + 30) continue;
+    for (const c of this.city.chimneys(cam)) {
       if (this.rand() < dt * 2.5) {
         this.fx.add({
-          x: c.x + 1.5, alt: c.alt, vx: (this.rand() - 0.5) * 8, va: 10 + this.rand() * 6, ga: 0,
+          x: c.x, alt: c.alt, vx: -4 + (this.rand() - 0.5) * 8, va: 10 + this.rand() * 6, ga: 0,
           life: 2.6, size: 2, grow: 2.2, rgb: '130,160,140', alpha: 0.4,
         });
       }

@@ -1,21 +1,29 @@
 import type { ColorStop, RGB } from './color';
 
-/** Logical canvas resolution (9:16). */
-export const W = 180;
-export const H = 320;
+/** Logical canvas resolution (16:9, landscape). */
+export const W = 320;
+export const H = 180;
 
-/** Screen row the ship (and the camera altitude) sits on. */
-export const SHIP_Y = Math.round(H * 0.56);
+/** Screen position of the ship's center; the camera follows this point. */
+export const SHIP_X = 120;
+export const SHIP_Y = 100;
+
+/** Screen pixels per meter of altitude in the ship's own layer. */
+export const PX_PER_M = 0.6;
+
+/** Forward speed of the ship's own layer, in pixels per second. */
+export const FORWARD_SPEED = 22;
 
 /**
- * The vertical city, bottom to top (meters). The ship climbs from the sewer,
- * through Zaun, past the bridge where the smog stops, up through Piltover,
- * into clouds and finally the stars.
+ * The vertical city, bottom to top (meters). The ship climbs out of the
+ * sewer, through Zaun, past the border slab where the smog stops, up
+ * through Piltover, into clouds and finally the stars, while it keeps
+ * flying forward.
  */
 export const ZONE = {
-  sludge: -58,      // toxic water surface at the bottom of the shaft
-  sewerTop: 300,    // the shaft opens into Zaun
-  bridge: 1000,     // the bridge deck: the border between the two cities
+  sludge: -75,      // toxic water surface at the bottom of the sewer
+  sewerTop: 300,    // the sewer vault ends; Zaun stands on top of it
+  bridge: 1000,     // the border slab: Zaun's ceiling, Piltover's ground
   piltoverTop: 1760,// the highest spires
   cloudLow: 1550,
   cloudHigh: 2150,

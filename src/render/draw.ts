@@ -1,4 +1,4 @@
-import { SHIP_Y } from './world';
+import { PX_PER_M, SHIP_X, SHIP_Y } from './world';
 
 /** Pixel-snapped rectangle fill. */
 export function px(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, color: string): void {
@@ -7,15 +7,36 @@ export function px(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 }
 
 /**
- * World altitude (m) to screen row. `f` is the parallax factor: 1 for the
- * layer the ship flies in, < 1 for layers further away. Any layer lines up
- * with the ship row when the camera is at that altitude.
+ * Camera: `x` is the distance flown (pixels in the ship's layer), `alt` the
+ * altitude in meters. Layers further away use a parallax factor `f` < 1 on
+ * both axes; every layer lines up with the ship when it is at the camera.
  */
-export function screenY(alt: number, cam: number, f = 1): number {
-  return SHIP_Y - (alt - cam) * f;
+export interface Cam {
+  x: number;
+  alt: number;
+}
+
+/** World altitude (m) to screen row for layer `f`. */
+export function screenY(alt: number, cam: Cam, f = 1): number {
+  return SHIP_Y - (alt - cam.alt) * PX_PER_M * f;
+}
+
+/** World x (layer pixels) to screen column for layer `f`. */
+export function screenX(x: number, cam: Cam, f = 1): number {
+  return SHIP_X + (x - cam.x) * f;
 }
 
 /** Screen row back to world altitude for layer `f`. */
-export function altAt(y: number, cam: number, f = 1): number {
-  return cam + (SHIP_Y - y) / f;
+export function altAt(y: number, cam: Cam, f = 1): number {
+  return cam.alt + (SHIP_Y - y) / (PX_PER_M * f);
+}
+
+/** Screen column back to world x for layer `f`. */
+export function worldX(x: number, cam: Cam, f = 1): number {
+  return cam.x + (x - SHIP_X) / f;
+}
+
+/** Positive modulo, for things that wrap around the screen. */
+export function wrap(v: number, m: number): number {
+  return ((v % m) + m) % m;
 }

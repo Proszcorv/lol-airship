@@ -15,7 +15,7 @@ A reference/prototype.html egy korai demó: a hajó animációi és a pixeles te
 
 ## Tech stack
 - **Vite + TypeScript**, framework nélkül (vanilla DOM + `<canvas>`). Csak akkor vezess be bármit, ha tényleg szükség van rá.
-- A játéktér HTML canvas, **180×320 logikai felbontásban** (9:16), pixeles skálázással (`image-rendering: pixelated`, `imageSmoothingEnabled = false`). A UI (kártya, input, gombok) HTML overlay.
+- A játéktér HTML canvas, **320×180 logikai felbontásban** (16:9, fekvő), pixeles skálázással (`image-rendering: pixelated`, `imageSmoothingEnabled = false`). A UI (kártya, input, gombok) HTML overlay.
 - Hosting: **GitHub Pages**, GitHub Actions deployjal. Tisztán statikus oldal, backend nincs.
 - Tesztek: **Vitest** a játéklogikára (pontozás, napi seed, feladvány-generálás).
 - Csomagkezelő: npm.
@@ -38,7 +38,8 @@ A reference/prototype.html egy korai demó: a hajó animációi és a pixeles te
 - **localStorage:** a napi állapot (hogy visszatöltésnél ne lehessen újrajátszani) és a sorozat (streak). Mindezt try/catch-be csomagolva, mert a localStorage hiányozhat.
 
 ## Grafika és animáció
-- A hajó sprite-jai: `assets/ship_right_px.png`, `assets/ship_left_px.png` (pixeles, alapértelmezett), és a részletes `assets/ship_right.png`, `assets/ship_left.png`. Átlátszó PNG-k, a felhasználó saját Gemini-generált hajója. **Ezeket ne cseréld le, és ne rajzold át.**
+- A hajó sprite-jai: `assets/ship_right_px.png`, `assets/ship_left_px.png` (pixeles, alapértelmezett), és a részletes `assets/ship_right.png`, `assets/ship_left.png`. Átlátszó PNG-k, a felhasználó saját Gemini-generált hajója. Ezek az eredeti forrásfájlok, maradnak az `assets/`-ban. A játékban a hajó a jelenet stílusához igazítva jelenik meg (kicsinyítve, a játék palettájára kvantálva), és a stílus kedvéért át is alakítható.
+- **Előrehaladás:** a Plain-hez hasonlóan a hajó felszállás után folyamatosan halad előre. A város jobbról balra úszik el mögötte (vízszintes parallax), közben a magasság szerint változik.
 - **Koncepció:** egyetlen függőleges, társadalmilag rétegzett város. A hajó a csatornából indul, és ahogy emelkedik, a környezet Zaun-szerűből Piltover-szerűvé alakul. Irányadó zónák (alulról): csatorna → Zaun → határ (híd/sziklafal, a szmog itt megreked) → Piltover → felhők, ég, csillagok. A zónák pontos kinézete, száma és színei szabadon alakíthatók.
 - A háttér és a fények színe zónánként, a magasság szerint változik (simított átmenettel).
 - A hajó folyamatosan lebeg és ringatózik, a tatjából gőzpamacsok szállnak. A magasság-változás simított (lerp), nem ugrásszerű.
@@ -78,7 +79,7 @@ reference/prototype.html
   6. GitHub Pages deploy.
 - Új függőség vagy nagyobb tervezési döntés előtt kérdezz.
 - Titkos kulcs, token vagy jelszó **soha** ne kerüljön a kódba (ehhez a projekthez nem is kell ilyen).
-- Mobilon (360 px széles kijelzőn) is legyen játszható, 44 px-es érintési célokkal.
+- Elsőként asztali (fekvő) nézetre készül. A mobilos nézet egy későbbi, második opció (akkor: 360 px széles kijelző, 44 px-es érintési célok).
 
 ## A dokumentum státusza
 Ez a leírás kiindulópont, nem kőbe vésett. Ha valamire jobb ötlet van, szólj, és megbeszéljük.

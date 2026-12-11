@@ -1,9 +1,9 @@
-import { px, screenY } from './draw';
-import { H } from './world';
+import { px, screenX, screenY, type Cam } from './draw';
+import { H, W } from './world';
 
 /**
- * Particles live in world space (x in pixels, alt in meters) so they stay
- * behind as the ship climbs past them.
+ * Particles live in world space (x in pixels of the ship's layer, alt in
+ * meters) so they stay behind as the ship flies and climbs past them.
  */
 export interface Particle {
   x: number;
@@ -39,12 +39,13 @@ export class Particles {
     }
   }
 
-  draw(ctx: CanvasRenderingContext2D, cam: number): void {
+  draw(ctx: CanvasRenderingContext2D, cam: Cam): void {
     for (const p of this.list) {
       const y = screenY(p.alt, cam);
-      if (y < -10 || y > H + 10) continue;
+      const x = screenX(p.x, cam);
+      if (y < -10 || y > H + 10 || x < -10 || x > W + 10) continue;
       const a = Math.max(0, p.life / p.maxLife) * p.alpha;
-      px(ctx, p.x - p.size / 2, y - p.size / 2, p.size, p.size, `rgba(${p.rgb},${a.toFixed(3)})`);
+      px(ctx, x - p.size / 2, y - p.size / 2, p.size, p.size, `rgba(${p.rgb},${a.toFixed(3)})`);
     }
   }
 }
