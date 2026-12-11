@@ -1,5 +1,5 @@
 import { GAME_NAME } from '../game/name';
-import { el } from './dom';
+import { dataLink, el } from './dom';
 
 export interface MenuOptions {
   day: number;
@@ -42,6 +42,7 @@ export class Menu {
       el('p', 'menu-how', 'Seven League questions a day. The closer your answer, the higher your airship climbs.'),
       buttons,
       el('p', 'menu-facts', facts.join(' · ')),
+      dataLink('Browse champions, items and skins'),
     );
     this.root.hidden = false;
     daily.focus();

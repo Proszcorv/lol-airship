@@ -322,3 +322,7 @@ body {
   cursor: pointer;
 }
 .dev .tag { color: var(--brass); letter-spacing: 1px; }
+
+/* link to the public data browser */
+.data-link { display: block; margin-top: calc(var(--px) * 2); color: #c9a45c; font-size: calc(var(--px) * 3.4); text-align: center; text-decoration: underline; text-underline-offset: 2px; }
+.data-link:hover { color: #f0cf86; }

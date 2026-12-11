@@ -3,7 +3,7 @@ import { msUntilNextDay } from '../game/daily';
 import { rankFor, shareText, SQUARE } from '../game/rank';
 import type { Stats } from '../game/storage';
 import type { Band } from '../game/types';
-import { el } from './dom';
+import { dataLink, el } from './dom';
 
 const num = new Intl.NumberFormat('en-US');
 
@@ -102,6 +102,7 @@ export class EndScreen {
       stats,
       row,
       next,
+      dataLink('Check the answers in the data'),
     );
     copyBtn.focus();
   }
@@ -123,6 +124,7 @@ export class EndScreen {
       el('div', 'card-target', clock(opts.seconds)),
       el('p', 'card-line', `${plural(opts.answers, 'answer')} · highest point ${num.format(opts.peak)} m`),
       el('p', 'card-note', opts.newBest ? 'New record!' : `Record: ${clock(opts.bestSeconds)}`),
+      dataLink('Check the answers in the data'),
       row,
     );
     again.focus();

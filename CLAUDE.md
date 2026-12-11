@@ -10,7 +10,7 @@ A reference/prototype.html egy korai demó: a hajó animációi és a pixeles te
 
 ## Nyelv és szövegek
 - A **játék** minden szövege (UI, kérdések, rangok, megosztás) **angolul** legyen.
-- A **saját adatbázis-oldal** (`db.html`, csak fejlesztéshez) és a kommunikáció a felhasználóval **magyarul**.
+- Az **adatbázis-oldal** (`db.html`) és a kommunikáció a felhasználóval **magyarul**. A db.html nyilvános: a buildbe is bekerül, és a menüből, illetve a vége-képernyőről linkelve van, hogy a játékos utánanézhessen egy válasznak.
 - A LoL-os nevek és fogalmak mindenhol **angolul** maradnak (champion, item, Zaun, Piltover, Ionia, attack range, gold stb.).
 - A kódban minden azonosító és komment angolul legyen.
 
@@ -75,7 +75,7 @@ src/
   puzzles/templates.ts
   render/scene.ts    # canvas: ég, városok, felhők, hajó, részecskék
   ui/                # kártya, input+autocomplete, vége-képernyő
-  db/                # saját, böngészhető adatbázis-oldal (db.html, csak dev)
+  db/                # böngészhető adatbázis-oldal (db.html, nyilvános)
   data/              # build-time JSON snapshotok
 scripts/fetch-data.ts
 assets/              # hajó PNG-k
