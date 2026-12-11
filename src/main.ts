@@ -1,7 +1,10 @@
 import './style.css';
 import { CLIMB } from './game/scoring';
+import { Game } from './game/state';
 import type { Band } from './game/types';
+import { mulberry32 } from './render/random';
 import { Scene } from './render/scene';
+import { RoundCard } from './ui/card';
 import { H, W, ZONE } from './render/world';
 
 const wrap = document.getElementById('wrap') as HTMLDivElement;
@@ -17,6 +20,7 @@ function fit(): void {
   const scale = s >= 2 ? Math.floor(s) : s;
   wrap.style.width = `${Math.floor(W * scale)}px`;
   wrap.style.height = `${Math.floor(H * scale)}px`;
+  wrap.style.setProperty('--px', `${scale}px`);
 }
 fit();
 window.addEventListener('resize', fit);
@@ -37,11 +41,49 @@ const scene = new Scene(canvas, {
 });
 scene.start();
 
+// ---------------------------------------------------------------- the game
+
+const hudRound = document.getElementById('hud-round') as HTMLElement;
+const card = new RoundCard(wrap);
+const params = new URLSearchParams(location.search);
+
+/** Until the daily seed exists, every load is a new random game (or ?seed=N). */
+function newGame(): void {
+  const seed = Number(params.get('seed')) || Math.floor(Math.random() * 2 ** 31);
+  const game = new Game(mulberry32(seed));
+  const play = () => {
+    const round = game.current;
+    hudRound.textContent = `${game.index + 1}/${game.rounds.length}`;
+    card.ask(round, game.index + 1, game.rounds.length, (id) => {
+      const out = game.answer(id);
+      scene.setTarget(game.altitude);
+      scene.feedback(out.band);
+      card.result(round, out, game.done, () => {
+        if (game.done) {
+          hudRound.textContent = 'vége';
+          card.summary(game.altitude, game.bands, () => {
+            scene.setTarget(0);
+            newGame();
+          });
+        } else {
+          game.next();
+          play();
+        }
+      });
+    });
+  };
+  play();
+}
+
 if (import.meta.env.DEV) {
   // ?alt=1200 jumps straight to an altitude (handy for screenshots).
-  const alt = Number(new URLSearchParams(location.search).get('alt'));
+  const alt = Number(params.get('alt'));
   if (alt > 0) scene.jumpTo(alt);
   mountDevPanel(alt > 0 ? alt : 0);
+  // ?nocard hides the card for screenshots of the scene alone
+  if (!params.has('nocard')) newGame();
+} else {
+  newGame();
 }
 
 /** Dev-only controls to fly through the city and try the feedback effects. */
